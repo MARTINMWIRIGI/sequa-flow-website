@@ -1,0 +1,85 @@
+name: Inspect and extract SequaFlow source archive
+
+on:
+  push:
+    paths:
+      - '.github/workflows/extract-source-archive.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Safely inspect and extract archive
+        run: |
+          python3 - <<'PY'
+          import os, zipfile, pathlib, shutil, stat
+          archive = pathlib.Path("sequaflow-website-redesign-source.zip")
+          if not archive.is_file():
+              raise SystemExit("Source ZIP not found in repository root.")
+          dest = pathlib.Path("/tmp/sequaflow-extracted")
+          dest.mkdir(parents=True, exist_ok=True)
+          blocked_dirs = {".git", "node_modules", "vendor", "__pycache__"}
+          blocked_files = {".env", ".env.local", ".env.production", "database.sqlite"}
+          with zipfile.ZipFile(archive) as z:
+              names = [i for i in z.infolist() if not i.is_dir()]
+              print("Archive file count:", len(names))
+              print("First 80 paths:")
+              for i in names[:80]:
+                  print(i.filename)
+              clean = []
+              for info in names:
+                  p = pathlib.PurePosixPath(info.filename)
+                  if p.is_absolute() or ".." in p.parts:
+                      print("SKIP unsafe path:", info.filename); continue
+                  if info.external_attr >> 16 & 0o170000 == stat.S_IFLNK:
+                      print("SKIP symlink:", info.filename); continue
+                  if any(part in blocked_dirs for part in p.parts):
+                      continue
+                  if p.name in blocked_files or p.name.startswith(".env."):
+                      continue
+                  if p.parts and p.parts[0] in {"storage", "database"} and (p.name.endswith((".sqlite", ".sqlite3", ".db")) or "logs" in p.parts):
+                      continue
+                  if p.name.endswith((".log", ".pem", ".key")):
+                      continue
+                  clean.append((info, p))
+              # Strip a single common enclosing directory when present.
+              first_parts = [p.parts for _, p in clean]
+              strip = 1 if first_parts and len({parts[0] for parts in first_parts if parts}) == 1 and all(len(parts) > 1 for parts in first_parts) else 0
+              for info, p in clean:
+                  parts = p.parts[strip:]
+                  if not parts: continue
+                  target = dest.joinpath(*parts)
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  with z.open(info) as src, open(target, "wb") as out:
+                      shutil.copyfileobj(src, out)
+          count = sum(1 for p in dest.rglob("*") if p.is_file())
+          print("Safely extracted files:", count)
+          if count == 0:
+              raise SystemExit("No eligible source files found.")
+          PY
+
+      - name: Create review branch with extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch="archive-review-${GITHUB_RUN_ID}"
+          git switch -c "$branch"
+          cp -a /tmp/sequaflow-extracted/. .
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No source changes to commit."
+            exit 1
+          fi
+          git commit -m "Extract SequaFlow website source archive for review"
+          git push origin "$branch"
+          echo "Review branch: $branch"
