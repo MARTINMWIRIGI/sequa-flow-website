@@ -1,0 +1,64 @@
+<%- include('partials/header') %>
+
+<%- include('partials/breadcrumb', { headerName: 'Industries' }) %>
+
+<!-- Start Industries Grid
+    ============================================= -->
+<div class="services-style-one-area bg-gray default-padding bottom-less">
+    <div class="shape-right-top" style="background-image: url(/images/9.png);"></div>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 offset-lg-2">
+                <div class="site-heading text-center">
+                    <h5 class="sub-title">Sectors We Serve</h5>
+                    <h2 class="title">Solutions Built for Kenyan &amp; East African Industries</h2>
+                    <p>
+                        From schools running daily bus fleets to commercial logistics yards, corporate offices and residential estates, SequaFlow adapts to your sector’s practical challenges.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <% industries.forEach(function(ind) { %>
+                <div class="col-lg-6" id="<%= ind.id %>">
+                    <div class="service-style-one-item">
+                        <div class="info">
+                            <h4><%= ind.title %></h4>
+                            <p class="mb-3"><%= ind.summary %></p>
+                            <h5 class="mb-2" style="font-size: 15px; font-weight: 700; color: #1f4e3d;">Common Operational Challenges</h5>
+                            <ul class="item-list mb-3">
+                                <% ind.challenges.forEach(function(ch) { %>
+                                    <li><%= ch %></li>
+                                <% }); %>
+                            </ul>
+                        </div>
+                        <div class="card-actions flex-column align-items-start gap-2 pt-3 border-top">
+                            <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: #49a760;">Recommended Solutions</span>
+                            <% ind.recommendedSolutions.forEach(function(sol) { %>
+                                <a href="<%= sol.url %>" style="font-weight: 600; color: #04000b;">
+                                    <%= sol.name %> <i class="fas fa-arrow-right ms-1" style="font-size: 12px; color: #49a760;"></i>
+                                </a>
+                            <% }); %>
+                        </div>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+
+        <div class="row mt-5">
+            <div class="col-lg-12">
+                <div class="p-4 p-lg-5 rounded text-light d-flex flex-wrap justify-content-between align-items-center gap-3" style="background: #1f4e3d;">
+                    <div>
+                        <h3 class="text-light mb-2">Operating in one of these sectors?</h3>
+                        <p class="mb-0" style="color: rgba(255,255,255,0.88);">Tell our Nairobi team about your routes, fleet or property gates to arrange a tailored consultation.</p>
+                    </div>
+                    <a class="btn btn-theme btn-md radius animation" href="/contact">Request a Consultation</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Industries Grid -->
+
+<%- include('partials/footer') %>

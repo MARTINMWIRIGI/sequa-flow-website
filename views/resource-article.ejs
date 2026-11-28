@@ -1,0 +1,71 @@
+<%- include('partials/header') %>
+
+<%- include('partials/breadcrumb', { headerName: article.category, parentCrumb: { name: 'Resources', url: '/resources' } }) %>
+
+<!-- Start Blog Single
+    ============================================= -->
+<div class="blog-area single full-blog right-sidebar default-padding">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-8">
+                <div class="item">
+                    <div class="blog-item-box">
+                        <div class="thumb mb-4">
+                            <img src="<%= article.image %>" alt="<%= article.imageAlt %>" class="img-fluid rounded w-100" style="aspect-ratio: 16 / 9; object-fit: cover;">
+                        </div>
+                        <div class="info">
+                            <div class="meta mb-3">
+                                <ul>
+                                    <li><i class="fas fa-folder-open"></i> <%= article.category %></li>
+                                    <li><i class="fas fa-calendar-alt"></i> <%= article.publishedAt %></li>
+                                    <li><i class="fas fa-clock"></i> <%= article.readTime %></li>
+                                </ul>
+                            </div>
+                            <h1 class="mb-4" style="font-size: 34px; line-height: 1.25;"><%= article.title %></h1>
+                            <p class="lead mb-4"><%= article.excerpt %></p>
+
+                            <% article.sections.forEach(function(sec) { %>
+                                <h2 class="mt-4 mb-3" style="font-size: 24px;"><%= sec.heading %></h2>
+                                <% sec.paragraphs.forEach(function(para) { %>
+                                    <p><%= para %></p>
+                                <% }); %>
+                            <% }); %>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <aside class="sidebar">
+                    <div class="p-4 bg-gray rounded mb-4">
+                        <h5 class="sub-title">Related Platform</h5>
+                        <h4 class="mb-3">Interested in This Topic?</h4>
+                        <p>Learn how SequaFlow structures these workflows for schools, fleets and properties across Kenya.</p>
+                        <div class="d-grid gap-2">
+                            <a class="btn btn-theme btn-md radius animation" href="<%= article.relatedSolution.url %>">
+                                <%= article.relatedSolution.label %>
+                            </a>
+                            <a class="btn btn-dark btn-md radius" href="/contact">Request a Consultation</a>
+                        </div>
+                    </div>
+
+                    <div class="p-4 border rounded">
+                        <h4 class="mb-3">More Guides</h4>
+                        <ul class="list-unstyled mb-0">
+                            <% resources.forEach(function(other) { %>
+                                <% if (other.slug !== article.slug) { %>
+                                    <li class="mb-3 pb-2 border-bottom">
+                                        <a href="/resources/<%= other.slug %>" style="font-weight: 600; color: #04000b;"><%= other.title %></a>
+                                    </li>
+                                <% } %>
+                            <% }); %>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Blog Single -->
+
+<%- include('partials/footer') %>

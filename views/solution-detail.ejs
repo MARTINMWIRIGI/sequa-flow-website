@@ -1,0 +1,308 @@
+<%- include('partials/header') %>
+
+<%- include('partials/breadcrumb', { headerName: solution.shortName, parentCrumb: { name: 'Solutions', url: '/solutions' } }) %>
+
+<!-- Start Solution Intro (Feature Style One)
+    ============================================= -->
+<div class="feature-style-one-area default-padding" style="background-image: url(/images/9.png);">
+    <div class="container">
+        <div class="row align-center">
+            <div class="col-xl-5 col-lg-5 mb-4 mb-lg-0">
+                <div class="feature-style-one-item rounded overflow-hidden">
+                    <img src="<%= solution.image %>" alt="<%= solution.imageAlt %>" class="img-fluid w-100 rounded" style="aspect-ratio: 4 / 3; object-fit: cover;">
+                </div>
+            </div>
+            <div class="col-xl-6 offset-xl-1 col-lg-7">
+                <div class="feature-style-one-info">
+                    <h5 class="sub-title"><%= solution.heroEyebrow %></h5>
+                    <h1 class="title mb-3" style="font-size: 40px; line-height: 1.2;"><%= solution.heroHeadline %></h1>
+                    <p><%= solution.heroSubtext %></p>
+                    <p><strong>Platform:</strong> <%= solution.name %> (<%= solution.category %>)</p>
+                    <div class="mt-4 d-flex flex-wrap gap-3">
+                        <a class="btn btn-theme btn-md radius animation" href="/contact?solution=<%= solution.slug %>">
+                            <%= solution.slug === 'maya-school-transport-management-system' ? 'Request a Maya Demonstration' : 'Request a Consultation' %>
+                        </a>
+                        <a class="btn btn-dark btn-md radius" href="<%= site.whatsappHref %>" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Solution Intro -->
+
+<!-- Start Problem & Solution + Capabilities
+    ============================================= -->
+<div class="services-style-one-area bg-gray default-padding bottom-less" id="capabilities">
+    <div class="container">
+        <div class="row g-4 mb-5">
+            <div class="col-lg-6">
+                <div class="service-style-one-item">
+                    <div class="info">
+                        <span class="d-block mb-2" style="font-size: 13px; font-weight: 700; text-transform: uppercase; color: #49a760;">The Operational Challenge</span>
+                        <h3><%= solution.problemTitle %></h3>
+                        <p><%= solution.problemText %></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="service-style-one-item" style="border-top: 4px solid #49a760;">
+                    <div class="info">
+                        <span class="d-block mb-2" style="font-size: 13px; font-weight: 700; text-transform: uppercase; color: #49a760;">The SequaFlow Approach</span>
+                        <h3><%= solution.solutionTitle %></h3>
+                        <p><%= solution.solutionText %></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-8 offset-lg-2">
+                <div class="site-heading text-center">
+                    <h5 class="sub-title">Key Capabilities</h5>
+                    <h2 class="title">What <%= solution.shortName %> Supports</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <% solution.capabilities.forEach(function(cap, idx) { %>
+                <div class="col-xl-4 col-md-6">
+                    <div class="service-style-one-item">
+                        <div class="info">
+                            <span class="d-block mb-2" style="font-size: 14px; font-weight: 700; color: #49a760;">0<%= idx + 1 %></span>
+                            <h4><%= cap.title %></h4>
+                            <p><%= cap.description %></p>
+                        </div>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+    </div>
+</div>
+<!-- End Capabilities -->
+
+<% if (solution.slug === 'fleet-fuel-management-system') { %>
+<!-- Start Fuel Accountability Split
+    ============================================= -->
+<div class="choose-us-style-two-area overflow-hidden default-padding-top">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-5 col-lg-6 pr-50 pr-md-15 pr-xs-15">
+                <div class="choose-us-style-two-content text-light pb-5">
+                    <h5 class="sub-title" style="color: #f7c35f;">Fuel Accountability Framework</h5>
+                    <h2 class="title text-light">Move Beyond Loose Fuel Receipts</h2>
+                    <ul class="list-simple text-light mt-4">
+                        <li>
+                            <h4 class="text-light">Before Structured Oversight</h4>
+                            <p>Paper receipts, delayed month-end totals and disconnected driver logs make variances hard to trace.</p>
+                        </li>
+                        <li>
+                            <h4 class="text-light">With SequaFlow Fuel Records</h4>
+                            <p>Vehicle-linked fuel entries, odometer context and exception flagging give fleet managers factual control.</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-xl-6 offset-xl-1 col-lg-6">
+                <div class="choose-us-style-two-content default-padding-bottom">
+                    <h5 class="sub-title">Honest Cost Control</h5>
+                    <h2 class="title">Actionable Baselines Without Empty Promises</h2>
+                    <p>
+                        Actual fuel cost improvements depend on vehicle condition, route patterns, driving behaviour and management follow-through. SequaFlow gives your finance and fleet teams reliable operational baselines to spot unusual consumption early and make informed decisions.
+                    </p>
+                    <a class="btn btn-theme btn-md radius animation mt-3" href="/contact?solution=fleet-fuel-management-system">Book a Fuel System Walkthrough</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Fuel Accountability Split -->
+<% } %>
+
+<% if (solution.slug === 'maya-school-transport-management-system') { %>
+<!-- Start Sequa Geotag & Why Choose Sequa Ltd (Choose Us Style Two)
+    ============================================= -->
+<div class="choose-us-style-two-area overflow-hidden default-padding-top">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-5 col-lg-6 pr-50 pr-md-15 pr-xs-15">
+                <div class="choose-us-style-two-content text-light pb-5">
+                    <h5 class="sub-title" style="color: #f7c35f;"><%= site.sequaGeotag.title %></h5>
+                    <h2 class="title text-light"><%= site.sequaGeotag.subtitle %></h2>
+                    <p style="color: rgba(255,255,255,0.9);"><%= site.sequaGeotag.summary %></p>
+                    <ul class="list-simple text-light mt-4">
+                        <% site.sequaGeotag.schoolTrips.forEach(function(item) { %>
+                            <li>
+                                <h4 class="text-light"><%= item.title %> (Child Safety on School Trips)</h4>
+                                <p><%= item.description %></p>
+                            </li>
+                        <% }); %>
+                        <% site.sequaGeotag.privateTransport.forEach(function(item) { %>
+                            <li>
+                                <h4 class="text-light"><%= item.title %> (Private Car &amp; Dashcam)</h4>
+                                <p><%= item.description %></p>
+                            </li>
+                        <% }); %>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-xl-6 offset-xl-1 col-lg-6">
+                <div class="choose-us-style-two-content default-padding-bottom">
+                    <h5 class="sub-title">Why Choose Sequa Ltd?</h5>
+                    <h2 class="title">Built for Schools With Always-On Reliability</h2>
+                    <ul class="list-details mt-4">
+                        <% site.whyChooseSequa.forEach(function(item) { %>
+                            <li>
+                                <h4><%= item.title %></h4>
+                                <p><%= item.description %></p>
+                            </li>
+                        <% }); %>
+                    </ul>
+                    <div class="mt-4 d-flex flex-wrap gap-2">
+                        <a class="btn btn-theme btn-md radius animation" href="tel:<%= site.phoneHref %>">Call / WhatsApp <%= site.phoneDisplay %></a>
+                        <a class="btn btn-dark btn-md radius" href="/contact?solution=maya-school-transport-management-system">Book Maya Demo</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Sequa Geotag & Why Choose Sequa Ltd -->
+<% } %>
+
+<!-- Start Stakeholder Benefits, Implementation Flow & Industries
+    ============================================= -->
+<div class="choose-us-style-one-area default-padding">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-lg-8 offset-lg-2">
+                <div class="site-heading text-center mb-4">
+                    <h5 class="sub-title">Stakeholder Value</h5>
+                    <h2 class="title">Who Benefits From <%= solution.shortName %></h2>
+                </div>
+            </div>
+            <% solution.stakeholders.forEach(function(item) { %>
+                <div class="col-lg-<%= solution.stakeholders.length === 3 ? '4' : '3' %> col-md-6 mb-4">
+                    <div class="p-4 bg-gray rounded h-100">
+                        <h4 class="mb-2"><%= item.role %></h4>
+                        <p class="mb-0"><%= item.benefit %></p>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+
+        <div class="row align-center pt-4">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <h5 class="sub-title">Implementation Process</h5>
+                <h2 class="title mb-4">How Rollout Works</h2>
+                <ul class="list-details">
+                    <% solution.howItWorks.forEach(function(hw) { %>
+                        <li>
+                            <h4>Step <%= hw.step %>: <%= hw.title %></h4>
+                            <p><%= hw.description %></p>
+                        </li>
+                    <% }); %>
+                </ul>
+            </div>
+            <div class="col-lg-5 offset-lg-1">
+                <div class="p-4 p-lg-5 bg-gray rounded">
+                    <h5 class="sub-title">Industry Fit</h5>
+                    <h3 class="mb-3">Where <%= solution.shortName %> Applies</h3>
+                    <ul class="item-list mb-4">
+                        <% solution.industries.forEach(function(ind) { %>
+                            <li><%= ind %></li>
+                        <% }); %>
+                    </ul>
+                    <a class="btn btn-theme btn-md radius animation" href="/industries">Explore All Industries</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Stakeholders & Rollout -->
+
+<!-- Start Solution FAQs & Main CTA
+    ============================================= -->
+<div class="faq-style-one bg-gray default-padding">
+    <div class="container">
+        <div class="row align-center">
+            <div class="col-lg-5 mb-4 mb-lg-0">
+                <h5 class="sub-title">Frequently Asked Questions</h5>
+                <h2 class="title mb-3"><%= solution.shortName %> FAQs</h2>
+                <p class="mb-2">Speak directly with Sequa Ltd for a tailored walkthrough:</p>
+                <p class="mb-2" style="font-size: 14px;">
+                    <strong>Call or WhatsApp:</strong> <a href="tel:<%= site.phoneHref %>" style="color:#49a760; font-weight:700;"><%= site.phoneDisplay %></a> | 0141 927 796 | 0141 927 798<br>
+                    <strong>Email:</strong> <a href="mailto:<%= site.email %>" style="color:#49a760; font-weight:700;"><%= site.email %></a><br>
+                    <strong>Offices:</strong> Ruiru (Jacaranda Plaza, 2nd Fl) &amp; Kiambu Rd (Elroy Hub)
+                </p>
+                <div class="mt-3 d-flex flex-wrap gap-2">
+                    <a class="btn btn-theme btn-md radius animation" href="/contact?solution=<%= solution.slug %>">Request a Consultation</a>
+                    <a class="btn btn-dark btn-md radius" href="tel:<%= site.phoneHref %>">Call <%= site.phoneDisplay %></a>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="accordion" id="solutionFaqAccordion">
+                    <% solution.faqs.forEach(function(faq, idx) { %>
+                        <div class="accordion-item bg-transparent border-0 border-bottom">
+                            <h3 class="accordion-header" id="solFaqHeading<%= idx %>">
+                                <button class="accordion-button <%= idx === 0 ? '' : 'collapsed' %>" type="button" data-bs-toggle="collapse" data-bs-target="#solFaqCollapse<%= idx %>" aria-expanded="<%= idx === 0 ? 'true' : 'false' %>" aria-controls="solFaqCollapse<%= idx %>">
+                                    <%= faq.q %>
+                                </button>
+                            </h3>
+                            <div id="solFaqCollapse<%= idx %>" class="accordion-collapse collapse <%= idx === 0 ? 'show' : '' %>" aria-labelledby="solFaqHeading<%= idx %>" data-bs-parent="#solutionFaqAccordion">
+                                <div class="accordion-body">
+                                    <%= faq.a %>
+                                </div>
+                            </div>
+                        </div>
+                    <% }); %>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End FAQs -->
+
+<!-- Start Related Solutions
+    ============================================= -->
+<div class="blog-area home-blog default-padding bottom-less">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 offset-lg-2">
+                <div class="site-heading text-center">
+                    <h5 class="sub-title">Related Platforms</h5>
+                    <h2 class="title">Explore Connected SequaFlow Solutions</h2>
+                </div>
+            </div>
+        </div>
+        <div class="row g-4">
+            <% relatedSolutions.forEach(function(rel) { %>
+                <div class="col-lg-4 col-md-6">
+                    <div class="blog-style-one h-100">
+                        <div class="thumb">
+                            <a href="<%= rel.url %>">
+                                <img src="<%= rel.image %>" alt="<%= rel.imageAlt %>" loading="lazy">
+                            </a>
+                        </div>
+                        <div class="info">
+                            <div class="meta">
+                                <ul>
+                                    <li><%= rel.category %></li>
+                                </ul>
+                            </div>
+                            <h4 class="post-title"><a href="<%= rel.url %>"><%= rel.name %></a></h4>
+                            <p><%= rel.cardSummary %></p>
+                            <a class="button-regular" href="<%= rel.url %>">Learn More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+    </div>
+</div>
+<!-- End Related Solutions -->
+
+<%- include('partials/footer') %>

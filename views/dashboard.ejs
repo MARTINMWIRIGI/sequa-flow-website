@@ -1,43 +1,85 @@
 <%- include('partials/header') %>
-<%- include('partials/breadcrumb', { headerName: 'Dashboard' }) %>
 
-<div class="services-style-one-area bg-gray default-padding">
+<%- include('partials/breadcrumb', { headerName: 'Client Portal' }) %>
+
+<div class="bg-gray default-padding">
     <div class="container">
-        <div class="row mb-4 align-items-center">
-            <div class="col-lg-8">
-                <h2 class="title mb-1">Welcome, <%= user.name %></h2>
-                <p class="mb-0 text-muted">Signed in as <%= user.email %></p>
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4 p-4 bg-white rounded shadow-sm">
+            <div>
+                <h5 class="sub-title mb-1">Client Portal</h5>
+                <h2 class="mb-1">Welcome, <%= user.name %></h2>
+                <p class="mb-0">Signed in as <%= user.email %></p>
             </div>
-            <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
-                <form action="/logout" method="POST" style="display:inline;">
-                    <button type="submit" class="btn btn-theme btn-md radius animation">Log out</button>
-                </form>
+            <form action="/logout" method="POST">
+                <button type="submit" class="btn btn-dark btn-md radius">Log Out</button>
+            </form>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-md-4">
+                <div class="service-style-one-item">
+                    <div class="info">
+                        <h4>Maya School Transport</h4>
+                        <p>Coordinate school bus routes, learner transport rosters and parent communication.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/solutions/maya-school-transport-management-system" style="font-weight: 700; color: #49a760;">View Solution &rarr;</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="service-style-one-item">
+                    <div class="info">
+                        <h4>Fleet &amp; Fuel Oversight</h4>
+                        <p>Monitor vehicle utilisation, service intervals and fuel accountability records.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/solutions/fleet-fuel-management-system" style="font-weight: 700; color: #49a760;">View Solution &rarr;</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="service-style-one-item">
+                    <div class="info">
+                        <h4>Submitted Enquiries (<%= contactCount %>)</h4>
+                        <p>Consultation enquiries submitted during this server session appear below.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/contact" style="font-weight: 700; color: #49a760;">Submit New Enquiry &rarr;</a>
+                    </div>
+                </div>
             </div>
         </div>
 
-        <div class="row">
-            <div class="col-lg-4 col-md-6 mb-4">
-                <div class="service-style-one-item p-4 bg-white h-100">
-                    <h4>SequaHome &amp; SequaPass</h4>
-                    <p>Visitor management, pre-registration, QR entry credentials, and gate verification status.</p>
-                    <a href="/solutions/sequapass-visitor-management" class="btn btn-theme btn-sm radius">Explore SequaPass</a>
+        <% if (enquiries && enquiries.length) { %>
+            <div class="p-4 bg-white rounded shadow-sm">
+                <h3 class="mb-3">Recent Session Enquiries</h3>
+                <div class="table-responsive">
+                    <table class="table table-striped align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Organisation</th>
+                                <th>Email</th>
+                                <th>Solution</th>
+                                <th>Message</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% enquiries.forEach(function(item) { %>
+                                <tr>
+                                    <td class="fw-semibold"><%= item.name %></td>
+                                    <td><%= item.organisation || '—' %></td>
+                                    <td><%= item.email %></td>
+                                    <td><%= item.solution || 'General' %></td>
+                                    <td><%= item.comments %></td>
+                                </tr>
+                            <% }); %>
+                        </tbody>
+                    </table>
                 </div>
             </div>
-            <div class="col-lg-4 col-md-6 mb-4">
-                <div class="service-style-one-item p-4 bg-white h-100">
-                    <h4>Maya School Transport</h4>
-                    <p>School route coordination, vehicle schedules, and guardian journey communications.</p>
-                    <a href="/solutions/maya-school-transport" class="btn btn-theme btn-sm radius">Explore Maya</a>
-                </div>
-            </div>
-            <div class="col-lg-4 col-md-6 mb-4">
-                <div class="service-style-one-item p-4 bg-white h-100">
-                    <h4>Contact Inquiries (<%= contactCount %>)</h4>
-                    <p>Messages submitted via the contact page are stored in memory for the current session.</p>
-                    <a href="/contact" class="btn btn-theme btn-sm radius">Contact Page</a>
-                </div>
-            </div>
-        </div>
+        <% } %>
     </div>
 </div>
 

@@ -2,12 +2,12 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "build": "node --check server.js",
+        "build": "node --check server.js && node --check data/siteData.js",
         "dev": "node server.js",
         "start": "node server.js",
-        "format": "prettier --write server.js",
-        "format:check": "prettier --check server.js",
-        "lint": "eslint server.js"
+        "format": "prettier --write server.js data/siteData.js",
+        "format:check": "prettier --check server.js data/siteData.js",
+        "lint": "eslint server.js data/siteData.js"
     },
     "devDependencies": {
         "@eslint/js": "^9.19.0",

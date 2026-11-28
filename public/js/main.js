@@ -502,28 +502,43 @@
 
 				var action = $(this).attr('action');
 
-				$("#message").slideUp(750, function() {
+				$("#message").slideUp(300, function() {
 					$('#message').hide();
 
 					$('#submit')
-						.after('<img src="assets/img/ajax-loader.gif" class="loader" />')
+						.after('<span class="loader fas fa-spinner fa-spin" style="margin-left:10px;"></span>')
 						.attr('disabled', 'disabled');
 
-					$.post(action, {
+					$.ajax({
+						url: action,
+						type: 'POST',
+						data: {
 							name: $('#name').val(),
+							organisation: $('#organisation').val(),
 							email: $('#email').val(),
 							phone: $('#phone').val(),
+							solution: $('#solution').val(),
 							comments: $('#comments').val()
 						},
-						function(data) {
+						success: function(data) {
 							document.getElementById('message').innerHTML = data;
 							$('#message').slideDown('slow');
-							$('.contact-form img.loader').fadeOut('slow', function() {
-								$(this).remove()
+							$('.contact-form .loader').fadeOut('slow', function() {
+								$(this).remove();
+							});
+							$('#submit').removeAttr('disabled');
+							formInstance[0].reset();
+						},
+						error: function(xhr) {
+							var msg = xhr.responseText || '<div class="alert alert-error">Please provide a valid name, email address and message.</div>';
+							document.getElementById('message').innerHTML = msg;
+							$('#message').slideDown('slow');
+							$('.contact-form .loader').fadeOut('slow', function() {
+								$(this).remove();
 							});
 							$('#submit').removeAttr('disabled');
 						}
-					);
+					});
 				});
 				return false;
 			});

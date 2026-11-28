@@ -1,0 +1,35 @@
+<%- include('partials/header') %>
+
+<%- include('partials/breadcrumb', { headerName: 'Terms & Conditions' }) %>
+
+<div class="default-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-10 offset-lg-1">
+                <h2 class="mb-4">Sequa Limited &amp; SequaFlow Terms and Conditions</h2>
+
+                <h4 class="mt-4">1. Website Purpose</h4>
+                <p>
+                    This website provides general information about SequaFlow technology platforms and solutions offered by <%= site.companyName %> in Kenya and East Africa. Specific deployment scopes, hardware configurations, service levels and commercial agreements are governed by formal written contracts.
+                </p>
+
+                <h4 class="mt-4">2. Solution Descriptions</h4>
+                <p>
+                    <%= site.companyName %> aims to keep platform descriptions accurate and up to date. Available capabilities on client deployments depend on selected modules, compatible site hardware, network connectivity and agreed rollout scope.
+                </p>
+
+                <h4 class="mt-4">3. Intellectual Property</h4>
+                <p>
+                    The SequaFlow name, brand materials and website content belong to <%= site.companyName %> and may not be copied or redistributed commercially without prior written consent.
+                </p>
+
+                <h4 class="mt-4">4. Contact</h4>
+                <p>
+                    Questions regarding these terms may be sent to <a href="mailto:<%= site.email %>" style="color: #49a760; font-weight: 600;"><%= site.email %></a>.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

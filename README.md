@@ -1,51 +1,34 @@
 # SequaFlow Website
 
-Laravel 12 website for SequaFlow, a Sequa Limited platform. The marketing site presents school transport, transport operations, fleet and fuel management, visitor management, smart security and business automation solutions.
+Corporate website for **SequaFlow** by **Sequa Limited** (`https://sequaflow.com/`), presenting school transport management (**Maya**), transport operations, fleet management, fleet fuel management, **SequaPass** visitor management, smart security systems, and business automation in Kenya and East Africa.
 
-## Technology
+## Technology Stack
 
-- PHP 8.2+ / Laravel 12
-- Blade templates for the marketing pages
-- Existing Bootstrap assets retained
-- Custom responsive CSS and lightweight JavaScript for the marketing experience
-- Existing React/Inertia application files retained for the application's authenticated areas
+- **Runtime**: Node.js 22 + Express 5 (`server.js`)
+- **Templates**: Server-side EJS (`views/`) preserving the original Bootstrap theme (`public/css/`)
+- **Structured Data & Content Store**: `data/siteData.js`
+- **Portal Auth**: Session cookies + `bcryptjs` (`/login`, `/register`, `/dashboard`)
 
-## Local setup
+## Local Development
 
-1. Install PHP dependencies: `composer install`
-2. Copy the example environment: `cp .env.example .env`
-3. Generate an application key: `php artisan key:generate`
-4. Configure the database and other environment values in `.env` locally. Never commit `.env`.
-5. Install frontend dependencies: `npm ci`
-6. Build frontend assets: `npm run build`
-7. Run database migrations if required: `php artisan migrate`
-8. Start the local server: `php artisan serve`
+1. Install dependencies: `npm install`
+2. Verify syntax and lint: `npm run build && npm run lint`
+3. Start the server: `npm run dev` (listens on `http://0.0.0.0:3000`)
 
-## Main public routes
+## Public & Portal Routes
 
-- `/` – Homepage
-- `/about` – About SequaFlow
-- `/products` – Solutions overview
-- `/services` – Platforms overview
-- `/partners` – Partnership enquiries
-- `/contact` – Contact details and enquiry links
-- `/solutions/maya-school-transport` – Maya School Transport Management System
-- `/solutions/transport-management` – Transport Management Systems
-- `/solutions/fleet-fuel-management` – Fleet and Fuel Management
-- `/solutions/sequapass-visitor-management` – SequaPass Visitor Management
-- `/solutions/smart-security-systems` – Smart Security Systems
-- `/solutions/business-automation` – Business Automation
-
-## SEO and content notes
-
-- Each marketing page has a unique title and meta description.
-- Public pages use canonical URLs and Open Graph metadata.
-- The homepage includes Organization structured data.
-- Content is written around Kenyan search intent and the actual solution scope.
-- No customer deployments, partnerships, certifications, performance figures or product capabilities are asserted unless supported by supplied source information.
-- Prepaid electricity and smart electricity meter content is intentionally excluded from the public marketing scope.
-- Keep existing public URLs where possible. The `/products` and `/services` paths are retained but now point to the correctly named Solutions and Platforms pages.
-
-## Deployment safety
-
-This source package is not a production deployment. Review environment configuration, contact details, forms, image licensing, analytics and hosting settings before deploying. Keep `.env`, database files, `vendor/`, `node_modules/`, logs and build output out of Git.
+- `/` — Homepage
+- `/about` (`301` from `/about-us`) — About Sequa Limited & SequaFlow
+- `/solutions` — All 7 SequaFlow solutions
+- `/solutions/maya-school-transport-management-system` — Maya School Transport Management System
+- `/solutions/transport-management-system` — Transport Management System
+- `/solutions/fleet-management-system` — Fleet Management System
+- `/solutions/fleet-fuel-management-system` — Fleet Fuel Management System
+- `/solutions/visitor-management-system` — SequaPass Visitor Management System
+- `/solutions/smart-security-systems` — Smart Security Systems
+- `/solutions/business-automation` — Business Automation and Smart Solutions
+- `/industries` — Industries Served
+- `/resources` & `/resources/:slug` — Operational Guides & Blog
+- `/contact` — Consultation Form (`POST /assets/mail/contact.php`, `POST /contact`)
+- `/privacy-policy`, `/terms-and-conditions`, `/sitemap.xml`, `/robots.txt`, `/health`
+- `/login`, `/register`, `/dashboard` — Client Portal (demo login: `demo@sequaflow.com` / `password`)

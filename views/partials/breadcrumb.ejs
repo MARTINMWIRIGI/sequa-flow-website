@@ -8,6 +8,9 @@
                     <nav aria-label="breadcrumb">
                         <ol class="breadcrumb">
                             <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+                            <% if (typeof parentCrumb !== 'undefined' && parentCrumb) { %>
+                                <li><a href="<%= parentCrumb.url %>"><%= parentCrumb.name %></a></li>
+                            <% } %>
                             <li class="active"><%= headerName %></li>
                         </ol>
                     </nav>

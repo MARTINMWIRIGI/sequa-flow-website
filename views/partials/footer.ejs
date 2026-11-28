@@ -5,90 +5,64 @@
         <div class="f-items default-padding">
             <div class="row">
 
-                <!-- Single Itme -->
+                <!-- Single Item -->
                 <div class="col-lg-4 col-md-6 item">
                     <div class="footer-item about">
-                        <img class="logo" src="/img/logo-2.png" alt="Logo">
+                        <img class="logo" src="/img/logo-2.png" alt="SequaFlow Logo">
                         <p>
-                            SequaFlow by Sequa Ltd delivers smart security, access control, and real-time monitoring solutions across homes, businesses, schools, hospitals, and events—ensuring safety, efficiency, and peace of mind.
+                            <%= site.tagline %> Sequa Ltd delivers smart solutions for school transport &amp; student safety (Maya &amp; Sequa Geotag), fleet and fuel management, SequaPass visitor management, smart security and business automation.
+                        </p>
+                        <p class="mt-2 mb-0" style="font-size: 14px; color: #f7c35f;">
+                            <i class="fas fa-share-alt me-1"></i> <%= site.socialHandle %> &middot; www.sequaflow.com
                         </p>
                     </div>
                 </div>
-                <!-- End Single Itme -->
+                <!-- End Single Item -->
 
-                <!-- Single Itme -->
+                <!-- Single Item -->
                 <div class="col-lg-2 col-md-6 item">
                     <div class="footer-item link">
-                        <h4 class="widget-title">Pages</h4>
+                        <h4 class="widget-title">Company</h4>
                         <ul>
-                            <li>
-                                <a href="/about">About Sequa</a>
-                            </li>
-                            <li>
-                                <a href="/products">Solutions</a>
-                            </li>
-                            <li>
-                                <a href="/services">Platforms</a>
-                            </li>
-                            <li>
-                                <a href="/contact">Contact</a>
-                            </li>
-                            <li>
-                                <a href="/partners">Agents</a>
-                            </li>
+                            <li><a href="/">Home</a></li>
+                            <li><a href="/about">About Us</a></li>
+                            <li><a href="/solutions">All Solutions</a></li>
+                            <li><a href="/industries">Industries</a></li>
+                            <li><a href="/resources">Resources</a></li>
+                            <li><a href="/contact">Contact Us</a></li>
+                            <li><a href="<%= user ? '/dashboard' : '/login' %>"><%= user ? 'Client Portal' : 'Portal Login' %></a></li>
                         </ul>
                     </div>
                 </div>
-                <!-- End Single Itme -->
+                <!-- End Single Item -->
 
-                <!-- Single Itme -->
+                <!-- Single Item -->
                 <div class="col-lg-3 col-md-6 item">
-                    <div class="footer-item recent-post">
-                        <h4 class="widget-title">Key Solutions</h4>
+                    <div class="footer-item link">
+                        <h4 class="widget-title">Solutions</h4>
                         <ul>
-                            <li>
-                                <div class="thumb">
-                                    <a href="/products">
-                                        <img src="/img/services/1.jpg" alt="Thumb">
-                                    </a>
-                                </div>
-                                <div class="info">
-                                    <div class="meta-title">
-                                        <span class="post-date">Smart Access</span>
-                                    </div>
-                                    <h5><a href="/products">SequaHome Visitor Management</a></h5>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="thumb">
-                                    <a href="/products">
-                                        <img src="/img/services/2.jpg" alt="Thumb">
-                                    </a>
-                                </div>
-                                <div class="info">
-                                    <div class="meta-title">
-                                        <span class="post-date">Real-Time Monitoring</span>
-                                    </div>
-                                    <h5><a href="/products">SequaHouse Remote Surveillance</a></h5>
-                                </div>
-                            </li>
+                            <% solutions.forEach(function(item) { %>
+                                <li><a href="<%= item.url %>"><%= item.shortName %></a></li>
+                            <% }); %>
                         </ul>
                     </div>
                 </div>
-                <!-- End Single Itme -->
+                <!-- End Single Item -->
 
-                <!-- Single Itme -->
+                <!-- Single Item -->
                 <div class="col-lg-3 col-md-6 item">
                     <div class="footer-item contact">
-                        <h4 class="widget-title">Contact Info</h4>
+                        <h4 class="widget-title">Get In Touch</h4>
                         <ul>
                             <li>
                                 <div class="icon">
-                                    <i class="fas fa-home"></i>
+                                    <i class="fas fa-map-marker-alt"></i>
                                 </div>
                                 <div class="content">
-                                    <strong>Address:</strong>
-                                    8841 00200, Nairobi, Kenya
+                                    <strong>Ruiru Office:</strong>
+                                    Jacaranda Plaza, 2nd Floor, Ruiru<br>
+                                    <strong class="d-inline-block mt-2">Kiambu Road Office:</strong>
+                                    Elroy Hub, Kiambu Road (Opposite Five Star Estate)
                                 </div>
                             </li>
                             <li>
@@ -97,7 +71,7 @@
                                 </div>
                                 <div class="content">
                                     <strong>Email:</strong>
-                                    <a href="mailto:info@sequaflow.com">info@sequaflow.com</a>
+                                    <a href="mailto:<%= site.email %>"><%= site.email %></a>
                                 </div>
                             </li>
                             <li>
@@ -105,27 +79,31 @@
                                     <i class="fas fa-phone"></i>
                                 </div>
                                 <div class="content">
-                                    <strong>Phone:</strong>
-                                    <a href="tel:+254748144434">+254 748 144 434</a>
+                                    <strong>Call or WhatsApp:</strong>
+                                    <% site.phones.forEach(function(phone, idx) { %>
+                                        <a href="tel:<%= phone.href %>"><%= phone.display %></a><%= idx < site.phones.length - 1 ? ' / ' : '' %>
+                                    <% }); %>
                                 </div>
                             </li>
                         </ul>
                     </div>
                 </div>
-                <!-- Single Itme -->
+                <!-- End Single Item -->
 
             </div>
         </div>
+    </div>
 </footer>
 
 <!-- Start Footer Bottom -->
-<footer class="footer-bottom text-center" style="background: black; padding: 10px;">
-    <div class="row">
-        <div class="col-lg-12">
-            <p>© Copyright <%= new Date().getFullYear() %> | All Rights Reserved | SequaFlow</p>
+<footer class="footer-bottom text-center" style="background: black; padding: 14px;">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <p style="margin-bottom: 4px;">&copy; <%= new Date().getFullYear() %> <%= site.companyName %>. All Rights Reserved. | <a href="/privacy-policy" style="color:#ccc;">Privacy Policy</a> | <a href="/terms-and-conditions" style="color:#ccc;">Terms &amp; Conditions</a> | <a href="/sitemap.xml" style="color:#ccc;">Sitemap</a></p>
+            </div>
         </div>
     </div>
-    <!-- End Footer Bottom -->
 </footer>
 <!-- End Footer -->
 

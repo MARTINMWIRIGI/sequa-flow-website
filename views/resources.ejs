@@ -1,0 +1,79 @@
+<%- include('partials/header') %>
+
+<%- include('partials/breadcrumb', { headerName: 'Resources' }) %>
+
+<!-- Start Resources / Blog Grid
+    ============================================= -->
+<div class="blog-area full-blog default-padding">
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-lg-8 offset-lg-2">
+                <div class="site-heading text-center mb-4">
+                    <h5 class="sub-title">Guides &amp; Operational Insights</h5>
+                    <h2 class="title">Practical Perspectives for Schools, Fleets &amp; Facilities</h2>
+                    <p>Explore guides on school transport coordination, fleet fuel accountability, digital visitor management and smart property security in Kenya.</p>
+                </div>
+            </div>
+            <div class="col-12 d-flex flex-wrap justify-content-center gap-2 mb-3">
+                <button class="btn btn-theme btn-sm radius resource-filter-btn" type="button" data-resource-filter="all">All Topics</button>
+                <button class="btn btn-outline-dark btn-sm radius resource-filter-btn" type="button" data-resource-filter="School Transport Guide">School Transport</button>
+                <button class="btn btn-outline-dark btn-sm radius resource-filter-btn" type="button" data-resource-filter="Fleet & Fuel Insights">Fleet &amp; Fuel</button>
+                <button class="btn btn-outline-dark btn-sm radius resource-filter-btn" type="button" data-resource-filter="Visitor Management">Visitor Management</button>
+                <button class="btn btn-outline-dark btn-sm radius resource-filter-btn" type="button" data-resource-filter="Smart Security Guide">Smart Security</button>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <% resources.forEach(function(article) { %>
+                <div class="col-lg-6" data-resource-category="<%= article.category %>">
+                    <div class="blog-style-one border rounded overflow-hidden h-100 d-flex flex-column">
+                        <div class="thumb">
+                            <a href="/resources/<%= article.slug %>">
+                                <img src="<%= article.image %>" alt="<%= article.imageAlt %>" loading="lazy">
+                            </a>
+                        </div>
+                        <div class="info p-4 d-flex flex-column flex-grow-1">
+                            <div class="meta mb-2">
+                                <ul>
+                                    <li><i class="fas fa-folder-open"></i> <%= article.category %></li>
+                                    <li><i class="fas fa-calendar-alt"></i> <%= article.publishedAt %></li>
+                                    <li><i class="fas fa-clock"></i> <%= article.readTime %></li>
+                                </ul>
+                            </div>
+                            <h3 class="post-title"><a href="/resources/<%= article.slug %>"><%= article.title %></a></h3>
+                            <p><%= article.excerpt %></p>
+                            <div class="mt-auto pt-2">
+                                <a class="button-regular" href="/resources/<%= article.slug %>">Read Guide <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+    </div>
+</div>
+<!-- End Resources Grid -->
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var buttons = document.querySelectorAll('.resource-filter-btn');
+    var cards = document.querySelectorAll('[data-resource-category]');
+    buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var target = btn.getAttribute('data-resource-filter');
+            buttons.forEach(function (b) {
+                b.classList.remove('btn-theme');
+                b.classList.add('btn-outline-dark');
+            });
+            btn.classList.remove('btn-outline-dark');
+            btn.classList.add('btn-theme');
+            cards.forEach(function (card) {
+                var cat = card.getAttribute('data-resource-category');
+                card.style.display = (target === 'all' || cat === target) ? '' : 'none';
+            });
+        });
+    });
+});
+</script>
+
+<%- include('partials/footer') %>

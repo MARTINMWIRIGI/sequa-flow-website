@@ -1,4 +1,5 @@
 <%- include('partials/header') %>
+
 <%- include('partials/slider') %>
 
 <!-- Start About 
@@ -6,41 +7,50 @@
 <div class="about-style-one-area default-padding overflow-hidden">
     <div class="container">
         <div class="row align-center">
-            <div class="col-xl-6 col-lg-5">
+            <div class="col-xl-5 col-lg-5">
                 <div class="about-style-one-thumb">
-                    <img src="/img/1.jpg" alt="Image Not Found">
+                    <img src="/img/1.jpg" alt="SequaFlow technology platforms for Kenyan businesses and institutions">
+                    <div class="animation-shape">
+                        <img src="/images/9.png" alt="Decorative geometric accent">
+                    </div>
                 </div>
             </div>
-            <div class="col-xl-5 offset-xl-1 col-lg-6 offset-lg-1">
+            <div class="col-xl-6 offset-xl-1 col-lg-7">
                 <div class="about-style-one-info">
-
-                    <h2 class="title">Who we are, SequaFlow</h2>
+                    <h5 class="sub-title">About Sequa Limited</h5>
+                    <h2 class="title">Making Homes and Businesses Safer and Smarter</h2>
                     <p>
-                        SequaFlow, a platform by Sequa Ltd, was built to solve modern security and operational challenges across homes, businesses, and institutions. As environments become more dynamic, the need for intelligent, real-time monitoring and access control systems continues to grow.
+                        Sequa Limited builds and deploys SequaFlow—practical technology platforms that help schools, transport operators, logistics fleets, corporate offices and commercial properties across Kenya and East Africa replace fragmented manual records with connected digital control.
                     </p>
                     <p>
-                        Our solutions integrate mobile technology, biometrics, QR systems, and real-time data to deliver seamless security, visitor management, and operational visibility. From residential estates to hospitals, schools, and corporate spaces, SequaFlow provides reliable systems that enhance safety, efficiency, and control.
+                        Whether coordinating daily school bus routes with Maya, monitoring fleet fuel expenses, or modernising reception check-ins with SequaPass, our focus stays grounded in everyday operational visibility and safer decision-making.
                     </p>
+                    <a class="btn btn-theme btn-md radius animation mt-2" href="/about">Learn About Sequa Limited</a>
 
                     <ul class="top-feature">
                         <li>
+                            <div class="icon">
+                                <i class="fas fa-eye fa-3x mb-3" style="color: #04000b;" aria-hidden="true"></i>
+                            </div>
                             <div class="info">
                                 <h4>Our Vision</h4>
                                 <p>
-                                    To become a leading provider of intelligent security and monitoring solutions across Africa, transforming how people and organizations manage access, safety, and operations.
+                                    To be a trusted technology partner across Kenya and East Africa, empowering schools, businesses and organisations with safer, smarter operations.
                                 </p>
                             </div>
                         </li>
                         <li>
+                            <div class="icon">
+                                <i class="fas fa-cogs fa-3x mb-3" style="color: #ffffff;" aria-hidden="true"></i>
+                            </div>
                             <div class="info">
                                 <h4>Our Mission</h4>
                                 <p>
-                                    To deliver innovative, reliable, and scalable digital systems that provide real-time security, seamless access control, and operational efficiency across all sectors.
+                                    Better visibility. Better control. Smarter decisions—delivering practical technology that simplifies everyday operations without unnecessary complexity.
                                 </p>
                             </div>
                         </li>
                     </ul>
-
                 </div>
             </div>
         </div>
@@ -48,183 +58,267 @@
 </div>
 <!-- End About -->
 
-<!-- Start Services 
+<!-- Start Services / Core Solutions
     ============================================= -->
 <div class="services-style-one-area bg-gray default-padding bottom-less">
     <div class="shape-right-top" style="background-image: url(/images/9.png);"></div>
     <div class="container">
-
         <div class="row">
-            <div class="col-lg-6 offset-lg-3">
+            <div class="col-lg-8 offset-lg-2">
                 <div class="site-heading text-center">
-                    <h5 class="sub-title">What we do</h5>
-                    <h2 class="title">Our Smart Solutions</h2>
+                    <h5 class="sub-title">What We Offer</h5>
+                    <h2 class="title">Our Core Technology Solutions</h2>
+                    <p>
+                        Seven focused platforms designed for school transport coordination, transport dispatch, fleet and fuel accountability, digital visitor management, smart security and business automation.
+                    </p>
                 </div>
             </div>
         </div>
-
-        <div class="row">
-            <!-- Single Item -->
-            <div class="col-lg-4 col-md-6 service-one-single">
-                <div class="service-style-one-item">
-                    <div class="thumb">
-                        <img src="/img/services/1.jpg" alt="Image Not Found">
-                    </div>
-                    <div class="info">
-                        <div class="top">
-                            <h4><a href="/products">Visitor <span>Management</span></a></h4>
-                        </div>
-                        <p>
-                            Secure and seamless visitor booking systems with QR codes, biometric verification, and real-time access control for homes, offices, and institutions.
-                        </p>
-                    </div>
-
-                </div>
-            </div>
-            <!-- End Single Item -->
-
-            <!-- Single Item -->
-            <div class="col-lg-4 col-md-6 service-one-single">
-                <div class="service-style-one-item">
-                    <div class="farmer-style-one-item">
+        <div class="row g-4">
+            <% solutions.forEach(function(sol) { %>
+                <div class="col-xl-4 col-md-6">
+                    <div class="service-style-one-item">
                         <div class="thumb">
-                            <img src="/img/services/2.jpg" alt="Image Not Found">
+                            <img src="<%= sol.image %>" alt="<%= sol.imageAlt %>" loading="lazy">
+                        </div>
+                        <div class="info">
+                            <span class="d-block mb-2" style="font-size: 13px; font-weight: 600; text-transform: uppercase; color: #49a760;"><%= sol.category %><% if (sol.featured) { %> &middot; Featured<% } %></span>
+                            <h4><a href="<%= sol.url %>"><%= sol.name %></a></h4>
+                            <p><%= sol.cardSummary %></p>
+                        </div>
+                        <div class="card-actions">
+                            <a href="<%= sol.url %>" style="font-weight: 700; color: #04000b;">Explore Solution</a>
+                            <a class="btn-angle" href="<%= sol.url %>" aria-label="Learn more about <%= sol.name %>">
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
                         </div>
                     </div>
-                    <div class="info">
-                        <div class="top">
-                            <h4><a href="/products">Remote <span>Monitoring</span></a></h4>
-                        </div>
-                        <p>
-                            Monitor homes, businesses, and facilities remotely with live video streaming, playback, alerts, and actionable insights directly from your mobile device.
-                        </p>
+                </div>
+            <% }); %>
 
+            <!-- Direct Consultation Card to balance the 8th slot in the 4-column/3-column grid -->
+            <div class="col-xl-4 col-md-6">
+                <div class="service-style-one-item" style="background: #1f4e3d; color: #ffffff;">
+                    <div class="info">
+                        <span class="d-block mb-2" style="font-size: 13px; font-weight: 600; text-transform: uppercase; color: #f7c35f;">Tailored Consultation</span>
+                        <h4><a href="/contact" style="color: #ffffff;">Not Sure Which Platform Fits First?</a></h4>
+                        <p style="color: rgba(255,255,255,0.88);">
+                            Tell our Nairobi team whether your priority is school bus coordination, fleet fuel control, visitor access or property security. We will recommend a practical rollout path.
+                        </p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/contact" style="font-weight: 700; color: #f7c35f;">Request a Consultation</a>
+                        <a class="btn-angle" href="/contact" aria-label="Request a Consultation">
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
                     </div>
                 </div>
             </div>
-            <!-- End Single Item -->
-
-            <!-- Single Item -->
-            <div class="col-lg-4 col-md-6 service-one-single">
-                <div class="service-style-one-item">
-                    <div class="thumb">
-                        <img src="/img/services/3.jpg" alt="Image Not Found">
-                    </div>
-                    <div class="info">
-                        <div class="top">
-                            <h4><a href="/products">Access Control <span>Systems</span></a></h4>
-                        </div>
-                        <p>
-                            Advanced access systems using biometrics, smart wristbands, and QR technology to manage movement, attendance, and secure operations across sectors.
-                        </p>
-
-                    </div>
-                </div>
-            </div>
-            <!-- End Single Item -->
         </div>
     </div>
 </div>
 <!-- End Services -->
 
-
-<!-- Start Benifits 
+<!-- Start Benefits / Why Choose Sequa Ltd & Maya Highlights
     ============================================= -->
-<div class="benifits-area default-padding-top video-bg-live bg-cover mt--50 mt-md-0 mt-xs-0" style="background-image: url(/images/16.jpg);">
-    <div class="player" data-property="{videoURL:'w9eRIGTHKJM',containment:'.video-bg-live', showControls:false, autoPlay:true, zoom:0, loop:true, mute:true, startAt:13, opacity:1, quality:'default'}"></div>
+<div class="benifits-area default-padding-top video-bg-live bg-cover mt--50 mt-md-0 mt-xs-0" style="background-image: url(/img/solutions/hero-operations-nairobi.jpg);">
     <div class="shape-top-center" style="background-image: url(/images/10.png);"></div>
     <div class="container">
         <div class="row">
-            <div class="col-xl-6 col-lg-7">
+            <div class="col-xl-5 col-lg-5"></div>
+            <div class="col-xl-7 col-lg-7">
                 <div class="benifit-items text-light">
-                    <h2 class="title">Security Innovation Hub</h2>
+                    <h5 class="sub-title">Why Choose Sequa Ltd?</h5>
+                    <h2 class="title">Dependable Technology &amp; Dedicated Support</h2>
                     <p>
-                        SequaFlow develops and deploys advanced digital security solutions that combine biometric systems, real-time monitoring, and intelligent access control across multiple sectors.
+                        From <strong>Maya School Transport &amp; Sequa Geotag</strong> to Fleet Fuel Management, SequaPass Visitor Management and Smart Security, Sequa Ltd delivers practical technology backed by local commitment:
                     </p>
                     <ul class="list-standard">
-                        <li>Visitor booking & QR code verification systems</li>
-                        <li>Biometric and facial recognition technology</li>
-                        <li>Real-time remote monitoring & alerts</li>
-                        <li>Integrated platforms for homes, businesses, and institutions</li>
+                        <% site.whyChooseSequa.forEach(function(item) { %>
+                            <li><strong><%= item.title %>:</strong> <%= item.description %></li>
+                        <% }); %>
+                        <li><strong>Sequa Geotag:</strong> Wearable clip-on trip protection for school excursions &amp; versatile tracking with dashcams for private cars</li>
                     </ul>
+                    <div class="product-count">
+                        <img src="/images/10.png" alt="SequaFlow operational support" loading="lazy">
+                        <div class="info">
+                            <h4>Get In Touch With Sequa Ltd</h4>
+                            <p class="mb-2">
+                                <strong>Call or WhatsApp:</strong>
+                                <% site.phones.forEach(function(p, idx) { %>
+                                    <a href="tel:<%= p.href %>" style="color:#f7c35f; font-weight:700;"><%= p.display %></a><%= idx < site.phones.length - 1 ? ' | ' : '' %>
+                                <% }); %><br>
+                                <strong>Email:</strong> <a href="mailto:<%= site.email %>" style="color:#ffffff; text-decoration:underline;"><%= site.email %></a><br>
+                                <strong>Offices:</strong> Ruiru (Jacaranda Plaza, 2nd Floor) &amp; Kiambu Rd (Elroy Hub, Opp. Five Star Estate)
+                            </p>
+                            <div class="d-flex flex-wrap gap-2 mt-2">
+                                <a class="btn btn-theme btn-sm radius animation" href="tel:<%= site.phoneHref %>">Call <%= site.phoneDisplay %></a>
+                                <a class="btn btn-light btn-sm radius" href="/contact">Request a Demo</a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
-<!-- End Benifits -->
-<!-- Start Blog 
+<!-- End Benefits -->
+
+<!-- Start Featured Spotlights & Guides
     ============================================= -->
 <div class="blog-area home-blog default-padding bottom-less">
     <div class="container">
         <div class="row">
             <div class="col-lg-8 offset-lg-2">
                 <div class="site-heading text-center">
-                    <h5 class="sub-title">Deployments</h5>
-                    <h2 class="title">Recent SequaFlow Implementations</h2>
+                    <h5 class="sub-title">Featured Solutions &amp; Guides</h5>
+                    <h2 class="title">Maya, Sequa Geotag &amp; Fleet Cost Control</h2>
                 </div>
             </div>
         </div>
-    </div>
-    <div class="container">
-        <div class="row">
-            <!-- Single Item -->
-            <div class="col-xl-6 col-md-12 mb-30">
-                <div class="blog-style-one">
-                    <div class="thumb">
-                        <img src="/img/5.jpg" alt="Image Not Found">
-                        <div class="overlay text-light">
-                            <h3 class="post-title"><a href="/services">Residential Estate Visitor Management</a></h3>
-                            <p>
-                                Deployment of SequaHome system enabling residents to pre-book visitors with secure code verification and real-time gate access control.
-                            </p>
+        <div class="row g-4">
+            <!-- Featured Spotlight: Maya -->
+            <div class="col-xl-6 col-md-12">
+                <div class="blog-style-one overlay-card">
+                    <img src="/img/solutions/maya-school-transport-kenya.jpg" alt="School bus arriving safely at a Kenyan school campus" loading="lazy">
+                    <div class="overlay text-light">
+                        <div class="meta">
+                            <ul>
+                                <li><i class="fas fa-bus"></i> <%= site.mayaTagline %></li>
+                            </ul>
                         </div>
+                        <h3 class="post-title">
+                            <a href="/solutions/maya-school-transport-management-system">Maya School Transport System &amp; Sequa Geotag</a>
+                        </h3>
+                        <p>
+                            Total visibility across your school bus fleet—Bus Live Location, Student Pick Up Reports, Passengers Onboard / Dashcam Reports, Optimum Routing, Bonnet Alerts and wearable Sequa Geotags.
+                        </p>
+                        <a class="button-regular" href="/solutions/maya-school-transport-management-system">Explore Maya &amp; Geotag <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
             </div>
-            <!-- End Single Item -->
-
-            <!-- Single Item -->
-            <div class="col-xl-3 col-md-6 mb-30">
+            <!-- Spotlight 2: Fleet Fuel Management -->
+            <div class="col-xl-3 col-md-6">
                 <div class="blog-style-one">
                     <div class="thumb">
-                        <a href="/services"><img src="/images/3_3.jpg" alt="Image Not Found"></a>
+                        <a href="/solutions/fleet-fuel-management-system">
+                            <img src="/img/solutions/fleet-fuel-management-kenya.jpg" alt="Commercial fleet vehicles beside a depot fueling bay" loading="lazy">
+                        </a>
                     </div>
                     <div class="info">
                         <div class="meta">
                             <ul>
-                                <li>
-                                    <a href="/services">Corporate Office Setup</a>
-                                </li>
+                                <li><i class="fas fa-gas-pump"></i> Fleet Cost Control</li>
                             </ul>
                         </div>
-                        <h3 class="post-title"><a href="/services">QR-Based Office Access Control System</a></h3>
+                        <h4 class="post-title">
+                            <a href="/solutions/fleet-fuel-management-system">Know Where Your Fleet Fuel Goes</a>
+                        </h4>
+                        <p>
+                            Fuel Consumption Analytics, bonnet-opening tamper alerts and odometer-linked logs to control operating expenses.
+                        </p>
+                        <a class="button-regular" href="/solutions/fleet-fuel-management-system">Explore Fuel System <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
             </div>
-            <!-- End Single Item -->
-
-            <!-- Single Item -->
-            <div class="col-xl-3 col-md-6 mb-30">
+            <!-- Spotlight 3: Resources & Guides -->
+            <div class="col-xl-3 col-md-6">
                 <div class="blog-style-one">
                     <div class="thumb">
-                        <a href="/services"><img src="/images/2_3.jpg" alt="Image Not Found"></a>
+                        <a href="/resources">
+                            <img src="/img/solutions/sequapass-visitor-management.jpg" alt="Modern corporate reception desk with digital visitor kiosk" loading="lazy">
+                        </a>
                     </div>
                     <div class="info">
                         <div class="meta">
                             <ul>
-                                <li>
-                                    <a href="/services">Institution Deployment</a>
-                                </li>
+                                <li><i class="fas fa-book-open"></i> Guides &amp; Sectors</li>
                             </ul>
                         </div>
-                        <h3 class="post-title"><a href="/services">Student Tracking & Transport Monitoring</a></h3>
+                        <h4 class="post-title">
+                            <a href="/resources">Operational Guides &amp; Industries Served</a>
+                        </h4>
+                        <p>
+                            Explore practical guides on school transport, fleet fuel accountability, SequaPass visitor entry and industries we serve.
+                        </p>
+                        <a class="button-regular" href="/resources">Browse Resources <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
             </div>
-            <!-- End Single Item -->
         </div>
     </div>
 </div>
-<!-- End Blog -->
+<!-- End Featured Spotlights -->
+
+<!-- Start FAQ & Main CTA
+    ============================================= -->
+<div class="faq-style-one bg-gray default-padding">
+    <div class="container">
+        <div class="row align-center">
+            <div class="col-lg-5 mb-4 mb-lg-0">
+                <h5 class="sub-title">Speak With Sequa Ltd</h5>
+                <h2 class="title mb-3">Ready to Get Started?</h2>
+                <p class="mb-2">
+                    <strong>Call or WhatsApp:</strong> <a href="tel:<%= site.phoneHref %>" style="color:#49a760; font-weight:700;"><%= site.phoneDisplay %></a> | <a href="tel:+254141927796" style="color:#04000b; font-weight:600;">0141 927 796</a> | <a href="tel:+254141927798" style="color:#04000b; font-weight:600;">0141 927 798</a>
+                </p>
+                <p class="mb-2">
+                    <strong>Email:</strong> <a href="mailto:<%= site.email %>" style="color:#49a760; font-weight:700;"><%= site.email %></a>
+                </p>
+                <p class="mb-3">
+                    <strong>Physical Offices:</strong><br>
+                    Ruiru: Jacaranda Plaza, 2nd Floor, Ruiru<br>
+                    Kiambu Road: Elroy Hub, Kiambu Road (Opp. Five Star Estate)
+                </p>
+                <div class="mt-3 d-flex flex-wrap gap-2">
+                    <a class="btn btn-theme btn-md radius animation" href="/contact">Request a Consultation</a>
+                    <a class="btn btn-dark btn-md radius" href="<%= site.whatsappHref %>" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-whatsapp"></i> WhatsApp <%= site.phoneDisplay %>
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="accordion" id="homeFaqAccordion">
+                    <div class="accordion-item bg-transparent border-0 border-bottom">
+                        <h3 class="accordion-header" id="faqHeadingOne">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseOne" aria-expanded="true" aria-controls="faqCollapseOne">
+                                Who is SequaFlow designed for?
+                            </button>
+                        </h3>
+                        <div id="faqCollapseOne" class="accordion-collapse collapse show" aria-labelledby="faqHeadingOne" data-bs-parent="#homeFaqAccordion">
+                            <div class="accordion-body">
+                                SequaFlow serves schools, transport operators, logistics fleets, corporate offices, residential estates, commercial properties and security-conscious institutions across Kenya and East Africa.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item bg-transparent border-0 border-bottom">
+                        <h3 class="accordion-header" id="faqHeadingTwo">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseTwo" aria-expanded="false" aria-controls="faqCollapseTwo">
+                                Can we start with one platform like Maya or Fleet Fuel Management?
+                            </button>
+                        </h3>
+                        <div id="faqCollapseTwo" class="accordion-collapse collapse" aria-labelledby="faqHeadingTwo" data-bs-parent="#homeFaqAccordion">
+                            <div class="accordion-body">
+                                Yes. Most organisations start with their highest operational priority—such as Maya for daily school bus coordination or Fleet Fuel Management for cost oversight—and add other SequaFlow solutions later.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item bg-transparent border-0 border-bottom">
+                        <h3 class="accordion-header" id="faqHeadingThree">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseThree" aria-expanded="false" aria-controls="faqCollapseThree">
+                                How do we schedule a consultation or visit your offices?
+                            </button>
+                        </h3>
+                        <div id="faqCollapseThree" class="accordion-collapse collapse" aria-labelledby="faqHeadingThree" data-bs-parent="#homeFaqAccordion">
+                            <div class="accordion-body">
+                                Call or WhatsApp <strong><%= site.phoneDisplay %></strong> (also 0141 927 796 / 0141 927 798), email <a href="mailto:<%= site.email %>" style="color:#49a760; font-weight:600;"><%= site.email %></a>, submit our <a href="/contact" style="color:#49a760; font-weight:600;">Contact form</a>, or visit us at Jacaranda Plaza (2nd Floor, Ruiru) or Elroy Hub (Kiambu Road, Opposite Five Star Estate).
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End FAQ -->
+
 <%- include('partials/footer') %>

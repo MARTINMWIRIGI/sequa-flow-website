@@ -4,6 +4,7 @@ import crypto from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
+import { INDUSTRIES, RESOURCES, SITE, SOLUTIONS } from './data/siteData.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -13,12 +14,11 @@ const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
 const SESSION_COOKIE = 'sequaflow_session';
 
-// In-memory stores (ephemeral; replaced by Cloud SQL or Firestore for production persistence)
+// In-memory stores (ephemeral; connect Cloud SQL or Firestore for production persistence)
 const usersByEmail = new Map();
 const sessions = new Map();
 const contactMessages = [];
 
-// Seed demo account
 usersByEmail.set('demo@sequaflow.com', {
     id: '1',
     name: 'SequaFlow Demo User',
@@ -35,6 +35,56 @@ function escapeHtml(value) {
         .replace(/'/g, '&#39;');
 }
 
+function getBaseUrl(req) {
+    if (process.env.APP_URL) {
+        return process.env.APP_URL.replace(/\/$/, '');
+    }
+    const proto = req.headers['x-forwarded-proto'] || req.protocol || 'https';
+    const host = req.get('host');
+    return host ? `${proto}://${host}` : SITE.domain;
+}
+
+function buildOrganizationSchema(baseUrl) {
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'Organization',
+        name: SITE.companyName,
+        alternateName: [SITE.brandName, SITE.socialHandle],
+        url: baseUrl,
+        email: SITE.email,
+        telephone: SITE.phoneDisplay,
+        contactPoint: SITE.phones.map((p) => ({
+            '@type': 'ContactPoint',
+            telephone: p.display,
+            contactType: 'customer service',
+            areaServed: 'KE',
+            availableLanguage: ['English', 'Swahili'],
+        })),
+        location: SITE.offices.map((office) => ({
+            '@type': 'Place',
+            name: office.name,
+            address: {
+                '@type': 'PostalAddress',
+                streetAddress: office.address,
+                addressCountry: 'KE',
+            },
+        })),
+    };
+}
+
+function buildBreadcrumbSchema(baseUrl, items) {
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: items.map((item, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: item.name,
+            item: `${baseUrl}${item.path}`,
+        })),
+    };
+}
+
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
@@ -47,7 +97,12 @@ app.use((req, res, next) => {
     const sid = req.cookies?.[SESSION_COOKIE];
     const user = sid ? sessions.get(sid) || null : null;
     res.locals.user = user;
+    res.locals.site = SITE;
+    res.locals.solutions = SOLUTIONS;
+    res.locals.industries = INDUSTRIES;
+    res.locals.resources = RESOURCES;
     res.locals.currentRoute = '';
+    res.locals.ogImage = `${getBaseUrl(req)}/img/solutions/hero-operations-nairobi.jpg`;
     next();
 });
 
@@ -56,113 +111,404 @@ app.get('/health', (_req, res) => {
     res.json({ status: 'ok' });
 });
 
-// Public marketing routes (matching routes/web.php)
-app.get('/', (_req, res) => {
+// Technical SEO: robots.txt & sitemap.xml
+app.get('/robots.txt', (req, res) => {
+    const baseUrl = getBaseUrl(req);
+    res.type('text/plain').send(
+        `User-agent: *\nAllow: /\nDisallow: /dashboard\nDisallow: /login\nDisallow: /register\n\nSitemap: ${baseUrl}/sitemap.xml\n`
+    );
+});
+
+app.get('/sitemap.xml', (req, res) => {
+    const baseUrl = getBaseUrl(req);
+    const today = new Date().toISOString().split('T')[0];
+
+    const staticPaths = [
+        { path: '/', priority: '1.0', changefreq: 'weekly' },
+        { path: '/about', priority: '0.8', changefreq: 'monthly' },
+        { path: '/solutions', priority: '0.9', changefreq: 'weekly' },
+        { path: '/industries', priority: '0.8', changefreq: 'monthly' },
+        { path: '/resources', priority: '0.8', changefreq: 'weekly' },
+        { path: '/contact', priority: '0.9', changefreq: 'monthly' },
+        { path: '/privacy-policy', priority: '0.3', changefreq: 'yearly' },
+        { path: '/terms-and-conditions', priority: '0.3', changefreq: 'yearly' },
+    ];
+
+    const solutionPaths = SOLUTIONS.map((sol) => ({
+        path: sol.url,
+        priority: sol.featured ? '0.95' : '0.85',
+        changefreq: 'monthly',
+    }));
+
+    const resourcePaths = RESOURCES.map((article) => ({
+        path: `/resources/${article.slug}`,
+        priority: '0.7',
+        changefreq: 'monthly',
+    }));
+
+    const urls = [...staticPaths, ...solutionPaths, ...resourcePaths];
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
+        .map(
+            (u) =>
+                `  <url>\n    <loc>${escapeHtml(`${baseUrl}${u.path}`)}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`
+        )
+        .join('\n')}\n</urlset>`;
+
+    res.type('application/xml').send(xml);
+});
+
+// Homepage
+app.get('/', (req, res) => {
+    const baseUrl = getBaseUrl(req);
     res.render('home', {
-        pageTitle: 'Home',
         currentRoute: 'home',
+        seoTitle: 'SequaFlow | Making Homes & Businesses Safer & Smarter in Kenya',
+        seoDescription:
+            'SequaFlow by Sequa Limited provides school transport management (Maya), fleet and fuel management, SequaPass visitor management, smart security and automation in Kenya.',
+        canonicalUrl: `${baseUrl}/`,
+        jsonLd: [
+            buildOrganizationSchema(baseUrl),
+            {
+                '@context': 'https://schema.org',
+                '@type': 'WebSite',
+                name: SITE.brandName,
+                url: baseUrl,
+            },
+        ],
     });
 });
 
-app.get('/about', (_req, res) => {
+// About Us
+app.get('/about-us', (_req, res) => res.redirect(301, '/about'));
+
+app.get('/about', (req, res) => {
+    const baseUrl = getBaseUrl(req);
+    const aboutFaqs = [
+        {
+            q: 'What does Sequa Limited do?',
+            a: 'Sequa Limited provides technology solutions focused on school transport management, fleet operations, fuel management, visitor management, smart security and business automation.',
+        },
+        {
+            q: 'What is SequaFlow?',
+            a: 'SequaFlow is the brand through which Sequa Limited presents its technology solutions for homes, businesses, schools and organisations.',
+        },
+        {
+            q: 'Which organisations can work with SequaFlow?',
+            a: 'SequaFlow serves a range of potential customers, including schools, transport operators, fleet managers, corporate organisations and businesses seeking technology-driven solutions.',
+        },
+        {
+            q: 'Does SequaFlow provide school transport management solutions?',
+            a: "Yes. Maya School Transport Management System is one of the company's featured solutions, designed for school transportation management.",
+        },
+        {
+            q: 'How can I enquire about a solution?',
+            a: "You can contact SequaFlow through the website's contact page or use the available verified contact channels to discuss your requirements.",
+        },
+        {
+            q: 'Can I request a product demonstration?',
+            a: 'Interested organisations can contact the SequaFlow team to enquire about demonstrations and discuss the suitability of a solution.',
+        },
+        {
+            q: 'Does SequaFlow provide customised technology solutions?',
+            a: "Contact the team to discuss your organisation's requirements and determine what solutions may be suitable.",
+        },
+    ];
+
     res.render('about', {
-        pageTitle: 'About',
         currentRoute: 'about',
+        seoTitle: 'About SequaFlow | Smart Technology Solutions in Kenya',
+        seoDescription:
+            'Discover SequaFlow, the technology solutions brand of Sequa Limited. Explore smart solutions for school transport, fleet management, visitor management and security.',
+        canonicalUrl: `${baseUrl}/about`,
+        aboutFaqs,
+        jsonLd: [
+            buildOrganizationSchema(baseUrl),
+            buildBreadcrumbSchema(baseUrl, [
+                { name: 'Home', path: '/' },
+                { name: 'About Us', path: '/about' },
+            ]),
+            {
+                '@context': 'https://schema.org',
+                '@type': 'FAQPage',
+                mainEntity: aboutFaqs.map((faq) => ({
+                    '@type': 'Question',
+                    name: faq.q,
+                    acceptedAnswer: {
+                        '@type': 'Answer',
+                        text: faq.a,
+                    },
+                })),
+            },
+        ],
     });
 });
 
-app.get('/services', (_req, res) => {
-    res.render('products', {
-        pageTitle: 'Services',
-        currentRoute: 'services',
+// Solutions Overview
+app.get('/solutions', (req, res) => {
+    const baseUrl = getBaseUrl(req);
+    res.render('solutions', {
+        currentRoute: 'solutions',
+        seoTitle: 'Smart Transport, Fleet, Security & Business Solutions | SequaFlow',
+        seoDescription:
+            'Explore SequaFlow platforms in Kenya: Maya School Transport, Transport Management, Fleet & Fuel Management, SequaPass Visitor Management, Smart Security and Automation.',
+        canonicalUrl: `${baseUrl}/solutions`,
+        jsonLd: [
+            buildBreadcrumbSchema(baseUrl, [
+                { name: 'Home', path: '/' },
+                { name: 'Solutions', path: '/solutions' },
+            ]),
+        ],
     });
 });
 
-app.get('/partners', (_req, res) => {
-    res.render('partners', {
-        pageTitle: 'Partners',
-        currentRoute: 'partners',
-    });
-});
+// Legacy route redirects (301 permanent redirects)
+app.get('/products', (_req, res) => res.redirect(301, '/solutions'));
+app.get('/services', (_req, res) => res.redirect(301, '/solutions'));
+app.get('/partners', (_req, res) => res.redirect(301, '/about#partnerships'));
+app.get('/solutions/maya-school-transport', (_req, res) =>
+    res.redirect(301, '/solutions/maya-school-transport-management-system')
+);
+app.get('/solutions/transport-management', (_req, res) =>
+    res.redirect(301, '/solutions/transport-management-system')
+);
+app.get('/solutions/sequapass-visitor-management', (_req, res) =>
+    res.redirect(301, '/solutions/visitor-management-system')
+);
 
-app.get('/products', (_req, res) => {
-    res.render('services', {
-        pageTitle: 'Products',
-        currentRoute: 'products',
-    });
-});
-
-app.get('/contact', (_req, res) => {
-    res.render('contact', {
-        pageTitle: 'Contact',
-        currentRoute: 'contact',
-    });
-});
-
-// Contact form endpoint (supports both AJAX from public/js/main.js and standard POST)
-function handleContactSubmit(req, res) {
-    const name = String(req.body?.name || '').trim();
-    const email = String(req.body?.email || '').trim();
-    const phone = String(req.body?.phone || '').trim();
-    const comments = String(req.body?.comments || '').trim();
-
-    if (!name || !email || !comments) {
-        return res
-            .status(400)
-            .send('<div class="alert alert-error">Please provide your name, email address, and message.</div>');
+// Individual Solution Landing Pages
+app.get('/solutions/:slug', (req, res, next) => {
+    const solution = SOLUTIONS.find((s) => s.slug === req.params.slug);
+    if (!solution) {
+        return next();
     }
 
-    contactMessages.push({
+    const baseUrl = getBaseUrl(req);
+    const relatedSolutions = solution.relatedSlugs
+        .map((slug) => SOLUTIONS.find((s) => s.slug === slug))
+        .filter(Boolean);
+
+    const faqSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: solution.faqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.q,
+            acceptedAnswer: {
+                '@type': 'Answer',
+                text: faq.a,
+            },
+        })),
+    };
+
+    const softwareSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareApplication',
+        name: solution.name,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Web, Mobile',
+        provider: {
+            '@type': 'Organization',
+            name: SITE.companyName,
+            url: baseUrl,
+        },
+        description: solution.seoDescription,
+    };
+
+    res.render('solution-detail', {
+        currentRoute: `solutions.${solution.slug}`,
+        seoTitle: solution.seoTitle,
+        seoDescription: solution.seoDescription,
+        canonicalUrl: `${baseUrl}${solution.url}`,
+        ogImage: `${baseUrl}${solution.image}`,
+        solution,
+        relatedSolutions,
+        jsonLd: [
+            buildBreadcrumbSchema(baseUrl, [
+                { name: 'Home', path: '/' },
+                { name: 'Solutions', path: '/solutions' },
+                { name: solution.shortName, path: solution.url },
+            ]),
+            softwareSchema,
+            faqSchema,
+        ],
+    });
+});
+
+// Industries Page
+app.get('/industries', (req, res) => {
+    const baseUrl = getBaseUrl(req);
+    res.render('industries', {
+        currentRoute: 'industries',
+        seoTitle: 'Industries Served | Schools, Transport, Logistics & Security | SequaFlow',
+        seoDescription:
+            'See how schools, transport operators, logistics fleets, corporate offices and commercial facilities across Kenya use SequaFlow technology solutions.',
+        canonicalUrl: `${baseUrl}/industries`,
+        jsonLd: [
+            buildBreadcrumbSchema(baseUrl, [
+                { name: 'Home', path: '/' },
+                { name: 'Industries', path: '/industries' },
+            ]),
+        ],
+    });
+});
+
+// Resources / Blog Index
+app.get('/resources', (req, res) => {
+    const baseUrl = getBaseUrl(req);
+    res.render('resources', {
+        currentRoute: 'resources',
+        seoTitle: 'Resources, Technology Guides & Operational Insights | SequaFlow',
+        seoDescription:
+            'Read practical guides on school transport coordination, fleet fuel accountability, digital visitor management and smart security planning in Kenya.',
+        canonicalUrl: `${baseUrl}/resources`,
+        jsonLd: [
+            buildBreadcrumbSchema(baseUrl, [
+                { name: 'Home', path: '/' },
+                { name: 'Resources', path: '/resources' },
+            ]),
+        ],
+    });
+});
+
+// Individual Resource Article
+app.get('/resources/:slug', (req, res, next) => {
+    const article = RESOURCES.find((item) => item.slug === req.params.slug);
+    if (!article) {
+        return next();
+    }
+
+    const baseUrl = getBaseUrl(req);
+    const articleSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: article.title,
+        description: article.seoDescription,
+        image: `${baseUrl}${article.image}`,
+        datePublished: article.isoDate,
+        author: {
+            '@type': 'Organization',
+            name: SITE.companyName,
+        },
+        publisher: {
+            '@type': 'Organization',
+            name: SITE.companyName,
+        },
+    };
+
+    res.render('resource-article', {
+        currentRoute: 'resources',
+        seoTitle: article.seoTitle,
+        seoDescription: article.seoDescription,
+        canonicalUrl: `${baseUrl}/resources/${article.slug}`,
+        ogType: 'article',
+        ogImage: `${baseUrl}${article.image}`,
+        article,
+        jsonLd: [
+            buildBreadcrumbSchema(baseUrl, [
+                { name: 'Home', path: '/' },
+                { name: 'Resources', path: '/resources' },
+                { name: article.title, path: `/resources/${article.slug}` },
+            ]),
+            articleSchema,
+        ],
+    });
+});
+
+// Contact & Consultation
+app.get('/contact', (req, res) => {
+    const baseUrl = getBaseUrl(req);
+    const selectedSolution = req.query.solution ? String(req.query.solution) : '';
+    res.render('contact', {
+        currentRoute: 'contact',
+        seoTitle: 'Contact SequaFlow Kenya | Request a Consultation or Demo',
+        seoDescription:
+            'Contact Sequa Limited in Nairobi, Kenya to schedule a consultation or demonstration for Maya School Transport, Fleet Fuel Management, SequaPass or Smart Security.',
+        canonicalUrl: `${baseUrl}/contact`,
+        selectedSolution,
+        jsonLd: [
+            buildOrganizationSchema(baseUrl),
+            buildBreadcrumbSchema(baseUrl, [
+                { name: 'Home', path: '/' },
+                { name: 'Contact Us', path: '/contact' },
+            ]),
+        ],
+    });
+});
+
+// Preserved contact form backend submission handler (supports JSON fetch and legacy POST)
+function handleContactSubmit(req, res) {
+    const name = String(req.body?.name || '').trim();
+    const organisation = String(req.body?.organisation || '').trim();
+    const email = String(req.body?.email || '').trim();
+    const phone = String(req.body?.phone || '').trim();
+    const solution = String(req.body?.solution || '').trim();
+    const comments = String(req.body?.comments || '').trim();
+
+    const acceptsJson = req.headers.accept?.includes('application/json') || req.is('application/json');
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!name || !email || !emailRegex.test(email) || !comments) {
+        const errorMsg = 'Please provide a valid name, email address and message.';
+        if (acceptsJson) {
+            return res.status(400).json({ error: errorMsg });
+        }
+        return res.status(400).send(`<div class="alert alert-error">${errorMsg}</div>`);
+    }
+
+    contactMessages.unshift({
         id: contactMessages.length + 1,
         name,
+        organisation,
         email,
         phone,
+        solution,
         comments,
         createdAt: new Date().toISOString(),
     });
 
-    const safeName = escapeHtml(name);
-    return res.send(
-        `<div class="alert alert-success">Thank you, ${safeName}. Your message has been received by the SequaFlow team.</div>`
-    );
+    const successText = `Thank you, ${name}. Your consultation enquiry has been received by the SequaFlow team.`;
+    if (acceptsJson) {
+        return res.json({ ok: true, message: successText });
+    }
+    return res.send(`<div class="alert alert-success">${escapeHtml(successText)}</div>`);
 }
 
-app.post('/assets/mail/contact.php', handleContactSubmit);
 app.post('/contact', handleContactSubmit);
+app.post('/assets/mail/contact.php', handleContactSubmit);
 
-// Solution detail routes
-app.get('/solutions/maya-school-transport', (_req, res) => {
-    res.render('solutions/maya', { currentRoute: 'solutions.maya' });
+// Legal Pages
+app.get('/privacy-policy', (req, res) => {
+    const baseUrl = getBaseUrl(req);
+    res.render('privacy-policy', {
+        currentRoute: 'privacy',
+        seoTitle: 'Privacy Policy | Sequa Limited & SequaFlow',
+        seoDescription: 'Read how Sequa Limited handles website and consultation enquiry information on sequaflow.com.',
+        canonicalUrl: `${baseUrl}/privacy-policy`,
+    });
 });
 
-app.get('/solutions/transport-management', (_req, res) => {
-    res.render('solutions/transport', { currentRoute: 'solutions.transport' });
+app.get('/terms-and-conditions', (req, res) => {
+    const baseUrl = getBaseUrl(req);
+    res.render('terms-and-conditions', {
+        currentRoute: 'terms',
+        seoTitle: 'Terms and Conditions | Sequa Limited & SequaFlow',
+        seoDescription: 'Terms and conditions governing use of the SequaFlow website operated by Sequa Limited.',
+        canonicalUrl: `${baseUrl}/terms-and-conditions`,
+    });
 });
 
-app.get('/solutions/fleet-fuel-management', (_req, res) => {
-    res.render('solutions/fleet', { currentRoute: 'solutions.fleet' });
-});
-
-app.get('/solutions/sequapass-visitor-management', (_req, res) => {
-    res.render('solutions/sequapass', { currentRoute: 'solutions.sequapass' });
-});
-
-app.get('/solutions/smart-security-systems', (_req, res) => {
-    res.render('solutions/security', { currentRoute: 'solutions.security' });
-});
-
-app.get('/solutions/business-automation', (_req, res) => {
-    res.render('solutions/automation', { currentRoute: 'solutions.automation' });
-});
-
-// Auth routes
+// Client Portal Auth Routes (preserved)
 app.get('/login', (req, res) => {
     if (res.locals.user) {
         return res.redirect('/dashboard');
     }
+    const baseUrl = getBaseUrl(req);
     res.render('auth/login', {
-        pageTitle: 'Login',
         currentRoute: 'login',
+        seoTitle: 'Client Portal Login | SequaFlow',
+        seoDescription: 'Sign in to the SequaFlow client portal.',
+        canonicalUrl: `${baseUrl}/login`,
+        noIndex: true,
         error: null,
         status: req.query.status ? String(req.query.status) : null,
         email: '',
@@ -170,14 +516,18 @@ app.get('/login', (req, res) => {
 });
 
 app.post('/login', async (req, res) => {
+    const baseUrl = getBaseUrl(req);
     const email = String(req.body?.email || '').trim().toLowerCase();
     const password = String(req.body?.password || '');
 
     const user = usersByEmail.get(email);
     if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
         return res.status(401).render('auth/login', {
-            pageTitle: 'Login',
             currentRoute: 'login',
+            seoTitle: 'Client Portal Login | SequaFlow',
+            seoDescription: 'Sign in to the SequaFlow client portal.',
+            canonicalUrl: `${baseUrl}/login`,
+            noIndex: true,
             error: 'Invalid email address or password.',
             status: null,
             email,
@@ -190,13 +540,17 @@ app.post('/login', async (req, res) => {
     return res.redirect('/dashboard');
 });
 
-app.get('/register', (_req, res) => {
+app.get('/register', (req, res) => {
     if (res.locals.user) {
         return res.redirect('/dashboard');
     }
+    const baseUrl = getBaseUrl(req);
     res.render('auth/register', {
-        pageTitle: 'Register',
         currentRoute: 'register',
+        seoTitle: 'Create Portal Account | SequaFlow',
+        seoDescription: 'Register a SequaFlow portal account.',
+        canonicalUrl: `${baseUrl}/register`,
+        noIndex: true,
         error: null,
         name: '',
         email: '',
@@ -204,6 +558,7 @@ app.get('/register', (_req, res) => {
 });
 
 app.post('/register', async (req, res) => {
+    const baseUrl = getBaseUrl(req);
     const name = String(req.body?.name || '').trim();
     const email = String(req.body?.email || '').trim().toLowerCase();
     const password = String(req.body?.password || '');
@@ -211,8 +566,11 @@ app.post('/register', async (req, res) => {
 
     if (!name || !email || password.length < 6) {
         return res.status(400).render('auth/register', {
-            pageTitle: 'Register',
             currentRoute: 'register',
+            seoTitle: 'Create Portal Account | SequaFlow',
+            seoDescription: 'Register a SequaFlow portal account.',
+            canonicalUrl: `${baseUrl}/register`,
+            noIndex: true,
             error: 'Please enter your name, email, and a password of at least 6 characters.',
             name,
             email,
@@ -221,8 +579,11 @@ app.post('/register', async (req, res) => {
 
     if (password !== passwordConfirmation) {
         return res.status(400).render('auth/register', {
-            pageTitle: 'Register',
             currentRoute: 'register',
+            seoTitle: 'Create Portal Account | SequaFlow',
+            seoDescription: 'Register a SequaFlow portal account.',
+            canonicalUrl: `${baseUrl}/register`,
+            noIndex: true,
             error: 'Passwords do not match.',
             name,
             email,
@@ -231,8 +592,11 @@ app.post('/register', async (req, res) => {
 
     if (usersByEmail.has(email)) {
         return res.status(400).render('auth/register', {
-            pageTitle: 'Register',
             currentRoute: 'register',
+            seoTitle: 'Create Portal Account | SequaFlow',
+            seoDescription: 'Register a SequaFlow portal account.',
+            canonicalUrl: `${baseUrl}/register`,
+            noIndex: true,
             error: 'An account with this email already exists.',
             name,
             email,
@@ -266,18 +630,27 @@ app.get('/dashboard', (req, res) => {
     if (!res.locals.user) {
         return res.redirect('/login');
     }
+    const baseUrl = getBaseUrl(req);
     res.render('dashboard', {
-        pageTitle: 'Dashboard',
         currentRoute: 'dashboard',
+        seoTitle: 'Client Portal Dashboard | SequaFlow',
+        seoDescription: 'SequaFlow client portal dashboard.',
+        canonicalUrl: `${baseUrl}/dashboard`,
+        noIndex: true,
         contactCount: contactMessages.length,
+        enquiries: contactMessages.slice(0, 15),
     });
 });
 
 // 404 fallback
-app.use((_req, res) => {
-    res.status(404).render('home', {
-        pageTitle: 'Home',
-        currentRoute: 'home',
+app.use((req, res) => {
+    const baseUrl = getBaseUrl(req);
+    res.status(404).render('404', {
+        currentRoute: '404',
+        seoTitle: 'Page Not Found | SequaFlow',
+        seoDescription: 'The requested page could not be found on SequaFlow.',
+        canonicalUrl: `${baseUrl}${req.path}`,
+        noIndex: true,
     });
 });
 
