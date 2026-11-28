@@ -37,4 +37,4 @@
    - Missing `404` page and proper `301` redirects from legacy URLs.
 6. **Preservation Commitment**:
    - Preserve `server.js` Express + EJS architecture, `POST /assets/mail/contact.php` and `POST /contact` handlers, `GET /health`, and `/login`, `/register`, `/logout`, `/dashboard` portal routes.
-   - Preserve verified contact details (`info@sequaflow.com`, `0141 927 800`, `0141 927 796`, `0141 927 798`, Ruiru & Kiambu Road offices, `https://sequaflow.com/`) without fabricating unverified client names or metrics.
+   - Preserve verified contact details (`sales@sequaflow.com`, `0141 927 800`, `0141 927 796`, `0141 927 798`, Ruiru & Kiambu Road offices, `https://sequaflow.com/`) without fabricating unverified client names or metrics.

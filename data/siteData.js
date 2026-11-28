@@ -6,7 +6,7 @@ export const SITE = {
     mayaTagline: 'Monitor. Manage. Keep Our Children Safe.',
     subTagline: 'Smart Solutions for School Transport & Student Safety',
     domain: 'https://sequaflow.com',
-    email: 'info@sequaflow.com',
+    email: 'sales@sequaflow.com',
     phoneDisplay: '0141 927 800',
     phoneHref: '+254141927800',
     whatsappHref: 'https://wa.me/254141927800',
@@ -189,7 +189,7 @@ export const SOLUTIONS = [
             },
             {
                 q: 'How do we arrange a demonstration for our school?',
-                a: 'Call or WhatsApp us on 0141 927 800 (or 0141 927 796 / 0141 927 798), email info@sequaflow.com, or visit our offices at Jacaranda Plaza (Ruiru) or Elroy Hub (Kiambu Road).',
+                a: 'Call or WhatsApp us on 0141 927 800 (or 0141 927 796 / 0141 927 798), email sales@sequaflow.com, or visit our offices at Jacaranda Plaza (Ruiru) or Elroy Hub (Kiambu Road).',
             },
         ],
         relatedSlugs: ['transport-management-system', 'fleet-management-system', 'fleet-fuel-management-system'],

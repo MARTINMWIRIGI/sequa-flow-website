@@ -6,7 +6,7 @@
 - **Official Tagline**: *"Making homes and businesses safer and smarter."*
 - **Positioning**: Practical technology platforms helping Kenyan and East African schools, transport operators, commercial properties, and businesses improve visibility, safety, coordination, and operational control.
 - **Verified Contact Channels**:
-  - Email: `info@sequaflow.com`
+  - Email: `sales@sequaflow.com`
   - Call / WhatsApp: `0141 927 800` (Primary CTA), `0141 927 796`, `0141 927 798`
   - Ruiru Office: `Jacaranda Plaza, 2nd Floor, Ruiru`
   - Kiambu Road Office: `Elroy Hub, Kiambu Road (Opposite Five Star Estate)`
@@ -21,7 +21,7 @@ Per project direction, the website preserves the original Bootstrap + template v
 - **Dark Header / Footer Surface**: Bootstrap `.bg-dark` + black `.footer-bottom`
 
 ## 3. Core Reusable Components (`views/partials/`)
-- **`partials/header.ejs`**: Top utility bar (`bg-dark`), sticky `validnavs` navbar with `/img/logo.png`, 6 main links (`Home`, `About Us`, `Solutions` 7-item dropdown, `Industries`, `Resources`, `Contact Us`), `Request a Consultation` CTA, SEO `<head>` metadata, and JSON-LD script output.
+- **`partials/header.ejs`**: Top utility bar (`bg-dark`), sticky `validnavs` navbar with `/assets/aistudio/Sequa_Flow_Logo_36a251a2.png`, 6 main links (`Home`, `About Us`, `Solutions` 7-item dropdown, `Industries`, `Resources`, `Contact Us`), `Call 0141 927 800` CTA, SEO `<head>` metadata, and JSON-LD script output.
 - **`partials/slider.ejs`**: Full-width `.banner-area` Swiper hero featuring brand positioning, Maya School Transport, and Fleet Fuel Management.
 - **`partials/breadcrumb.ejs`**: Standard `.breadcrumb-area` subpage header supporting optional `parentCrumb`.
-- **`partials/footer.ejs`**: 4-column dark footer with `/img/logo-2.png`, navigation, 7 core solution links, Nairobi contact info, legal/sitemap links, and JS bundles.
+- **`partials/footer.ejs`**: 4-column dark footer with `/assets/aistudio/Sequa_Flow_Logo_36a251a2.png`, navigation, 7 core solution links, Ruiru & Kiambu Road contact info, legal/sitemap links, and JS bundles.
