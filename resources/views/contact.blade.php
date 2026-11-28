@@ -1,7 +1,115 @@
-@extends('layouts.marketing')
-@section('title', 'Contact SequaFlow | Kenya Transport, Visitor Management & Security Solutions')
-@section('meta_description', 'Contact SequaFlow in Nairobi, Kenya to discuss Maya School Transport, fleet and fuel management, SequaPass visitor management or smart security systems.')
-@section('content')
-<section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a> / Contact</div><span class="eyebrow">Let's talk about what you need</span><h1>Tell us what you want to make safer or smarter.</h1><p>Whether you represent a school, fleet, property or business, our team can help you explore a practical technology solution.</p></div></section>
-<section class="section"><div class="container contact-grid"><div class="contact-card"><span class="kicker">Contact details</span><h3>Speak with SequaFlow</h3><p style="color:var(--muted)">Reach out using the contact details below. Share the solution you are interested in and a little about your organisation.</p><div class="contact-line"><i class="fa fa-envelope"></i><div><strong>Email</strong><br><a href="mailto:info@sequaflow.com">info@sequaflow.com</a></div></div><div class="contact-line"><i class="fa fa-phone"></i><div><strong>Phone</strong><br><a href="tel:+254748144434">+254 748 144 434</a></div></div><div class="contact-line"><i class="fa fa-map-marker"></i><div><strong>Location</strong><br>Nairobi, Kenya</div></div><a class="btn-primary" href="https://wa.me/254748144434?text=Hello%20SequaFlow%2C%20I%27d%20like%20to%20discuss%20your%20solutions." target="_blank" rel="noopener"><i class="fa fa-whatsapp"></i> Chat on WhatsApp</a></div><div class="contact-panel"><h2>What would you like to discuss?</h2><p>Choose the closest match below and send us a message. This opens your email or WhatsApp with the enquiry details ready to complete.</p><div class="contact-actions"><a class="platform-pill" href="mailto:info@sequaflow.com?subject=School%20Transport%20Enquiry">Maya School Transport</a><a class="platform-pill" href="mailto:info@sequaflow.com?subject=Fleet%20and%20Fuel%20Management%20Enquiry">Fleet & Fuel Management</a><a class="platform-pill" href="mailto:info@sequaflow.com?subject=Visitor%20Management%20Enquiry">SequaPass Visitor Management</a><a class="platform-pill" href="mailto:info@sequaflow.com?subject=Smart%20Security%20Enquiry">Smart Security</a><a class="platform-pill" href="mailto:info@sequaflow.com?subject=Business%20Automation%20Enquiry">Business Automation</a></div><div class="contact-actions"><a class="btn-primary" href="mailto:info@sequaflow.com?subject=SequaFlow%20Solution%20Enquiry&body=Hello%20SequaFlow%2C%0A%0AI%20would%20like%20to%20discuss%3A%0A%0AOrganisation%3A%0A%0ALocation%3A%0A%0AMy%20requirements%3A%0A">Email your enquiry <i class="fa fa-arrow-right"></i></a><a class="btn-outline" style="color:var(--navy);border-color:var(--line)" href="https://wa.me/254748144434?text=Hello%20SequaFlow%2C%20I%27d%20like%20to%20discuss%20your%20solutions." target="_blank" rel="noopener">WhatsApp <i class="fa fa-whatsapp"></i></a></div><p style="font-size:12px;margin-top:25px">Please avoid sending sensitive personal or financial information in an initial enquiry.</p></div></div></section>
-@endsection
+@include('partials.header')
+@include('partials.breadcrumb', [
+'headerName'=>'Contact us'
+])
+
+<!-- Start Contact Us 
+    ============================================= -->
+<div class="contact-area contact-page overflow-hidden bg-gray default-padding">
+    <div class="container">
+        <div class="row align-center">
+
+            <div class="col-tact-stye-one col-xl-7 col-lg-7">
+                <div class="contact-form-style-one mb-md-50">
+                    <img src="images/10.png" alt="Image Not Found">
+                    <h5 class="sub-title">Need Assistance?</h5>
+                    <h2 class="heading">Send us a message</h2>
+
+                    <form action="assets/mail/contact.php" method="POST" class="contact-form contact-form">
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="form-group">
+                                    <input class="form-control" id="name" name="name" placeholder="Name" type="text">
+                                    <span class="alert-error"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <input class="form-control" id="email" name="email" placeholder="Email*" type="email">
+                                    <span class="alert-error"></span>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <input class="form-control" id="phone" name="phone" placeholder="Phone" type="text">
+                                    <span class="alert-error"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="form-group comments">
+                                    <textarea class="form-control" id="comments" name="comments" placeholder="Tell us about your security needs *"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <button type="submit" name="submit" id="submit">
+                                    <i class="fa fa-paper-plane"></i> Send Message
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Alert Message -->
+                        <div class="col-lg-12 alert-notification">
+                            <div id="message" class="alert-msg"></div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-tact-stye-one col-xl-5 col-lg-5 pl-80 pl-md-15 pl-xs-15">
+                <div class="contact-style-one-info">
+                    <h2>
+                        Contact
+                        <span>
+                            Information
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 150" preserveAspectRatio="none">
+                                <path d="M14.4,111.6c0,0,202.9-33.7,471.2,0c0,0-194-8.9-397.3,24.7c0,0,141.9-5.9,309.2,0" style="animation-play-state: running;"></path>
+                            </svg>
+                        </span>
+                    </h2>
+
+                    <p>
+                        We’re here to help you secure and streamline your operations. Reach out to SequaFlow for product inquiries, deployments, or partnership opportunities.
+                    </p>
+
+                    <ul>
+                        <li>
+                            <div class="content">
+                                <h5 class="title">Call us on</h5>
+                                <a href="tel:+254748144434">+254 748 144 434</a>
+                            </div>
+                        </li>
+
+                        <li>
+                            <div class="info">
+                                <h5 class="title">Our Location</h5>
+                                <p>
+                                    Nairobi, Kenya <br> Sequa Ltd Headquarters
+                                </p>
+                            </div>
+                        </li>
+
+                        <li>
+                            <div class="info">
+                                <h5 class="title">Official Email</h5>
+                                <a href="mailto:info@sequaflow.com">info@sequaflow.com</a>
+                            </div>
+                        </li>
+                    </ul>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- End Contact -->
+@include('partials.footer')
