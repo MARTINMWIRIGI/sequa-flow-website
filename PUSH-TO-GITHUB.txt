@@ -1,0 +1,19 @@
+SEQUAFLOW REDESIGN — PUSH INSTRUCTIONS
+
+This folder is a Git repository with a local commit on branch: website-redesign
+Remote: https://github.com/MARTINMWIRIGI/sequa-flow-website.git
+
+To publish the redesign branch from VS Code:
+1. Extract this ZIP to a folder on your computer.
+2. Open that extracted folder in VS Code (the hidden .git folder must remain in place).
+3. Open Terminal > New Terminal.
+4. Run:
+
+   git push -u origin website-redesign
+
+5. If prompted, sign in to GitHub using the browser/device flow or your configured Git Credential Manager. Never paste a personal access token into a ChatGPT conversation.
+6. Refresh https://github.com/MARTINMWIRIGI/sequa-flow-website and select the website-redesign branch.
+
+This pushes a new branch with the redesign source. It does not merge into main and does not deploy to sequaflow.com.
+
+If the repository has been initialized or changed by another user before this push, stop and inspect the remote history before attempting any force push. Do not use --force.
