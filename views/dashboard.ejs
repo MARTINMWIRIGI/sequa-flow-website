@@ -1,0 +1,44 @@
+<%- include('partials/header') %>
+<%- include('partials/breadcrumb', { headerName: 'Dashboard' }) %>
+
+<div class="services-style-one-area bg-gray default-padding">
+    <div class="container">
+        <div class="row mb-4 align-items-center">
+            <div class="col-lg-8">
+                <h2 class="title mb-1">Welcome, <%= user.name %></h2>
+                <p class="mb-0 text-muted">Signed in as <%= user.email %></p>
+            </div>
+            <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+                <form action="/logout" method="POST" style="display:inline;">
+                    <button type="submit" class="btn btn-theme btn-md radius animation">Log out</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="service-style-one-item p-4 bg-white h-100">
+                    <h4>SequaHome &amp; SequaPass</h4>
+                    <p>Visitor management, pre-registration, QR entry credentials, and gate verification status.</p>
+                    <a href="/solutions/sequapass-visitor-management" class="btn btn-theme btn-sm radius">Explore SequaPass</a>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="service-style-one-item p-4 bg-white h-100">
+                    <h4>Maya School Transport</h4>
+                    <p>School route coordination, vehicle schedules, and guardian journey communications.</p>
+                    <a href="/solutions/maya-school-transport" class="btn btn-theme btn-sm radius">Explore Maya</a>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="service-style-one-item p-4 bg-white h-100">
+                    <h4>Contact Inquiries (<%= contactCount %>)</h4>
+                    <p>Messages submitted via the contact page are stored in memory for the current session.</p>
+                    <a href="/contact" class="btn btn-theme btn-sm radius">Contact Page</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

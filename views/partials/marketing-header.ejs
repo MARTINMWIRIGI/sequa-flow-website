@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en-KE">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071b35">
+    <title><%= title || 'SequaFlow | Safer, Smarter Homes & Businesses' %></title>
+    <meta name="description" content="<%= metaDescription || 'SequaFlow by Sequa Limited delivers school transport, fleet and fuel management, visitor management and smart security solutions in Kenya.' %>">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="SequaFlow">
+    <meta property="og:title" content="<%= title || 'SequaFlow | Making Homes and Businesses Safer and Smarter' %>">
+    <meta property="og:description" content="<%= metaDescription || 'Technology-led transport, visitor management and security solutions for organisations in Kenya.' %>">
+    <link rel="icon" href="/img/favicon.jpg" type="image/jpeg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/css/sequaflow-redesign.css" rel="stylesheet">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="utility-bar"><div class="container utility-inner"><span><i class="fa fa-map-marker"></i> Built for homes, schools and businesses in Kenya</span><span><a href="mailto:info@sequaflow.com"><i class="fa fa-envelope"></i> info@sequaflow.com</a><a href="tel:+254748144434"><i class="fa fa-phone"></i> +254 748 144 434</a></span></div></div>
+<header class="site-header"><nav class="container nav-wrap" aria-label="Main navigation">
+    <a class="brand" href="/"><img src="/img/logo.png" alt="SequaFlow" onerror="this.style.display='none'"><span>SEQUA<span>FLOW</span></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation"><i class="fa fa-bars"></i></button>
+    <div class="main-nav" id="main-nav">
+        <a href="/" class="<%= currentRoute === 'home' ? 'current' : '' %>">Home</a>
+        <a href="/about" class="<%= currentRoute === 'about' ? 'current' : '' %>">About</a>
+        <a href="/products" class="<%= currentRoute === 'products' || currentRoute.startsWith('solutions') ? 'current' : '' %>">Solutions</a>
+        <a href="/services" class="<%= currentRoute === 'services' ? 'current' : '' %>">Platforms</a>
+        <a href="/partners" class="<%= currentRoute === 'partners' ? 'current' : '' %>">Partner with us</a>
+        <a href="/contact" class="nav-cta">Talk to our team <i class="fa fa-arrow-right"></i></a>
+    </div>
+</nav></header>
+<main id="main-content">
