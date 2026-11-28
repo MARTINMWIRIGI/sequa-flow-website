@@ -14,13 +14,14 @@
     <meta property="og:title" content="@yield('og_title', 'Sequa | Making homes and businesses safer and smarter')">
     <meta property="og:description" content="@yield('og_description', 'Connected transport, fleet, fuel, visitor management and smart security solutions for organisations in Kenya.')">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="{{ asset('images/logo.png') }}">
+    <meta property="og:image" content="https://sequaflow.com/img/logo.png">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="{{ asset('favicon.ico') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/sequa-redesign.css') }}">
+    <script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@type' => 'Organization', 'name' => 'Sequa Limited', 'url' => 'https://sequaflow.com/', 'email' => 'info@sequaflow.com', 'telephone' => '+254748144434', 'address' => ['@type' => 'PostalAddress', 'addressLocality' => 'Nairobi', 'addressCountry' => 'KE']], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
     @stack('head')
 </head>
 <body>
