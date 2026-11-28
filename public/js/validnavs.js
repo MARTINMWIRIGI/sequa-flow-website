@@ -527,6 +527,15 @@
 
                 // Animation Scrollspy
                 $('.scroll').on('click', function(event) {
+                    var $anchor = $(this).find('a'),
+                        href = $anchor.attr('href');
+                    if (!href || href.charAt(0) !== '#' || href.length < 2) {
+                        return;
+                    }
+                    var $target = $(href);
+                    if (!$target.length) {
+                        return;
+                    }
                     event.preventDefault();
 
                     // Active link
@@ -543,9 +552,7 @@
                     });
 
                     // Scroll
-                    var scrollTop = $(window).scrollTop(),
-                        $anchor = $(this).find('a'),
-                        $section = $($anchor.attr('href')).offset().top,
+                    var $section = $target.offset().top,
                         $window = $(window).width(),
                         $minusDesktop = getNav.data("minus-value-desktop"),
                         $minusMobile = getNav.data("minus-value-mobile"),
@@ -626,10 +633,18 @@
 
 	$('ul.nav>li>a').on('click', function(event) {
 		var $anchor = $(this);
-		var headerH = '75';
+		var href = $anchor.attr('href');
+		if (!href || href.charAt(0) !== '#' || href.length < 2) {
+			return;
+		}
+		var $target = $(href);
+		if (!$target.length) {
+			return;
+		}
+		var headerH = 75;
 		$('html, body').stop().animate({
-			scrollTop: $($anchor.attr('href')).offset().top - headerH + "px"
-		}, 50, 'easeInOutExpo');
+			scrollTop: $target.offset().top - headerH + "px"
+		}, 300, 'swing');
 		event.preventDefault();
 	});
 

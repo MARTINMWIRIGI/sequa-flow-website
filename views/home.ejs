@@ -171,35 +171,35 @@
         <div class="row">
             <div class="col-lg-8 offset-lg-2">
                 <div class="site-heading text-center">
-                    <h5 class="sub-title">Featured Solutions &amp; Guides</h5>
-                    <h2 class="title">Maya, Sequa Geotag &amp; Fleet Cost Control</h2>
+                    <h5 class="sub-title">Flagship Platforms</h5>
+                    <h2 class="title">Maya, Fuel Telemetry &amp; SequaPass</h2>
                 </div>
             </div>
         </div>
         <div class="row g-4">
-            <!-- Featured Spotlight: Maya -->
+            <!-- Flagship 1: Maya School Transport -->
             <div class="col-xl-6 col-md-12">
                 <div class="blog-style-one overlay-card">
                     <img src="/img/solutions/maya-school-transport-kenya.jpg" alt="School bus arriving safely at a Kenyan school campus" loading="lazy">
                     <div class="overlay text-light">
                         <div class="meta">
                             <ul>
-                                <li><i class="fas fa-bus"></i> <%= site.mayaTagline %></li>
+                                <li><i class="fas fa-bus"></i> Four Portals &middot; KES 300–500 / pupil / mo</li>
                             </ul>
                         </div>
                         <h3 class="post-title">
                             <a href="/solutions/maya-school-transport-management-system">Maya School Transport System &amp; Sequa Geotag</a>
                         </h3>
                         <p>
-                            Total visibility across your school bus fleet—Bus Live Location, Student Pick Up Reports, Passengers Onboard / Dashcam Reports, Optimum Routing, Bonnet Alerts and wearable Sequa Geotags.
+                            One platform. Four portals (Admin, Coordinator, Crew &amp; Guardian on Google Play). NFC boarding/alighting alerts, live GPS, AI dashcams with two-way speakers, route optimisation and Sequa Geotag.
                         </p>
                         <a class="button-regular" href="/solutions/maya-school-transport-management-system">Explore Maya &amp; Geotag <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
             </div>
-            <!-- Spotlight 2: Fleet Fuel Management -->
+            <!-- Flagship 2: Maya Fuel Management -->
             <div class="col-xl-3 col-md-6">
-                <div class="blog-style-one">
+                <div class="blog-style-one h-100">
                     <div class="thumb">
                         <a href="/solutions/fleet-fuel-management-system">
                             <img src="/img/solutions/fleet-fuel-management-kenya.jpg" alt="Commercial fleet vehicles beside a depot fueling bay" loading="lazy">
@@ -208,40 +208,40 @@
                     <div class="info">
                         <div class="meta">
                             <ul>
-                                <li><i class="fas fa-gas-pump"></i> Fleet Cost Control</li>
+                                <li><i class="fas fa-gas-pump"></i> Powered by Maya</li>
                             </ul>
                         </div>
                         <h4 class="post-title">
-                            <a href="/solutions/fleet-fuel-management-system">Know Where Your Fleet Fuel Goes</a>
+                            <a href="/solutions/fleet-fuel-management-system">Make Every Litre Count Across Your Fleet</a>
                         </h4>
                         <p>
-                            Fuel Consumption Analytics, bonnet-opening tamper alerts and odometer-linked logs to control operating expenses.
+                            Stop silent siphoning, unexplained trips and receipt gaps with 9 live fuel metrics—tank levels, drop &amp; bonnet alerts, km/L and reconciliation.
                         </p>
                         <a class="button-regular" href="/solutions/fleet-fuel-management-system">Explore Fuel System <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
             </div>
-            <!-- Spotlight 3: Resources & Guides -->
+            <!-- Flagship 3: SequaPass Visitor Management -->
             <div class="col-xl-3 col-md-6">
-                <div class="blog-style-one">
+                <div class="blog-style-one h-100">
                     <div class="thumb">
-                        <a href="/resources">
+                        <a href="/solutions/visitor-management-system">
                             <img src="/img/solutions/sequapass-visitor-management.jpg" alt="Modern corporate reception desk with digital visitor kiosk" loading="lazy">
                         </a>
                     </div>
                     <div class="info">
                         <div class="meta">
                             <ul>
-                                <li><i class="fas fa-book-open"></i> Guides &amp; Sectors</li>
+                                <li><i class="fab fa-google-play"></i> Live on Google Play</li>
                             </ul>
                         </div>
                         <h4 class="post-title">
-                            <a href="/resources">Operational Guides &amp; Industries Served</a>
+                            <a href="/solutions/visitor-management-system">SequaPass: Two Portals, One Secure Gate</a>
                         </h4>
                         <p>
-                            Explore practical guides on school transport, fleet fuel accountability, SequaPass visitor entry and industries we serve.
+                            3-step Tenant Portal, one-scan Guard Portal, dual QR + 6-digit passes and Estate Management oversight with zero paper books.
                         </p>
-                        <a class="button-regular" href="/resources">Browse Resources <i class="fas fa-arrow-right"></i></a>
+                        <a class="button-regular" href="/solutions/visitor-management-system">Explore SequaPass <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
             </div>
@@ -259,7 +259,10 @@
                 <h5 class="sub-title">Speak With Sequa Ltd</h5>
                 <h2 class="title mb-3">Ready to Get Started?</h2>
                 <p class="mb-2">
-                    <strong>Call or WhatsApp:</strong> <a href="tel:<%= site.phoneHref %>" style="color:#49a760; font-weight:700;"><%= site.phoneDisplay %></a> | <a href="tel:+254141927796" style="color:#04000b; font-weight:600;">0141 927 796</a> | <a href="tel:+254141927798" style="color:#04000b; font-weight:600;">0141 927 798</a>
+                    <strong>Call or WhatsApp:</strong>
+                    <% site.phones.forEach(function(p, idx) { %>
+                        <a href="tel:<%= p.href %>" style="color:<%= idx === 0 ? '#49a760' : '#04000b' %>; font-weight:<%= idx === 0 ? '700' : '600' %>;"><%= p.display %></a><%= idx < site.phones.length - 1 ? ' | ' : '' %>
+                    <% }); %>
                 </p>
                 <p class="mb-2">
                     <strong>Email:</strong> <a href="mailto:<%= site.email %>" style="color:#49a760; font-weight:700;"><%= site.email %></a>

@@ -15,12 +15,32 @@
             <div class="col-xl-6 offset-xl-1 col-lg-7">
                 <div class="feature-style-one-info">
                     <h5 class="sub-title"><%= solution.heroEyebrow %></h5>
-                    <h1 class="title mb-3" style="font-size: 40px; line-height: 1.2;"><%= solution.heroHeadline %></h1>
+                    <h1 class="title mb-3" style="font-size: 38px; line-height: 1.2;"><%= solution.heroHeadline %></h1>
                     <p><%= solution.heroSubtext %></p>
-                    <p><strong>Platform:</strong> <%= solution.name %> (<%= solution.category %>)</p>
+                    <p class="mb-2"><strong>Platform:</strong> <%= solution.name %> (<%= solution.category %>)</p>
+                    <% if (solution.pricing) { %>
+                        <p class="mb-2">
+                            <span style="display:inline-block; background:#1f4e3d; color:#f7c35f; font-weight:700; padding:6px 14px; border-radius:6px; font-size:14px;">
+                                Modular Pricing: <%= solution.pricing.headline %> <%= solution.pricing.unit %>
+                            </span>
+                        </p>
+                    <% } %>
+                    <% if (solution.googlePlay && solution.googlePlay.available) { %>
+                        <p class="mb-2">
+                            <a href="<%= solution.googlePlay.url %>" target="_blank" rel="noopener noreferrer" style="display:inline-block; background:#1f4e3d; color:#ffffff; font-weight:700; padding:6px 14px; border-radius:6px; font-size:14px;">
+                                <i class="fab fa-google-play me-1" style="color:#f7c35f;"></i> <%= solution.googlePlay.badgeText %>
+                            </a>
+                        </p>
+                    <% } %>
                     <div class="mt-4 d-flex flex-wrap gap-3">
                         <a class="btn btn-theme btn-md radius animation" href="/contact?solution=<%= solution.slug %>">
-                            <%= solution.slug === 'maya-school-transport-management-system' ? 'Request a Maya Demonstration' : 'Request a Consultation' %>
+                            <% if (solution.slug === 'maya-school-transport-management-system') { %>
+                                Request a Maya Demonstration
+                            <% } else if (solution.slug === 'visitor-management-system') { %>
+                                Book a SequaPass Demo
+                            <% } else { %>
+                                Request a Consultation
+                            <% } %>
                         </a>
                         <a class="btn btn-dark btn-md radius" href="<%= site.whatsappHref %>" target="_blank" rel="noopener noreferrer">
                             <i class="fab fa-whatsapp"></i> Chat on WhatsApp
@@ -39,7 +59,7 @@
     <div class="container">
         <div class="row g-4 mb-5">
             <div class="col-lg-6">
-                <div class="service-style-one-item">
+                <div class="service-style-one-item h-100">
                     <div class="info">
                         <span class="d-block mb-2" style="font-size: 13px; font-weight: 700; text-transform: uppercase; color: #49a760;">The Operational Challenge</span>
                         <h3><%= solution.problemTitle %></h3>
@@ -48,7 +68,7 @@
                 </div>
             </div>
             <div class="col-lg-6">
-                <div class="service-style-one-item" style="border-top: 4px solid #49a760;">
+                <div class="service-style-one-item h-100" style="border-top: 4px solid #49a760;">
                     <div class="info">
                         <span class="d-block mb-2" style="font-size: 13px; font-weight: 700; text-transform: uppercase; color: #49a760;">The SequaFlow Approach</span>
                         <h3><%= solution.solutionTitle %></h3>
@@ -70,7 +90,7 @@
         <div class="row g-4">
             <% solution.capabilities.forEach(function(cap, idx) { %>
                 <div class="col-xl-4 col-md-6">
-                    <div class="service-style-one-item">
+                    <div class="service-style-one-item h-100">
                         <div class="info">
                             <span class="d-block mb-2" style="font-size: 14px; font-weight: 700; color: #49a760;">0<%= idx + 1 %></span>
                             <h4><%= cap.title %></h4>
@@ -84,45 +104,114 @@
 </div>
 <!-- End Capabilities -->
 
-<% if (solution.slug === 'fleet-fuel-management-system') { %>
-<!-- Start Fuel Accountability Split
+<% if (solution.slug === 'maya-school-transport-management-system') { %>
+<!-- Start Maya Four Portals Architecture
     ============================================= -->
-<div class="choose-us-style-two-area overflow-hidden default-padding-top">
+<div class="default-padding bottom-less" id="four-portals">
     <div class="container">
         <div class="row">
-            <div class="col-xl-5 col-lg-6 pr-50 pr-md-15 pr-xs-15">
-                <div class="choose-us-style-two-content text-light pb-5">
-                    <h5 class="sub-title" style="color: #f7c35f;">Fuel Accountability Framework</h5>
-                    <h2 class="title text-light">Move Beyond Loose Fuel Receipts</h2>
-                    <ul class="list-simple text-light mt-4">
-                        <li>
-                            <h4 class="text-light">Before Structured Oversight</h4>
-                            <p>Paper receipts, delayed month-end totals and disconnected driver logs make variances hard to trace.</p>
-                        </li>
-                        <li>
-                            <h4 class="text-light">With SequaFlow Fuel Records</h4>
-                            <p>Vehicle-linked fuel entries, odometer context and exception flagging give fleet managers factual control.</p>
-                        </li>
-                    </ul>
+            <div class="col-lg-8 offset-lg-2">
+                <div class="site-heading text-center">
+                    <h5 class="sub-title">Connected Ecosystem</h5>
+                    <h2 class="title">One Platform. Four Connected Portals.</h2>
+                    <p>Every child accounted for, from boarding to alighting—giving School Administrators, Transport Coordinators, Bus Crew and Parents exact role-based clarity.</p>
                 </div>
             </div>
-            <div class="col-xl-6 offset-xl-1 col-lg-6">
-                <div class="choose-us-style-two-content default-padding-bottom">
-                    <h5 class="sub-title">Honest Cost Control</h5>
-                    <h2 class="title">Actionable Baselines Without Empty Promises</h2>
-                    <p>
-                        Actual fuel cost improvements depend on vehicle condition, route patterns, driving behaviour and management follow-through. SequaFlow gives your finance and fleet teams reliable operational baselines to spot unusual consumption early and make informed decisions.
-                    </p>
-                    <a class="btn btn-theme btn-md radius animation mt-3" href="/contact?solution=fleet-fuel-management-system">Book a Fuel System Walkthrough</a>
+        </div>
+        <div class="row g-4">
+            <% solution.fourPortals.forEach(function(portal) { %>
+                <div class="col-xl-3 col-md-6">
+                    <div class="p-4 bg-gray rounded h-100" style="border-top: 4px solid #1f4e3d;">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span style="font-size: 22px; font-weight: 800; color: #49a760;"><%= portal.number %></span>
+                            <span style="font-size: 12px; font-weight: 700; background: #1f4e3d; color: #f7c35f; padding: 3px 10px; border-radius: 4px;"><%= portal.platform %></span>
+                        </div>
+                        <h4 class="mb-1"><%= portal.name %></h4>
+                        <p class="mb-2" style="font-size: 13px; font-weight: 700; color: #49a760;"><%= portal.focus %></p>
+                        <p class="mb-0" style="font-size: 15px;"><%= portal.description %></p>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+
+        <!-- Hardware, Cloud & Smart Route Optimisation -->
+        <div class="row g-4 mt-4 align-stretch">
+            <div class="col-lg-7">
+                <div class="p-4 p-lg-5 bg-gray rounded h-100">
+                    <h5 class="sub-title">From the Bus to Maya Cloud</h5>
+                    <h3 class="mb-3">Hardware, Student NFC Tags &amp; AI Dashcams</h3>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <h5 style="color:#1f4e3d; font-weight:700;"><i class="fas fa-bus me-2"></i>On Each School Bus</h5>
+                            <ul class="item-list mt-2">
+                                <% solution.hardwareAndCloud.busDevices.forEach(function(item) { %>
+                                    <li><%= item %></li>
+                                <% }); %>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5 style="color:#1f4e3d; font-weight:700;"><i class="fas fa-id-badge me-2"></i>With Each Learner</h5>
+                            <ul class="item-list mt-2">
+                                <% solution.hardwareAndCloud.studentGear.forEach(function(item) { %>
+                                    <li><%= item %></li>
+                                <% }); %>
+                            </ul>
+                            <div class="mt-3 p-3 bg-white rounded border">
+                                <strong style="color:#1f4e3d;"><i class="fas fa-cloud me-1"></i> Maya Cloud Sync</strong>
+                                <p class="mb-0 mt-1" style="font-size: 14px;"><%= solution.hardwareAndCloud.cloudSummary %></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="p-4 p-lg-5 rounded h-100 text-light" style="background: #1f4e3d;">
+                    <h5 class="sub-title" style="color: #f7c35f;">Smart Route Optimisation</h5>
+                    <h3 class="text-light mb-3">Collect &rarr; Analyse &rarr; Optimise</h3>
+                    <% solution.routingCycle.forEach(function(rc) { %>
+                        <div class="mb-3 pb-3" style="border-bottom: 1px solid rgba(255,255,255,0.16);">
+                            <div style="font-weight:700; color:#f7c35f;"><%= rc.step %> &middot; <%= rc.phase %></div>
+                            <p class="mb-0" style="color:rgba(255,255,255,0.9); font-size:15px;"><%= rc.detail %></p>
+                        </div>
+                    <% }); %>
+                    <div class="mt-3 p-3 rounded" style="background: rgba(255,255,255,0.1);">
+                        <div style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; color: #f7c35f; font-weight:700;">Modular School Pricing</div>
+                        <div style="font-size: 28px; font-weight: 800; color: #ffffff;"><%= solution.pricing.headline %> <span style="font-size: 15px; font-weight: 500;"><%= solution.pricing.unit %></span></div>
+                        <p class="mb-2" style="font-size: 14px; color: rgba(255,255,255,0.88);"><%= solution.pricing.note %></p>
+                        <div style="font-size: 13px; color: #f7c35f; font-weight:600;">
+                            <%= solution.pricing.rolloutSteps.join('  →  ') %>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8 Selectable Modules Grid -->
+        <div class="row mt-5">
+            <div class="col-lg-12">
+                <div class="p-4 p-lg-5 bg-gray rounded">
+                    <div class="text-center mb-4">
+                        <h5 class="sub-title">Pick Only What Your School Needs</h5>
+                        <h3 class="mb-1">8 Selectable Maya Reporting &amp; Safety Modules</h3>
+                    </div>
+                    <div class="row g-3">
+                        <% solution.eightModules.forEach(function(mod, idx) { %>
+                            <div class="col-lg-3 col-md-6">
+                                <div class="p-3 bg-white rounded h-100 border">
+                                    <span style="font-size:12px; font-weight:700; color:#49a760;">MODULE 0<%= idx + 1 %></span>
+                                    <h5 class="mt-1 mb-1"><%= mod.title %></h5>
+                                    <p class="mb-0" style="font-size:14px;"><%= mod.detail %></p>
+                                </div>
+                            </div>
+                        <% }); %>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
-<!-- End Fuel Accountability Split -->
-<% } %>
+<!-- End Maya Four Portals Architecture -->
 
-<% if (solution.slug === 'maya-school-transport-management-system') { %>
 <!-- Start Sequa Geotag & Why Choose Sequa Ltd (Choose Us Style Two)
     ============================================= -->
 <div class="choose-us-style-two-area overflow-hidden default-padding-top">
@@ -152,7 +241,7 @@
             <div class="col-xl-6 offset-xl-1 col-lg-6">
                 <div class="choose-us-style-two-content default-padding-bottom">
                     <h5 class="sub-title">Why Choose Sequa Ltd?</h5>
-                    <h2 class="title">Built for Schools With Always-On Reliability</h2>
+                    <h2 class="title">Safe Journey. Happy Learners. Always-On Reliability.</h2>
                     <ul class="list-details mt-4">
                         <% site.whyChooseSequa.forEach(function(item) { %>
                             <li>
@@ -171,6 +260,242 @@
     </div>
 </div>
 <!-- End Sequa Geotag & Why Choose Sequa Ltd -->
+<% } %>
+
+<% if (solution.slug === 'fleet-fuel-management-system') { %>
+<!-- Start 3 Fuel Leaks & 9-Metric "Know Every Litre" Matrix
+    ============================================= -->
+<div class="default-padding bottom-less" id="know-every-litre">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 offset-lg-2">
+                <div class="site-heading text-center">
+                    <h5 class="sub-title">Stop Silent Fleet Losses</h5>
+                    <h2 class="title">The 3 Ways Fleet Fuel Disappears</h2>
+                    <p>Before installing tank telemetry, these three hidden leaks quietly drain budgets across buses, trucks and company vehicles.</p>
+                </div>
+            </div>
+        </div>
+        <div class="row g-4 mb-5">
+            <% solution.threeFuelLeaks.forEach(function(leak) { %>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 bg-gray rounded h-100" style="border-top: 4px solid #1f4e3d;">
+                        <span style="font-size: 20px; font-weight: 800; color: #49a760;"><%= leak.number %></span>
+                        <h4 class="mt-1 mb-1"><%= leak.title %></h4>
+                        <p class="mb-2" style="font-size: 14px; font-weight: 700; color: #1f4e3d;"><%= leak.subtitle %></p>
+                        <p class="mb-0"><%= leak.description %></p>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+
+        <div class="row align-stretch g-4">
+            <div class="col-lg-7">
+                <div class="p-4 p-lg-5 bg-gray rounded h-100">
+                    <h5 class="sub-title">Complete Telemetry Matrix</h5>
+                    <h3 class="mb-3">Know Every Litre: 9 Live Fleet Fuel Metrics</h3>
+                    <div class="table-responsive">
+                        <table class="table table-bordered bg-white mb-0">
+                            <thead style="background: #1f4e3d; color: #ffffff;">
+                                <tr>
+                                    <th style="width: 34%;">Metric</th>
+                                    <th>What You See Live</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% solution.nineFuelMetrics.forEach(function(row) { %>
+                                    <tr>
+                                        <td><strong style="color: #1f4e3d;"><%= row.metric %></strong></td>
+                                        <td><%= row.insight %></td>
+                                    </tr>
+                                <% }); %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="p-4 p-lg-5 rounded h-100 text-light" style="background: #1f4e3d;">
+                    <h5 class="sub-title" style="color: #f7c35f;">Integrated Maya Suite</h5>
+                    <h3 class="text-light mb-3">Fuel Control Connected to Safety &amp; GPS</h3>
+                    <p style="color: rgba(255,255,255,0.9);">
+                        Fuel accountability is strongest when combined with live GPS routes, mechanical tamper sensors and cabin AI safety.
+                    </p>
+                    <% solution.broaderSuiteAlerts.forEach(function(alert) { %>
+                        <div class="mb-3 pb-3" style="border-bottom: 1px solid rgba(255,255,255,0.16);">
+                            <h5 class="mb-1" style="color:#f7c35f;"><%= alert.title %></h5>
+                            <p class="mb-0" style="color: rgba(255,255,255,0.88); font-size: 15px;"><%= alert.description %></p>
+                        </div>
+                    <% }); %>
+                    <a class="btn btn-theme btn-md radius animation mt-2" href="/contact?solution=fleet-fuel-management-system">Book a Live Fuel Telemetry Demo</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End 3 Fuel Leaks & 9 Metrics -->
+
+<!-- Start Fuel Accountability Split
+    ============================================= -->
+<div class="choose-us-style-two-area overflow-hidden default-padding-top">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-5 col-lg-6 pr-50 pr-md-15 pr-xs-15">
+                <div class="choose-us-style-two-content text-light pb-5">
+                    <h5 class="sub-title" style="color: #f7c35f;">Fuel Accountability Framework</h5>
+                    <h2 class="title text-light">Reconcile Receipts Against the Tank</h2>
+                    <ul class="list-simple text-light mt-4">
+                        <li>
+                            <h4 class="text-light">Before Live Tank Telemetry</h4>
+                            <p>Paper pump slips, unexplained idle burn and overnight siphoning hide behind month-end summaries.</p>
+                        </li>
+                        <li>
+                            <h4 class="text-light">With Maya Fuel Management</h4>
+                            <p>Every fill, sudden fuel drop, bonnet opening, driver km/L score and route burn rate reconciles automatically.</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-xl-6 offset-xl-1 col-lg-6">
+                <div class="choose-us-style-two-content default-padding-bottom">
+                    <h5 class="sub-title">Honest Cost Control</h5>
+                    <h2 class="title">Factual Telemetry Without Empty Guarantees</h2>
+                    <p>
+                        Actual fuel cost improvements depend on vehicle condition, route patterns, driving behaviour and management follow-through. SequaFlow gives your finance and fleet teams all 9 live fuel metrics to catch anomalies immediately and make informed decisions across buses, trucks and company vehicles.
+                    </p>
+                    <a class="btn btn-theme btn-md radius animation mt-3" href="/contact?solution=fleet-fuel-management-system">Book a Fuel System Walkthrough</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Fuel Accountability Split -->
+<% } %>
+
+<% if (solution.slug === 'visitor-management-system') { %>
+<!-- Start SequaPass Two Portals, Dual Pass & 6-Phase Estate Rollout
+    ============================================= -->
+<div class="default-padding bottom-less" id="sequapass-portals">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 offset-lg-2">
+                <div class="site-heading text-center">
+                    <h5 class="sub-title">Safety is Peace &middot; Secure &middot; Smart &middot; Seamless</h5>
+                    <h2 class="title">Two Portals, One Secure Gate + Estate Oversight</h2>
+                    <p>Verified accounts only—no open public sign-ups—keeping gated estates, corporate offices and schools cleanly protected.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <% solution.threePortals.forEach(function(p) { %>
+                <div class="col-lg-4">
+                    <div class="p-4 bg-gray rounded h-100" style="border-top: 4px solid #1f4e3d;">
+                        <span style="font-size: 20px; font-weight: 800; color: #49a760;"><%= p.number %></span>
+                        <h4 class="mt-1 mb-1"><%= p.name %></h4>
+                        <p class="mb-3" style="font-size: 14px; font-weight: 700; color: #1f4e3d;"><%= p.subtitle %></p>
+                        <ul class="item-list mb-0">
+                            <% p.points.forEach(function(pt) { %>
+                                <li><%= pt %></li>
+                            <% }); %>
+                        </ul>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+
+        <!-- 8 Key SequaPass Benefits -->
+        <div class="row mb-4">
+            <div class="col-lg-12">
+                <div class="p-4 p-lg-5 bg-gray rounded">
+                    <div class="text-center mb-4">
+                        <h5 class="sub-title">Why Estates &amp; Offices Switch</h5>
+                        <h3 class="mb-1">Eight Measurable Advantages at Every Gate</h3>
+                    </div>
+                    <div class="row g-3">
+                        <% solution.eightBenefits.forEach(function(b, idx) { %>
+                            <div class="col-lg-3 col-md-6">
+                                <div class="p-3 bg-white rounded h-100 border">
+                                    <span style="font-size:12px; font-weight:700; color:#49a760;">0<%= idx + 1 %></span>
+                                    <h5 class="mt-1 mb-1"><%= b.title %></h5>
+                                    <p class="mb-0" style="font-size:14px;"><%= b.detail %></p>
+                                </div>
+                            </div>
+                        <% }); %>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6-Phase Estate Implementation Plan -->
+        <div class="row mt-4">
+            <div class="col-lg-12">
+                <div class="p-4 p-lg-5 bg-gray rounded">
+                    <div class="text-center mb-4">
+                        <h5 class="sub-title">Structured Property Rollout</h5>
+                        <h3 class="mb-1">6-Phase Estate &amp; Facility Implementation Plan</h3>
+                    </div>
+                    <div class="row g-3">
+                        <% solution.sixPhasePlan.forEach(function(phase) { %>
+                            <div class="col-lg-2 col-md-4 col-sm-6">
+                                <div class="p-3 bg-white rounded h-100 border text-center">
+                                    <span style="font-size:13px; font-weight:800; color:#49a760;"><%= phase.step %></span>
+                                    <h5 class="mt-1 mb-1"><%= phase.phase %></h5>
+                                    <p class="mb-0" style="font-size:13px;"><%= phase.detail %></p>
+                                </div>
+                            </div>
+                        <% }); %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Start Dual Pass & Commercial Model Split (Choose Us Style Two)
+    ============================================= -->
+<div class="choose-us-style-two-area overflow-hidden default-padding-top">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-5 col-lg-6 pr-50 pr-md-15 pr-xs-15">
+                <div class="choose-us-style-two-content text-light pb-5">
+                    <h5 class="sub-title" style="color: #f7c35f;"><%= solution.dualPass.title %></h5>
+                    <h2 class="title text-light"><%= solution.dualPass.subtitle %></h2>
+                    <ul class="list-simple text-light mt-4">
+                        <li>
+                            <h4 class="text-light"><%= solution.dualPass.qrMode.title %> (<%= solution.dualPass.qrMode.badge %>)</h4>
+                            <p><%= solution.dualPass.qrMode.description %></p>
+                        </li>
+                        <li>
+                            <h4 class="text-light"><%= solution.dualPass.pinMode.title %> (<%= solution.dualPass.pinMode.badge %>)</h4>
+                            <p><%= solution.dualPass.pinMode.description %></p>
+                        </li>
+                    </ul>
+                    <p class="mt-3 mb-0" style="font-size: 14px; color: #f7c35f;">
+                        <i class="fas fa-shield-alt me-1"></i> <%= solution.dualPass.privacyRules.join(' · ') %>
+                    </p>
+                </div>
+            </div>
+            <div class="col-xl-6 offset-xl-1 col-lg-6">
+                <div class="choose-us-style-two-content default-padding-bottom">
+                    <h5 class="sub-title">Commercial Model &amp; App Access</h5>
+                    <h2 class="title">Designed for Simple Estate Governance</h2>
+                    <p><%= solution.commercialModel %></p>
+                    <p class="mb-3">
+                        <strong>Available Now on Android:</strong> Residents, hosts and gate guards use the verified SequaPass app on Google Play (<code style="color:#1f4e3d;"><%= solution.googlePlay.packageId %></code>).
+                    </p>
+                    <div class="mt-4 d-flex flex-wrap gap-2">
+                        <a class="btn btn-theme btn-md radius animation" href="/contact?solution=visitor-management-system">Book SequaPass Demo</a>
+                        <a class="btn btn-dark btn-md radius" href="<%= solution.googlePlay.url %>" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-google-play me-1"></i> View on Google Play
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Dual Pass & Commercial Model Split -->
 <% } %>
 
 <!-- Start Stakeholder Benefits, Implementation Flow & Industries
@@ -234,7 +559,10 @@
                 <h2 class="title mb-3"><%= solution.shortName %> FAQs</h2>
                 <p class="mb-2">Speak directly with Sequa Ltd for a tailored walkthrough:</p>
                 <p class="mb-2" style="font-size: 14px;">
-                    <strong>Call or WhatsApp:</strong> <a href="tel:<%= site.phoneHref %>" style="color:#49a760; font-weight:700;"><%= site.phoneDisplay %></a> | 0141 927 796 | 0141 927 798<br>
+                    <strong>Call or WhatsApp:</strong>
+                    <% site.phones.forEach(function(p, idx) { %>
+                        <a href="tel:<%= p.href %>" style="color:#49a760; font-weight:700;"><%= p.display %></a><%= idx < site.phones.length - 1 ? ' | ' : '' %>
+                    <% }); %><br>
                     <strong>Email:</strong> <a href="mailto:<%= site.email %>" style="color:#49a760; font-weight:700;"><%= site.email %></a><br>
                     <strong>Offices:</strong> Ruiru (Jacaranda Plaza, 2nd Fl) &amp; Kiambu Rd (Elroy Hub)
                 </p>

@@ -14,7 +14,9 @@ export const SITE = {
         { display: '0141 927 800', href: '+254141927800', whatsapp: 'https://wa.me/254141927800' },
         { display: '0141 927 796', href: '+254141927796', whatsapp: 'https://wa.me/254141927796' },
         { display: '0141 927 798', href: '+254141927798', whatsapp: 'https://wa.me/254141927798' },
+        { display: '0703 823 398', href: '+254703823398', whatsapp: 'https://wa.me/254703823398' },
     ],
+    googlePlaySequaPass: 'https://play.google.com/store/apps/details?id=com.sequa.sequapass',
     offices: [
         { name: 'Ruiru Office', address: 'Jacaranda Plaza, 2nd Floor, Ruiru' },
         { name: 'Kiambu Road Office', address: 'Elroy Hub, Kiambu Road (Opposite Five Star Estate)' },
@@ -80,92 +82,178 @@ export const SOLUTIONS = [
         category: 'School Transport & Student Safety',
         seoTitle: 'Maya School Transport Management System Kenya | SequaFlow',
         seoDescription:
-            'Monitor. Manage. Keep Our Children Safe. Total visibility across your school bus fleet with Bus Live Location, Student Pick Up Reports, Dashcam Reports, Fuel Analytics, and Sequa Geotag.',
+            'One platform. Four portals. Every child accounted for from boarding to alighting with NFC tags, live GPS, AI dashcams with two-way speakers, optimum routing and Sequa Geotag.',
         heroEyebrow: 'Smart Solutions for School Transport & Student Safety',
-        heroHeadline: 'Monitor. Manage. Keep Our Children Safe.',
+        heroHeadline: 'One platform. Four portals. Every child accounted for, from boarding to alighting.',
         heroSubtext:
-            'Total visibility across your school bus fleet—combining real-time tracking, student pick-up reports, cabin dashcam monitoring, fleet fuel analytics, driver accountability and Sequa Geotag trip protection.',
+            'Monitor. Manage. Keep Our Children Safe. Maya connects School Administrators, Transport Coordinators, Bus Crew and Guardians in real time—combining student NFC tags, live GPS, AI dashcams with two-way speakers, route optimisation, fuel analytics and Sequa Geotag at KES 300–500 per pupil/month.',
         cardSummary:
-            'Real-time bus location, student pick-up updates, cabin dashcam visibility, optimum routing, fuel analytics and Sequa Geotag trip safety.',
-        cardBenefit: 'Total visibility across your school bus fleet',
+            'Four connected portals (Admin, Coordinator, Crew & Guardian on Google Play), student NFC tags, AI dashcams, smart route optimisation and Sequa Geotag.',
+        cardBenefit: 'Safe journey. Happy learners. · KES 300–500 / pupil / month',
         image: '/img/solutions/maya-school-transport-kenya.jpg',
         imageAlt: 'School bus arriving safely along a sunlit paved campus driveway at a Kenyan school',
         problemTitle: 'Why manual school transport coordination breaks down',
         problemText:
-            'Managing school buses with paper rosters, manual fuel logs and informal phone calls leaves blind spots around boarding verification, late departures, fuel wastage, bonnet tampering and off-campus school trips.',
-        solutionTitle: 'Total visibility across your school bus fleet',
+            'Managing school buses with paper rosters, delayed calls and guesswork leaves blind spots over which child boarded which bus, when vehicles depart, whether fuel is disappearing from the tank or bonnet, and how safely drivers navigate daily routes.',
+        solutionTitle: 'From the bus to every portal—total school transport visibility',
         solutionText:
-            'Maya connects real-time student safety tracking with fleet efficiency and driver accountability—giving administrators, transport managers and parents clear visibility throughout every morning run, afternoon run and school trip.',
+            'Every bus carries GPS telemetry, an NFC tag scanner, and an AI dashcam with a two-way speaker. Each student wears an NFC wristband or bag tag. Maya Cloud processes every scan, location ping and alert live across four dedicated portals—keeping journeys safe and learners happy.',
+        fourPortals: [
+            {
+                number: '01',
+                name: 'School Administrator Portal',
+                platform: 'Web Command Portal',
+                focus: 'Full Setup, Telemetry & Governance',
+                description:
+                    'Onboards vehicles, drivers, caregivers, GPS/NFC/dashcam gadgets, students and guardians. Controls fuel telemetry, live bus maps, AI dashcam alerts and route optimisation.',
+            },
+            {
+                number: '02',
+                name: 'Transport Coordinator Portal',
+                platform: 'Web Operations Portal',
+                focus: 'Daily Trips & Route Reconciliation',
+                description:
+                    'Focused operational view without onboarding clutter—assign routes and trips, monitor students onboard live, reconcile morning pickups and afternoon drop-offs, and coordinate directly with crew.',
+            },
+            {
+                number: '03',
+                name: 'Crew Portal (Driver & Caregiver)',
+                platform: 'Google Play Store App',
+                focus: 'PIN Trip Control & NFC Scanning',
+                description:
+                    'Drivers and attendants start trips by PIN, inspect assigned routes and passenger rosters, tap each student’s NFC wristband or bag tag on boarding and alighting, and close the trip.',
+            },
+            {
+                number: '04',
+                name: 'Guardian Portal',
+                platform: 'Google Play Store App',
+                focus: 'Real-Time Parent Peace of Mind',
+                description:
+                    'Sends automatic instant alerts ("Maya has used bus B") the moment a child scans onboard or alights, paired with live bus movement along the route straight to a parent’s phone.',
+            },
+        ],
+        hardwareAndCloud: {
+            busDevices: [
+                'GPS Location & Start Engine Unit tracking live coordinates, stops, timings and punctual departures',
+                'Cabin NFC Scanner capturing rapid tap-in boarding and tap-out alighting for every pupil',
+                'AI Dashcam with Two-Way Speaker enabling live voice communication to the driver while flagging driver fatigue, unsafe actions and unauthorised passengers onboard',
+                'Bonnet Opening & Low-Fuel Sensors triggering instant tamper, siphoning and refuel alerts',
+            ],
+            studentGear: [
+                'Unique Student NFC Tag issued as a comfortable wearable wristband or durable school bag tag',
+                'Optional Sequa Geotag clip-on tracker for school field trips, excursions and private family cars',
+            ],
+            cloudSummary:
+                'Maya Cloud synchronises location pings, NFC scans, fuel tank readings, bonnet events and dashcam intelligence continuously—delivering 99.9% uptime across all four portals.',
+        },
+        routingCycle: [
+            {
+                step: '01',
+                phase: 'Collect',
+                detail: 'GPS continuously records real trips, pupil stops, wait durations and road timings.',
+            },
+            {
+                step: '02',
+                phase: 'Analyse',
+                detail: 'Maya evaluates multi-parameter route telemetry against distance, traffic and fuel burn.',
+            },
+            {
+                step: '03',
+                phase: 'Optimise',
+                detail: 'Recommends smarter, shorter bus routes that tighten schedules and feed the fuel module.',
+            },
+        ],
+        eightModules: [
+            { title: 'Fuel Consumption', detail: 'Track litres per bus, per trip and cost per pupil' },
+            { title: 'Bonnet Opening', detail: 'Instant hood-tamper alerts to prevent part & fuel theft' },
+            { title: 'Optimum Routing', detail: 'Collect, analyse and refine routes automatically' },
+            { title: 'Driver Wellness', detail: 'AI fatigue detection & driver readiness checks' },
+            { title: 'Bus Live Location', detail: 'Second-by-second GPS visibility for admin & parents' },
+            { title: 'Student Pick Up', detail: 'NFC scan confirmation from boarding to alighting' },
+            { title: 'Dashcam Reports', detail: 'Unauthorised passenger alerts & two-way cabin audio' },
+            { title: 'Start Engine Time', detail: 'Verify punctual morning & afternoon departures' },
+        ],
+        pricing: {
+            headline: 'KES 300 – 500',
+            unit: 'per pupil, per month',
+            note: 'Flexible modular pricing tailored to the exact capabilities your school selects—no bloated software bundles.',
+            rolloutSteps: [
+                '1. Choose Modules',
+                '2. Tailored Quotation',
+                '3. Hardware & Portal Setup',
+                '4. School Go-Live',
+            ],
+        },
         capabilities: [
             {
-                title: 'Bus Live Location',
+                title: 'NFC Student Boarding & Alighting',
                 description:
-                    'Track exact vehicle positions on a live map throughout morning and afternoon runs.',
+                    'Students scan wearable NFC wristbands or bag tags at every step—triggering instant guardian alerts ("Maya has used bus B") and exact onboard rosters.',
             },
             {
-                title: 'Student Pick Up Reports',
+                title: 'AI Dashcam & Two-Way Audio',
                 description:
-                    'Receive instant status updates (Picked, On Route) to confirm every student boards and alights safely.',
+                    'Detect driver fatigue or unsafe habits, flag unauthorised passengers inside the cabin, and speak directly to the driver through the dashcam speaker.',
             },
             {
-                title: 'Passengers Onboard / Dashcam Reports',
+                title: 'Live Bus Location & Guardian App',
                 description:
-                    'Verify cabin occupancy and monitor interior bus activity with integrated visual reporting.',
+                    'Admins, transport coordinators and parents watch live bus progress along the route via web portals and the Guardian mobile app on Google Play.',
             },
             {
-                title: 'Fuel Consumption Analytics',
+                title: 'Smart Route Optimisation',
                 description:
-                    'Monitor fuel usage across the fleet to curb wastage and control operating costs.',
+                    'Collect, analyse and optimise multi-stop bus routes to trim transit times and connect directly with fleet fuel consumption goals.',
             },
             {
-                title: 'Optimum Routing & Start Engine Reports',
+                title: 'Maya Fuel & Bonnet Protection',
                 description:
-                    'Analyze and refine bus routes to reduce transit times while ensuring punctual departures with automated engine-start logs.',
+                    'Monitor fuel level, cost per student, bonnet opening tampering, low-fuel warnings and engine start times across every school bus.',
             },
             {
-                title: 'Bonnet Opening & Driver Wellness Reports',
+                title: 'Sequa Geotag Excursion Safety',
                 description:
-                    'Prevent unauthorized access, tampering, or fuel/part theft with instant hood-opening alerts and track driver readiness (OK) before and during trips.',
+                    'Extend visibility beyond the bus with compact clip-on Sequa Geotags for field trips, school clubs and private family cars.',
             },
         ],
         stakeholders: [
             {
                 role: 'School Administrators',
-                benefit: '99.9% system uptime guarantee, central oversight and a dedicated relationship manager.',
+                benefit: 'Full onboarding control, 99.9% uptime guarantee, predictable KES 300–500/pupil/month modular pricing and a dedicated relationship manager.',
             },
             {
                 role: 'Transport Coordinators',
-                benefit: 'Optimum routing, automated engine-start time logs, fuel analytics and bonnet-opening security alerts.',
+                benefit: 'Live route assignment, passenger reconciliation, optimum routing insights, start-engine logs and fuel oversight without clutter.',
             },
             {
-                role: 'Parents and Guardians',
-                benefit: 'Instant Student Pick Up updates (Picked, On Route) plus Sequa Geotag traceability on school trips.',
+                role: 'Bus Crew (Drivers & Caregivers)',
+                benefit: 'PIN-verified Google Play Crew App for route guidance, effortless NFC tag scanning and clean trip closure.',
             },
             {
-                role: 'Drivers and Attendants',
-                benefit: 'Clear route plans, driver wellness tracking and structured passenger boarding confirmation.',
+                role: 'Parents & Guardians',
+                benefit: 'Instant NFC boarding/alighting notifications and live map updates on the Guardian Google Play app—plus Sequa Geotag traceability.',
             },
         ],
         howItWorks: [
             {
                 step: '01',
-                title: 'Map existing routes, buses and rosters',
-                description: 'Document your school routes, buses, pick-up zones and student transport lists with your dedicated relationship manager.',
+                title: 'Choose Modules & Map Routes',
+                description: 'Select the modules your school needs—from Student Pick Up and Live Location to AI Dashcam and Fuel Analytics.',
             },
             {
                 step: '02',
-                title: 'Install tracking, dashcam & telemetry units',
-                description: 'Deploy live GPS location, bonnet-opening sensors, engine-start logging, cabin dashcams and optional Sequa Geotags.',
+                title: 'Receive a Tailored Quotation',
+                description: 'Get transparent modular pricing between KES 300 – 500 per pupil, per month based on your fleet and learner count.',
             },
             {
                 step: '03',
-                title: 'Customize with in-house developers',
-                description: 'Configure user roles for administrators, coordinators, drivers and parents—and adapt features as your school grows.',
+                title: 'Install Bus Hardware & Issue NFC Tags',
+                description: 'Our engineers fit GPS, NFC scanners, bonnet sensors and AI dashcams, and issue NFC wristbands or bag tags to learners.',
             },
             {
                 step: '04',
-                title: 'Monitor daily safety & fleet efficiency',
-                description: 'Review live bus locations, pick-up confirmations, wellness reports and fuel analytics every school day.',
+                title: 'Go Live Across All Four Portals',
+                description: 'Administrators, Coordinators, Crew and Guardians go live smoothly with full training and dedicated support.',
             },
         ],
         industries: [
@@ -176,23 +264,27 @@ export const SOLUTIONS = [
         ],
         faqs: [
             {
-                q: 'What is Maya School Transport Management System?',
-                a: 'Maya is Sequa Ltd’s flagship platform delivering total visibility across school bus fleets—combining Bus Live Location, Student Pick Up Reports, Passengers Onboard / Dashcam Reports, Fuel Consumption Analytics, Optimum Routing, Engine Start Time, Bonnet Opening and Driver Wellness reporting.',
+                q: 'How do the four portals in Maya work together?',
+                a: 'The School Administrator Portal handles onboarding and full oversight; the Transport Coordinator Portal manages daily trips and reconciliation; the Crew Portal (Google Play) lets drivers and caregivers start trips via PIN and scan student NFC tags; and the Guardian Portal (Google Play) sends parents live map updates and instant boarding/alighting notifications.',
             },
             {
-                q: 'What is Sequa Geotag and how does it support school trips?',
-                a: 'Sequa Geotag is a compact wearable/clip-on tracker for field trips, extracurricular excursions and private family vehicles. Teachers, chaperones and parents can quickly locate a child if they separate from the group, and private car owners can pair it with a dashcam.',
+                q: 'How does student NFC scanning prevent children from boarding the wrong bus?',
+                a: 'Every learner carries a unique NFC wristband or bag tag. When tapped on the bus NFC scanner, the Crew App verifies the pupil on the assigned trip roster and automatically pushes a confirmation notification—such as "Maya has used bus B"—to guardians.',
             },
             {
-                q: 'What support and reliability does Sequa Ltd provide?',
-                a: 'Sequa Ltd backs Maya with a 99.9% System Uptime Guarantee, an assigned Dedicated Relationship Manager, and In-House Developer Expertise to customize and scale the platform as your school grows.',
+                q: 'How much does Maya cost per school?',
+                a: 'Maya uses flexible modular pricing ranging from KES 300 to KES 500 per pupil, per month depending on which of the 8 modules and hardware features your school selects.',
             },
             {
-                q: 'How do we arrange a demonstration for our school?',
-                a: 'Call or WhatsApp us on 0141 927 800 (or 0141 927 796 / 0141 927 798), email sales@sequaflow.com, or visit our offices at Jacaranda Plaza (Ruiru) or Elroy Hub (Kiambu Road).',
+                q: 'What makes Maya’s AI dashcam and Sequa Geotag unique?',
+                a: 'Maya’s AI dashcam detects driver fatigue, flags unauthorised passengers onboard and includes a two-way speaker for direct office-to-driver communication. For off-campus excursions and private cars, wearable Sequa Geotags extend child safety beyond the bus.',
+            },
+            {
+                q: 'How do we book a live Maya demonstration?',
+                a: 'Call or WhatsApp 0141 927 800 (also 0141 927 796 / 0141 927 798 / 0703 823 398), email sales@sequaflow.com, or visit us at Jacaranda Plaza (Ruiru) or Elroy Hub (Kiambu Road).',
             },
         ],
-        relatedSlugs: ['transport-management-system', 'fleet-management-system', 'fleet-fuel-management-system'],
+        relatedSlugs: ['fleet-fuel-management-system', 'visitor-management-system', 'transport-management-system'],
     },
     {
         slug: 'transport-management-system',
@@ -423,235 +515,367 @@ export const SOLUTIONS = [
     {
         slug: 'fleet-fuel-management-system',
         url: '/solutions/fleet-fuel-management-system',
-        shortName: 'Fleet Fuel Management',
-        name: 'Fleet Fuel Management System',
+        shortName: 'Maya Fuel Management',
+        name: 'Fleet Fuel Management System (Powered by Maya)',
         featured: true,
         category: 'Fuel Monitoring & Cost Control',
-        seoTitle: 'Fleet Fuel Management System Kenya | Fuel Monitoring | SequaFlow',
+        seoTitle: 'Maya Fleet Fuel Management System Kenya | Know Every Litre | SequaFlow',
         seoDescription:
-            'Know where your fleet fuel goes. Improve fuel accountability, monitor consumption patterns and strengthen cost control with SequaFlow in Kenya.',
-        heroEyebrow: 'Featured Fleet Cost Solution',
-        heroHeadline: 'Know where your fleet fuel goes. Take control of your operating costs.',
+            'Is your fleet losing fuel without you knowing? Make every litre count across buses, trucks and company cars with live tank levels, drop alerts, km/L metrics and tank reconciliation.',
+        heroEyebrow: 'Featured Fleet Telemetry · Powered by Maya',
+        heroHeadline: 'Is your fleet losing fuel without you knowing? Let us make every litre count.',
         heroSubtext:
-            'Fuel is one of the largest operating expenses for Kenyan fleets. SequaFlow helps you replace guesswork and paper receipts with structured fuel records, anomaly visibility and stronger accountability.',
+            'One connected system to protect every litre across school buses, commercial trucks and company vehicles—eliminating silent siphoning, unexplained consumption and paper receipts that never match the tank.',
         cardSummary:
-            'Structured fuel transaction monitoring, consumption comparisons and exception visibility to strengthen cost control.',
-        cardBenefit: 'Fuel accountability and informed cost management',
+            'Know every litre live: tank levels, refuelling logs, sudden fuel-drop & bonnet alerts, km/L benchmarks, cost per trip/student/client and tank reconciliation.',
+        cardBenefit: 'Know every litre · Protect budgets across buses, trucks & cars',
         image: '/img/solutions/fleet-fuel-management-kenya.jpg',
         imageAlt: 'Commercial fleet vans and cargo trucks parked beside an organised fueling bay at a Kenyan logistics depot',
-        problemTitle: 'Uncontrolled fuel expenses erode fleet margins quietly',
+        problemTitle: 'The 3 ways fleet fuel disappears without you knowing',
         problemText:
-            'Across transport, logistics and institutional fleets, paper receipts and manual fuel logs make it difficult to verify whether fuel purchases match actual distance covered, routes assigned or expected vehicle consumption. Without reliable records, irregularities often go unnoticed until budgets are already overspent.',
-        solutionTitle: 'Structured fuel visibility from pump to management report',
+            'Across Kenyan bus, haulage and corporate fleets, margins bleed silently through fuel theft (siphoning you never see), unexplained consumption (litres burned with no trip to match), and inaccurate records (receipts that never match what actually entered the tank).',
+        solutionTitle: 'Know every litre—from tank sensor to driver & route reconciliation',
         solutionText:
-            'SequaFlow’s Fleet Fuel Management System helps organisations capture fuel activity consistently, link fills to specific vehicles and drivers, compare consumption patterns against operational context and surface unusual patterns for management review.',
+            'Powered by Maya telemetry, SequaFlow measures fuel directly inside the tank, verifies every refuelling event with time and location, triggers instant bonnet-opening and fuel-drop alerts, and reconciles fuel purchased against fuel detected across every vehicle, driver and route.',
+        threeFuelLeaks: [
+            {
+                number: '01',
+                title: 'Fuel Theft',
+                subtitle: 'Siphoning You Never See',
+                description:
+                    'Unauthorised draws at depots, stops or overnight parking vanish silently without live tank sensors and bonnet tamper alerts.',
+            },
+            {
+                number: '02',
+                title: 'Unexplained Consumption',
+                subtitle: 'Litres Burned With No Trip to Match',
+                description:
+                    'Excessive idling, off-route detours and unapproved errands quietly drain fuel budgets when fuel isn’t tied directly to GPS trips.',
+            },
+            {
+                number: '03',
+                title: 'Inaccurate Records',
+                subtitle: 'Receipts That Do Not Match the Tank',
+                description:
+                    'Loose pump dockets and manual spreadsheets cannot verify whether the exact litres paid for actually entered your vehicle’s tank.',
+            },
+        ],
+        nineFuelMetrics: [
+            { metric: 'Fuel Level', insight: 'Current fuel in litres per vehicle, tracked live' },
+            { metric: 'Refuelling', insight: 'Exact time, GPS location and litres added' },
+            { metric: 'Fuel Drops', insight: 'Instant alerts for unexpected tank fuel loss' },
+            { metric: 'Consumption', insight: 'Verified litres consumed per trip' },
+            { metric: 'Fuel Efficiency', insight: 'Kilometres per litre (km/L) per asset' },
+            { metric: 'Fuel Cost', insight: 'Cost per trip, per student, or per client' },
+            { metric: 'Driver Performance', insight: 'Fuel efficiency compared driver by driver' },
+            { metric: 'Route Performance', insight: 'Fuel burn by route—spot high-cost corridors' },
+            { metric: 'Reconciliation', insight: 'Fuel purchased versus fuel actually detected' },
+        ],
+        broaderSuiteAlerts: [
+            {
+                title: 'Bonnet Open & Low-Fuel Alerts',
+                description: 'Know the instant a vehicle bonnet opens unexpectedly or tank levels drop below threshold.',
+            },
+            {
+                title: 'Live GPS Route Context',
+                description: 'Cross-reference every fuel spike or fill directly against exact stops, engine hours and trip distance.',
+            },
+            {
+                title: 'AI Dashcam Safety Integration',
+                description: 'Pair fuel oversight with AI dashcam fatigue detection, unauthorised passenger alerts and two-way cabin audio.',
+            },
+        ],
         capabilities: [
             {
-                title: 'Centralised fuel transaction records',
+                title: 'Live Fuel Level & Refuelling Verification',
                 description:
-                    'Log fuel purchases by vehicle, driver, odometer reading and date in a consistent digital format.',
+                    'See exact litres in every tank live and log the precise time, location and litres added at every refuel.',
             },
             {
-                title: 'Consumption pattern tracking',
+                title: 'Fuel Drops & Bonnet Opening Alerts',
                 description:
-                    'Compare fuel usage across vehicles, routes and time periods within your own operating baseline.',
+                    'Detect unexpected drops in tank volume or unauthorised bonnet access immediately—stopping theft before it compounds.',
             },
             {
-                title: 'Unusual consumption flagging',
+                title: 'Consumption & km/L Efficiency',
                 description:
-                    'Surface unexpected spikes or discrepancies between fuel issued and recorded operational activity where supported.',
+                    'Measure litres consumed per trip alongside exact kilometres per litre (km/L) within your fleet’s operating baseline.',
             },
             {
-                title: 'Odometer and route context',
+                title: 'Cost per Trip, Student or Client',
                 description:
-                    'Review fuel entries alongside vehicle assignments and trip records so managers see the full picture.',
+                    'Allocate fuel expense accurately down to individual routes, school runs or commercial client deliveries.',
             },
             {
-                title: 'Driver and vehicle accountability',
+                title: 'Driver & Route Performance',
                 description:
-                    'Establish clear authorisation and supporting-evidence workflows for every refuelling event.',
+                    'Compare km/L by driver and identify highest-burn routes so operations managers coach effectively and refine dispatch.',
             },
             {
-                title: 'Cost allocation and reporting',
+                title: 'Automated Purchase vs. Tank Reconciliation',
                 description:
-                    'Break down fuel expenditure by vehicle, department or route to support budgeting and management decisions.',
+                    'Match fuel receipts and card purchases directly against litres actually detected in the vehicle tank.',
             },
         ],
         stakeholders: [
             {
                 role: 'Fleet & Logistics Directors',
-                benefit: 'Clearer visibility into where fuel budgets go and which routes or assets require attention.',
+                benefit: 'Eliminate blind spots across buses, trucks and company cars with live tank visibility and route comparisons.',
             },
             {
                 role: 'Finance & Audit Teams',
-                benefit: 'Consistent digital trails replacing loose receipts and manual reconciliation.',
+                benefit: 'Automatic reconciliation comparing fuel purchased versus fuel physically detected in each tank.',
             },
             {
-                role: 'Operations Supervisors',
-                benefit: 'Practical baseline data to investigate unusual consumption promptly.',
+                role: 'School & Transport Managers',
+                benefit: 'Cost per trip and per student clarity, plus bonnet-open tamper protection and low-fuel alerts.',
             },
             {
-                role: 'Drivers & Fuel Clerks',
-                benefit: 'Clear, standardised recording rules at every refuelling point.',
+                role: 'Drivers',
+                benefit: 'Fair, objective km/L and route metrics that reward disciplined driving instead of guesswork.',
             },
         ],
         howItWorks: [
             {
                 step: '01',
-                title: 'Define your refuelling workflow',
-                description: 'Map how fuel is currently authorised, purchased and recorded across depots or stations.',
+                title: 'Audit Vehicles & Refuelling Points',
+                description: 'Review your buses, trucks or company cars and map where fuel theft, unverified receipts or high-burn routes occur.',
             },
             {
                 step: '02',
-                title: 'Standardise data capture',
-                description: 'Link vehicles, drivers, odometer inputs and any supported fuel sensor or card feeds.',
+                title: 'Install Maya Fuel Telemetry & Sensors',
+                description: 'Equip fleet tanks, bonnets and GPS units to measure real-time fuel levels, fills, drops and trip mileage.',
             },
             {
                 step: '03',
-                title: 'Establish consumption baselines',
-                description: 'Track vehicle-by-vehicle fuel patterns across real operating routes and loads.',
+                title: 'Track the 9 Core Fuel Metrics Live',
+                description: 'Monitor refuelling locations, sudden drops, km/L, driver efficiency, route burn and purchase-vs-tank reconciliation.',
             },
             {
                 step: '04',
-                title: 'Review exceptions consistently',
-                description: 'Equip managers with structured reports to investigate anomalies and guide cost decisions.',
+                title: 'Act on Alerts & Control Cost',
+                description: 'Respond immediately to bonnet or fuel-drop notifications and optimise high-burn routes for ongoing savings.',
             },
         ],
         industries: [
-            'Commercial logistics and haulage companies',
-            'Distribution and FMCG delivery fleets',
-            'Passenger transport and coach operators',
-            'Schools, NGOs and corporate vehicle fleets',
+            'Commercial logistics and haulage fleets',
+            'Distribution and FMCG delivery vehicles',
+            'Schools and passenger coach operators',
+            'Corporate, NGO and utility service fleets',
         ],
         faqs: [
             {
-                q: 'What is a fleet fuel management system?',
-                a: 'It is a software and operational workflow that records, organises and analyses fuel transactions and vehicle consumption so managers can maintain accountability and investigate anomalies.',
+                q: 'What makes Maya Fleet Fuel Management different from paper fuel cards?',
+                a: 'Fuel cards only tell you what was billed at the pump. Powered by Maya, our system measures litres directly inside the tank—revealing fuel level live, exact litres added on refuel, sudden fuel drops, bonnet opening events and purchase-vs-tank reconciliation.',
             },
             {
                 q: 'Does SequaFlow guarantee a specific percentage of fuel savings?',
-                a: 'No honest provider can promise a fixed saving in advance. Savings depend on your fleet condition, routes, driving practices and management follow-through. SequaFlow gives you the visibility needed to make informed decisions.',
+                a: 'No honest provider promises a fixed savings percentage up front—results depend on your fleet condition, route congestion, driver behaviour and follow-through. What we guarantee is complete visibility across all 9 fuel metrics so leaks cannot hide.',
             },
             {
-                q: 'Can it identify unusual fuel consumption patterns?',
-                a: 'Yes, where fuel logs, odometer entries or supported monitoring integrations are maintained consistently, managers can review variances against normal vehicle baselines.',
+                q: 'Can it track fuel cost per trip, per student or per client?',
+                a: 'Yes. Combining tank consumption with live GPS routes calculates fuel cost down to the specific trip, school learner route or delivery client.',
             },
             {
-                q: 'How is fuel data captured?',
-                a: 'Depending on your setup, data can be entered through structured driver/clerk workflows, fuel station records or compatible vehicle telemetry integrations discussed during consultation.',
+                q: 'Does it work on school buses as well as trucks and company cars?',
+                a: 'Yes—one connected Maya platform protects school buses, heavy commercial trucks, delivery vans and corporate pool vehicles.',
             },
         ],
-        relatedSlugs: ['fleet-management-system', 'transport-management-system', 'business-automation'],
+        relatedSlugs: ['maya-school-transport-management-system', 'fleet-management-system', 'transport-management-system'],
     },
     {
         slug: 'visitor-management-system',
         url: '/solutions/visitor-management-system',
-        shortName: 'SequaPass Visitor Management',
+        shortName: 'SequaPass VMS',
         name: 'SequaPass Visitor Management System',
-        featured: false,
-        category: 'Digital Access & Reception',
-        seoTitle: 'SequaPass Visitor Management System Kenya | SequaFlow',
+        featured: true,
+        category: 'Digital Access & Gate Security',
+        seoTitle: 'SequaPass Visitor Management System Kenya | Live on Google Play | SequaFlow',
         seoDescription:
-            'Replace paper gate logbooks with SequaPass by SequaFlow. Organise visitor registration, host coordination and entry records across Kenya.',
-        heroEyebrow: 'Digital Reception & Gate Control',
-        heroHeadline: 'Replace paper visitor logbooks with organised digital access.',
+            'Safety is Peace. Secure. Smart. Seamless. SequaPass (on Google Play) connects a 3-step Tenant Portal, one-scan Guard Portal and Estate Management with QR and 6-digit gate passes.',
+        heroEyebrow: 'Safety is Peace · Live on Google Play',
+        heroHeadline: 'Two portals, one secure gate. Every detail, in one scan.',
         heroSubtext:
-            'SequaPass helps corporate offices, residential estates, schools and institutions manage visitor registration, host notifications and entry records cleanly.',
+            'Live on Google Play (com.sequa.sequapass), SequaPass replaces slow, exposed paper gate books with a 3-step Tenant Portal, a rapid Guard Portal and Estate Management verification—issuing automatic QR codes and 6-digit access PINs.',
         cardSummary:
-            'Structured digital visitor check-in, pre-registration, QR verification and searchable access logs.',
-        cardBenefit: 'Faster check-in and accurate visitor oversight',
+            'Live on Google Play: Tenant Portal (3-step booking), Guard Portal (one-scan check-in/deny), dual QR + 6-digit codes, auto-expiring passes and Estate Management oversight.',
+        cardBenefit: 'Secure · Smart · Seamless · Live on Google Play',
         image: '/img/solutions/sequapass-visitor-management.jpg',
         imageAlt: 'Modern corporate office reception desk with a digital tablet visitor check-in kiosk and glass security turnstiles',
-        problemTitle: 'Paper gate books leave security gaps and slow down reception',
+        problemTitle: 'Paper gate books leave security gaps, privacy leaks and gate queues',
         problemText:
-            'Handwritten visitor books are often illegible, easy to bypass and impossible to search quickly during an audit or emergency. Meanwhile, security guards and receptionists waste time calling hosts manually to confirm whether a guest is expected.',
-        solutionTitle: 'A structured workflow from invitation to check-out',
+            'Handwritten visitor books expose earlier guests’ names and phone numbers to anyone at the gate, slow security guards down with manual calls to hosts, and leave estates and offices with illegible records when an incident occurs.',
+        solutionTitle: 'One pass, two ways in—verified across Tenant, Guard and Estate portals',
         solutionText:
-            'SequaPass standardises how guests are pre-registered, verified on arrival and recorded on departure. Hosts know when visitors arrive, and authorised teams maintain accurate, searchable visitor logs.',
+            'Residents or office hosts pre-book visitors in 3 quick steps and share a time-limited pass. Guards scan the QR code or enter the 6-digit PIN in seconds, log transport mode, and check the guest in or deny entry with mandatory remarks—while Estate Management retains total account control.',
+        googlePlay: {
+            available: true,
+            packageId: 'com.sequa.sequapass',
+            url: 'https://play.google.com/store/apps/details?id=com.sequa.sequapass',
+            badgeText: 'Live on Google Play · com.sequa.sequapass',
+        },
+        threePortals: [
+            {
+                number: '01',
+                name: 'Tenant Portal',
+                subtitle: '3-Step Pre-Booking in Seconds',
+                points: [
+                    'Guided 3-step flow: Details -> Schedule -> Review',
+                    'Import guests straight from phone contacts or save frequent contacts to book immediately or later',
+                    'Support individual or group visits across 1-day or multi-day windows, marked Coming-In or Going-Out',
+                    'Share passes in one tap, inspect recent bookings, call the estate manager directly and carry a Verified Resident badge',
+                ],
+            },
+            {
+                number: '02',
+                name: 'Guard Portal',
+                subtitle: 'Every Detail, in One Scan',
+                points: [
+                    'Scan the guest’s QR code or enter their 6-digit access code in seconds at the barrier',
+                    'Instantly displays visitor name, host, house/unit number, purpose, duration, issue time, visit type and status ("Ready for Check-in")',
+                    'Captures mandatory transport mode (walk-in, private vehicle, taxi/delivery) on arrival',
+                    'One-tap Check In, Deny Access (with required denial remarks), or Enter Another Code for fast queues',
+                ],
+            },
+            {
+                number: '03',
+                name: 'Estate & Facility Management',
+                subtitle: 'Verified Governance & Records',
+                points: [
+                    'Issues verified resident, guard and manager accounts—preventing unauthorised open public sign-ups',
+                    'Maintains protected digital records and full audit trails of approved and denied gate events',
+                    'Simple monthly per-tenant billing to Estate Management—no awkward individual tenant billing',
+                ],
+            },
+        ],
+        dualPass: {
+            title: 'One pass, two ways in',
+            subtitle: 'Inclusive access whether your guest carries a smartphone or not',
+            qrMode: {
+                title: 'QR Code Gate Pass',
+                badge: 'For Smartphone Visitors',
+                description:
+                    'Shared via WhatsApp or SMS in one tap and scanned instantly by gate security with the Guard Portal camera.',
+            },
+            pinMode: {
+                title: '6-Digit Access Code',
+                badge: 'Inclusive Non-Smartphone Access',
+                description:
+                    'Short, secure numeric PIN read out at the gate—ideal for deliveries, artisans and guests without smartphones.',
+            },
+            privacyRules: [
+                'Passes expire automatically at the end of the scheduled access window',
+                'Visitor ID number field is optional to respect guest data privacy',
+            ],
+        },
+        eightBenefits: [
+            { title: 'Stronger Security', detail: 'Verified host pre-authorisation replaces unverified walk-ins' },
+            { title: 'Seconds-Fast Gate Flow', detail: 'One scan or 6-digit lookup eliminates gate queues' },
+            { title: 'Clean Digital Records', detail: 'Searchable, legible logs replace torn paper registers' },
+            { title: 'Resident Convenience', detail: 'Contact import, group passes and 1-tap sharing' },
+            { title: 'Inclusive Access', detail: 'Works seamlessly with or without a guest smartphone' },
+            { title: 'Guard Accountability', detail: 'Mandatory transport mode & required remarks when denying entry' },
+            { title: 'Data Protection', detail: 'No open book on the gate desk and optional ID entry' },
+            { title: 'Paperless Operations', detail: 'Zero physical logbooks to buy, store or lose' },
+        ],
+        sixPhasePlan: [
+            { step: '01', phase: 'Discovery', detail: 'Map gates, resident/tenant structure and property access rules' },
+            { step: '02', phase: 'Setup', detail: 'Configure estate hierarchy, guard posts and pass policies' },
+            { step: '03', phase: 'Onboarding', detail: 'Estate Management verifies and provisions resident & guard accounts' },
+            { step: '04', phase: 'Training', detail: 'Practical gate training for security guards and host orientation' },
+            { step: '05', phase: 'Go-Live', detail: 'Switch gates to QR & 6-digit verification with live support' },
+            { step: '06', phase: 'Support', detail: '99.9% uptime, dedicated account manager & Google Play updates' },
+        ],
+        commercialModel:
+            'Monthly subscription per tenant, billed directly to Estate Management. Sequa Limited never bills individual residents directly—making it easy for estates and business parks to include SequaPass within existing service charges.',
         capabilities: [
             {
-                title: 'Digital visitor check-in',
-                description: 'Capture visitor details consistently at reception desks or security gates without messy paper books.',
+                title: '3-Step Resident & Host Pre-Booking',
+                description: 'Book individual or group guests across 1-day or multi-day windows via Details -> Schedule -> Review, with phone contact import.',
             },
             {
-                title: 'Pre-registration and QR passes',
-                description: 'Allow hosts to pre-register expected guests and issue verification codes where configured.',
+                title: 'Dual QR Code & 6-Digit Access PIN',
+                description: 'Give smartphone visitors an instant QR code and non-smartphone visitors a clean 6-digit PIN—both auto-expiring after use.',
             },
             {
-                title: 'Host arrival notifications',
-                description: 'Alert staff or residents promptly when their visitor checks in at the gate or lobby.',
+                title: 'Instant Guard Verification Screen',
+                description: 'Shows visitor name, host, house number, purpose, duration, issue time, visit type and "Ready for Check-in" status in one scan.',
             },
             {
-                title: 'On-site visibility',
-                description: 'See who is currently signed in across entrances for better operational and safety oversight.',
+                title: 'Transport Mode & Denial Remarks',
+                description: 'Requires transport mode logging at check-in and written remarks whenever a guard denies entry—delivering true accountability.',
             },
             {
-                title: 'Searchable visit history',
-                description: 'Retrieve historical visitor records quickly for authorised security reviews.',
+                title: 'Verified Accounts Only (No Open Sign-Up)',
+                description: 'Estate or facility managers provision verified resident and guard accounts so strangers cannot self-register.',
             },
             {
-                title: 'Role-based data access',
-                description: 'Restrict sensitive visitor information to authorised personnel in line with privacy policies.',
+                title: 'Live Android App on Google Play',
+                description: 'Tenants and security teams run SequaPass natively on Android smartphones and gate tablets (com.sequa.sequapass).',
             },
         ],
         stakeholders: [
             {
-                role: 'Security & Gate Teams',
-                benefit: 'Faster verification of expected guests and clear check-in/check-out records.',
+                role: 'Security & Gate Guards',
+                benefit: 'Verify expected guests in seconds via QR or 6-digit PIN with clear check-in, transport mode and deny-with-remarks controls.',
             },
             {
-                role: 'Reception & Front Desk',
-                benefit: 'A calm, professional welcome experience with automated host notifications.',
+                role: 'Estate Residents & Office Hosts',
+                benefit: 'Import contacts, issue 1-day or multi-day passes in 3 taps, share effortlessly and reach estate management directly.',
             },
             {
-                role: 'Facility & Estate Managers',
-                benefit: 'Consistent entry oversight across multiple gates or tenant floors.',
+                role: 'Estate & Property Managers',
+                benefit: 'Full verified-account governance, protected audit logs and simple monthly per-tenant billing.',
             },
             {
-                role: 'Visitors',
-                benefit: 'Smooth arrival without repeated manual form filling.',
+                role: 'Visitors, Contractors & Couriers',
+                benefit: 'Fast, dignified arrival—using either a QR pass on a smartphone or an inclusive 6-digit code.',
             },
         ],
         howItWorks: [
             {
                 step: '01',
-                title: 'Review entry policies',
-                description: 'Define what visitor details are required and who can approve entry.',
+                title: 'Discovery & Property Setup',
+                description: 'Map gates, resident/office directories and security rules, then configure your verified SequaPass estate workspace.',
             },
             {
                 step: '02',
-                title: 'Configure check-in points',
-                description: 'Set up reception or gate workflows for walk-in and pre-registered guests.',
+                title: 'Verified Account Onboarding',
+                description: 'Estate Management activates Verified Resident and Guard accounts—preventing unauthorised open public registration.',
             },
             {
                 step: '03',
-                title: 'Connect host directories',
-                description: 'Enable notifications to office staff, school departments or estate residents.',
+                title: 'Guard & Resident Training',
+                description: 'Equip gate personnel and residents with the Google Play app (com.sequa.sequapass) for 3-step booking and 1-scan check-in.',
             },
             {
                 step: '04',
-                title: 'Track and audit cleanly',
-                description: 'Maintain structured visit logs with defined retention controls.',
+                title: 'Go-Live & Ongoing Support',
+                description: 'Retire paper gate books for good with real-time audit trails, auto-expiring passes and dedicated Sequa Ltd support.',
             },
         ],
         industries: [
-            'Corporate offices and commercial towers',
             'Residential estates and gated communities',
+            'Corporate offices and commercial towers',
             'Schools, colleges and hospitals',
-            'Industrial facilities and warehouses',
+            'Industrial parks and managed facilities',
         ],
         faqs: [
             {
-                q: 'What is SequaPass Visitor Management System?',
-                a: 'SequaPass is SequaFlow’s digital visitor management platform for registering visitors, coordinating host approvals and maintaining structured entry records.',
+                q: 'Is SequaPass available on mobile app stores?',
+                a: 'Yes! SequaPass is live and available on the Google Play Store (package ID: com.sequa.sequapass) for verified residents, tenants, security guards and estate teams.',
             },
             {
-                q: 'Can SequaPass work for both corporate offices and residential estates?',
-                a: 'Yes. Check-in fields, pre-registration workflows and host notification rules are configured around the property’s operating procedures.',
+                q: 'What if a visitor or delivery rider does not have a smartphone?',
+                a: 'SequaPass supports "One pass, two ways in"—alongside the QR code for smartphone users, every pass includes a 6-digit numeric access code that guards can type in seconds.',
             },
             {
-                q: 'How does SequaPass handle visitor privacy?',
-                a: 'We encourage collecting only necessary visitor fields, restricting access to authorised personnel and setting clear record retention policies.',
+                q: 'How is SequaPass priced for residential estates?',
+                a: 'SequaPass runs on a straightforward monthly subscription per tenant billed to Estate Management. Sequa Limited does not charge individual residents directly, so estates can incorporate it within their existing service charge.',
+            },
+            {
+                q: 'How do you stop strangers from signing up on the app?',
+                a: 'SequaPass has no open public sign-up. Only verified Estate Management administrators can issue and activate Tenant, Guard and Manager accounts.',
             },
         ],
         relatedSlugs: ['smart-security-systems', 'maya-school-transport-management-system', 'business-automation'],
@@ -977,37 +1201,37 @@ export const INDUSTRIES = [
 export const RESOURCES = [
     {
         slug: 'improving-school-transport-coordination-in-kenya',
-        title: 'How Kenyan Schools Can Bring Structure to Daily School Transport Coordination',
+        title: 'Four Portals & NFC Tags: How Kenyan Schools Account for Every Child From Boarding to Alighting',
         category: 'School Transport Guide',
         publishedAt: 'November 2026',
         isoDate: '2026-11-12',
         readTime: '5 min read',
         image: '/img/solutions/maya-school-transport-kenya.jpg',
         imageAlt: 'School bus parked on a clean paved Kenyan school campus driveway',
-        seoTitle: 'School Transport Coordination Guide for Kenyan Schools | SequaFlow',
+        seoTitle: 'Four Portals & NFC Tags in Kenyan School Transport | SequaFlow',
         seoDescription:
-            'A practical guide for Kenyan school administrators on organising routes, learner rosters, driver workflows and parent communication.',
+            'How Maya connects School Administrators, Transport Coordinators, Crew and Guardians via NFC wristbands, AI dashcams and route optimisation.',
         excerpt:
-            'Why fragmented spreadsheets and informal messaging groups create daily friction for school transport teams—and how a structured digital rollout solves it.',
+            'Why fragmented spreadsheets and informal calls fail school transport teams—and how NFC boarding scans, AI dashcams and four connected portals create a safe journey every day.',
         sections: [
             {
-                heading: 'Why school transport becomes harder as enrolment grows',
+                heading: 'Why school transport needs four connected portals—not just a GPS map',
                 paragraphs: [
-                    'When a school operates two or three buses, transport coordinators can often rely on memory and direct phone calls. Once routes expand across neighbourhoods, afternoon clubs and mid-term address changes, informal coordination breaks down quickly.',
-                    'Parents want clarity on pick-up schedules and any unexpected delays. Drivers and bus attendants need accurate, up-to-date boarding lists before leaving the gate. School leadership needs confidence that transport records match what happens on the road.',
+                    'When a school relies on paper rosters and informal chat groups, knowing where a bus is only solves half the puzzle. Parents still worry whether their child actually boarded the right bus, coordinators struggle to reconcile pickups, and drivers juggle manual checklists.',
+                    'Maya connects every stakeholder on one platform: an Administrator Portal for full onboarding and governance, a Transport Coordinator Portal for daily dispatch, a Crew App on Google Play for PIN-verified trips and NFC scans, and a Guardian App sending live route alerts the moment a pupil boards or alights.',
                 ],
             },
             {
-                heading: 'Four steps before adopting school transport software',
+                heading: 'From the bus to Maya Cloud: NFC tags, AI dashcams & route optimisation',
                 paragraphs: [
-                    'Start by auditing your existing routes and learner transport lists. Ensure every student assigned to transport has verified guardian contact details and a clear pick-up/drop-off zone.',
-                    'Next, define role boundaries: decide what school administrators, route coordinators, drivers and parents should see and update. Clear permissions keep data accurate and protect family privacy.',
+                    'Inside each bus, a GPS tracker, NFC scanner and AI dashcam with a two-way speaker work together—catching fatigue events, flagging unauthorised passengers onboard and giving dispatch direct audio contact with the driver.',
+                    'Each learner wears a simple NFC wristband or bag tag, while the routing engine collects, analyses and optimises stops automatically to protect both student schedules and fuel budgets.',
                 ],
             },
             {
-                heading: 'Planning a phased rollout with Maya',
+                heading: 'Modular rollout from KES 300–500 per pupil, per month',
                 paragraphs: [
-                    'Rather than switching every workflow overnight, schools often introduce Maya alongside an initial set of routes, train drivers and coordinators on daily routines and onboard parents with clear guidance.',
+                    'Schools do not have to deploy every module overnight. Select the exact reporting modules your fleet needs—from Student Pick Up and Live Location to Fuel Consumption and Bonnet Opening alerts—receive a tailored quotation and go live smoothly with a dedicated relationship manager.',
                 ],
             },
         ],
@@ -1018,69 +1242,69 @@ export const RESOURCES = [
     },
     {
         slug: 'controlling-fleet-fuel-expenses-in-east-africa',
-        title: 'Taking Control of Fleet Fuel Accountability: A Practical Framework for Fleet Managers',
+        title: 'Is Your Fleet Losing Fuel Without You Knowing? The 9 Metrics Every Fleet Manager Needs',
         category: 'Fleet & Fuel Insights',
         publishedAt: 'November 2026',
         isoDate: '2026-11-05',
         readTime: '6 min read',
         image: '/img/solutions/fleet-fuel-management-kenya.jpg',
         imageAlt: 'Commercial fleet vehicles lined up near a depot fueling bay in East Africa',
-        seoTitle: 'Fleet Fuel Accountability Framework for Kenya | SequaFlow',
+        seoTitle: '9 Fleet Fuel Metrics to Stop Siphoning & Leaks in Kenya | SequaFlow',
         seoDescription:
-            'Learn how Kenyan fleet managers can standardise fuel records, compare consumption patterns and investigate unusual variances effectively.',
+            'Stop fuel theft, unexplained consumption and inaccurate receipts with live fuel levels, drop alerts, bonnet alarms, km/L metrics and purchase-vs-tank reconciliation.',
         excerpt:
-            'Fuel is one of the largest controllable costs in commercial transport. Here is how structured record-keeping turns raw fuel receipts into actionable oversight.',
+            'Fuel disappears in three ways: silent siphoning, unexplained trips and receipts that do not match the tank. Here is how live telemetry protects every litre.',
         sections: [
             {
-                heading: 'The hidden cost of disconnected fuel logs',
+                heading: 'The three silent leaks draining bus and truck fleets',
                 paragraphs: [
-                    'When fuel purchases are tracked only through end-of-month receipts or isolated spreadsheets, managers discover overspending weeks after the trips occurred. Without odometer context or route history, it is nearly impossible to separate legitimate route demands from inefficiency or misuse.',
+                    'Most fleet owners only see fuel problems at month-end when pump bills climb unexpectedly. By then, it is nearly impossible to tell whether the variance came from nighttime siphoning, unexplained idling and detours, or pump receipts that never matched the litres added to the tank.',
                 ],
             },
             {
-                heading: 'Establishing reliable vehicle consumption baselines',
+                heading: 'Know every litre: the 9 telemetry metrics that close the gap',
                 paragraphs: [
-                    'Effective fuel monitoring starts with consistent inputs: vehicle ID, driver assignment, date, litres issued, cost and verified odometer reading. Over several weeks, this establishes a realistic baseline for each vehicle class and route profile.',
-                    'Once a baseline exists, unexpected consumption spikes stand out immediately for supervisory review—without accusing drivers unfairly or relying on guesswork.',
+                    'Powered by Maya telemetry, managers track live tank fuel level, exact refuelling timestamps and GPS locations, sudden fuel drops and bonnet-open tamper alerts, litres per trip, km/L efficiency, cost per trip/student/client, driver and route burn benchmarks, and purchase-vs-tank reconciliation.',
                 ],
             },
             {
-                heading: 'Connecting fuel oversight with fleet management',
+                heading: 'Uniting fuel intelligence with GPS & AI dashcam oversight',
                 paragraphs: [
-                    'High fuel use is not always a fuel-theft issue; overdue servicing, tyre condition, heavy idling and route congestion all contribute. Reviewing fuel alongside maintenance and utilisation gives fleet leaders a complete operating picture.',
+                    'High fuel burn is often tied to route inefficiencies or driver habits. Combining tank telemetry with route optimisation and AI dashcam alerts gives transport directors and finance teams a single, factual control room across school buses, commercial trucks and company vehicles.',
                 ],
             },
         ],
         relatedSolution: {
-            label: 'Explore Fleet Fuel Management System',
+            label: 'Explore Maya Fleet Fuel Management System',
             url: '/solutions/fleet-fuel-management-system',
         },
     },
     {
         slug: 'moving-beyond-paper-visitor-logbooks',
-        title: 'Why Kenyan Offices and Estates Are Replacing Paper Visitor Logbooks',
+        title: 'Two Portals, One Secure Gate: How SequaPass Modernises Estates & Offices Across Kenya',
         category: 'Visitor Management',
         publishedAt: 'October 2026',
         isoDate: '2026-10-22',
         readTime: '4 min read',
         image: '/img/solutions/sequapass-visitor-management.jpg',
         imageAlt: 'Corporate lobby reception counter with digital tablet visitor check-in kiosk',
-        seoTitle: 'Digital Visitor Management vs Paper Logbooks in Kenya | SequaFlow',
+        seoTitle: 'SequaPass Dual QR & 6-Digit Estate Visitor Management Kenya | SequaFlow',
         seoDescription:
-            'Discover why workplaces, residential estates and institutions in Kenya are adopting digital visitor management systems like SequaPass.',
+            'See how SequaPass (on Google Play) pairs a 3-step Tenant Portal with a one-scan Guard Portal, dual QR + 6-digit passes and Estate Management billing.',
         excerpt:
-            'Paper gate books create privacy exposure, illegible records and front-desk bottlenecks. Digital visitor management fixes all three.',
+            'Paper gate books create privacy exposure and long queues. Discover how SequaPass pairs a 3-step Tenant Portal with an inclusive QR + 6-digit Guard Portal.',
         sections: [
             {
-                heading: 'What goes wrong with traditional paper registers',
+                heading: 'Why paper gate registers fail modern estates and offices',
                 paragraphs: [
-                    'Anyone waiting at a reception desk or estate gate can glance down an open paper book and read the names, phone numbers and ID details of earlier visitors. Meanwhile, illegible handwriting makes audit searches slow and unreliable.',
+                    'An open gate book exposes every prior visitor’s phone number and ID to the next person waiting at the barrier, while security teams waste minutes calling residents manually to verify expected guests.',
                 ],
             },
             {
-                heading: 'Improving arrival speed and host coordination',
+                heading: 'One pass, two ways in: QR codes plus 6-digit codes on Google Play',
                 paragraphs: [
-                    'With pre-registration and instant host notifications, security teams know who is expected before the guest reaches the barrier. Visitors check in quickly, hosts are notified automatically and management gains an accurate real-time view of who is on site.',
+                    'Using the SequaPass Tenant Portal on Google Play (com.sequa.sequapass), residents complete a 3-step booking in seconds—importing contacts for 1-day or multi-day group or solo visits. Smartphone visitors scan a QR pass at the gate, while couriers or non-smartphone guests use an inclusive 6-digit PIN.',
+                    'Guards verify every detail in one scan—logging transport mode and recording mandatory remarks whenever entry is denied—while Estate Management maintains verified accounts and simple monthly per-tenant billing.',
                 ],
             },
         ],
