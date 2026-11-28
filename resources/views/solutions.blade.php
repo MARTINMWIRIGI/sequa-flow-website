@@ -1,0 +1,9 @@
+@extends('layouts.site')
+@section('title', 'Our Solutions | School Transport, Fleet Fuel, Visitor Management & Security | Sequa')
+@section('description', 'Explore Sequa solutions in Kenya: Maya school transport management, transport and fleet management, fleet fuel management, SequaPass visitor management, smart security and business automation.')
+@section('content')
+<main id="main"><section class="page-hero"><div class="wrap"><p class="kicker kicker-light">WHAT WE DO</p><h1>Digital solutions for the things you need to manage.</h1><p>From learner journeys and fleet operations to visitor access and smart security, explore connected systems designed around real-world needs.</p></div></section><section class="section-pad"><div class="wrap"><div class="listing-grid">
+@php($items = [['01','School Transport Management System','Maya helps schools coordinate transport activity and improve journey visibility.','/school-transport-management-system'],['02','Transport Management System','Bring vehicles, journeys and operational information into clearer view.','/transport-management-system'],['03','Fleet Fuel Management System','Review fuel activity and strengthen accountability across your fleet.','/fleet-fuel-management-system'],['04','Visitor Management System','SequaPass supports digital visitor registration and organised entry workflows.','/visitor-management-system'],['05','Smart Security Systems','Explore access control, surveillance and connected monitoring solutions.','/smart-security-systems'],['06','Business Automation','Make repeatable workflows and everyday processes easier to manage.','/business-automation']])
+@foreach($items as $item)<article class="listing-card"><span class="list-no">{{ $item[0] }} / SEQUA SOLUTIONS</span><h3>{{ $item[1] }}</h3><p>{{ $item[2] }}</p><a href="{{ url($item[3]) }}">Explore solution ↗</a></article>@endforeach
+</div></div></section></main>
+@endsection
