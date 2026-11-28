@@ -45,7 +45,7 @@ jobs:
                       print("SKIP symlink:", info.filename); continue
                   if any(part in blocked_dirs for part in p.parts):
                       continue
-                  if p.name in blocked_files or p.name.startswith(".env."):
+                  if p.name in blocked_files or (p.name.startswith(".env.") and p.name != ".env.example"):
                       continue
                   if p.parts[:2] == (".github", "workflows"):
                       continue
