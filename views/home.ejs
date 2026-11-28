@@ -164,15 +164,16 @@
 </div>
 <!-- End Benefits -->
 
-<!-- Start Featured Spotlights & Guides
+<!-- Start Featured Spotlights
     ============================================= -->
-<div class="blog-area home-blog default-padding bottom-less">
+<div class="blog-area home-blog bg-gray default-padding bottom-less">
     <div class="container">
         <div class="row">
             <div class="col-lg-8 offset-lg-2">
                 <div class="site-heading text-center">
                     <h5 class="sub-title">Flagship Platforms</h5>
                     <h2 class="title">Maya, Fuel Telemetry &amp; SequaPass</h2>
+                    <p>Explore each flagship system in detail below or open its dedicated product page.</p>
                 </div>
             </div>
         </div>
@@ -184,16 +185,19 @@
                     <div class="overlay text-light">
                         <div class="meta">
                             <ul>
-                                <li><i class="fas fa-bus"></i> Four Portals &middot; KES 300–500 / pupil / mo</li>
+                                <li><i class="fas fa-bus"></i> Four Portals &middot; Live on Google Play</li>
                             </ul>
                         </div>
                         <h3 class="post-title">
-                            <a href="/solutions/maya-school-transport-management-system">Maya School Transport System &amp; Sequa Geotag</a>
+                            <a href="#maya-details">Maya School Transport System &amp; Sequa Geotag</a>
                         </h3>
                         <p>
                             One platform. Four portals (Admin, Coordinator, Crew &amp; Guardian on Google Play). NFC boarding/alighting alerts, live GPS, AI dashcams with two-way speakers, route optimisation and Sequa Geotag.
                         </p>
-                        <a class="button-regular" href="/solutions/maya-school-transport-management-system">Explore Maya &amp; Geotag <i class="fas fa-arrow-right"></i></a>
+                        <div class="d-flex flex-wrap gap-3">
+                            <a class="button-regular" href="#maya-details">See Maya Details <i class="fas fa-arrow-down"></i></a>
+                            <a class="button-regular" href="/solutions/maya-school-transport-management-system">Full Page <i class="fas fa-arrow-right"></i></a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -201,7 +205,7 @@
             <div class="col-xl-3 col-md-6">
                 <div class="blog-style-one h-100">
                     <div class="thumb">
-                        <a href="/solutions/fleet-fuel-management-system">
+                        <a href="#fuel-details">
                             <img src="/img/solutions/fleet-fuel-management-kenya.jpg" alt="Commercial fleet vehicles beside a depot fueling bay" loading="lazy">
                         </a>
                     </div>
@@ -212,12 +216,12 @@
                             </ul>
                         </div>
                         <h4 class="post-title">
-                            <a href="/solutions/fleet-fuel-management-system">Make Every Litre Count Across Your Fleet</a>
+                            <a href="#fuel-details">Make Every Litre Count Across Your Fleet</a>
                         </h4>
                         <p>
                             Stop silent siphoning, unexplained trips and receipt gaps with 9 live fuel metrics—tank levels, drop &amp; bonnet alerts, km/L and reconciliation.
                         </p>
-                        <a class="button-regular" href="/solutions/fleet-fuel-management-system">Explore Fuel System <i class="fas fa-arrow-right"></i></a>
+                        <a class="button-regular" href="#fuel-details">See Fuel Details <i class="fas fa-arrow-down"></i></a>
                     </div>
                 </div>
             </div>
@@ -225,7 +229,7 @@
             <div class="col-xl-3 col-md-6">
                 <div class="blog-style-one h-100">
                     <div class="thumb">
-                        <a href="/solutions/visitor-management-system">
+                        <a href="#sequapass-details">
                             <img src="/img/solutions/sequapass-visitor-management.jpg" alt="Modern corporate reception desk with digital visitor kiosk" loading="lazy">
                         </a>
                     </div>
@@ -236,12 +240,12 @@
                             </ul>
                         </div>
                         <h4 class="post-title">
-                            <a href="/solutions/visitor-management-system">SequaPass: Two Portals, One Secure Gate</a>
+                            <a href="#sequapass-details">SequaPass: Two Portals, One Secure Gate</a>
                         </h4>
                         <p>
                             3-step Tenant Portal, one-scan Guard Portal, dual QR + 6-digit passes and Estate Management oversight with zero paper books.
                         </p>
-                        <a class="button-regular" href="/solutions/visitor-management-system">Explore SequaPass <i class="fas fa-arrow-right"></i></a>
+                        <a class="button-regular" href="#sequapass-details">See SequaPass Details <i class="fas fa-arrow-down"></i></a>
                     </div>
                 </div>
             </div>
@@ -249,6 +253,8 @@
     </div>
 </div>
 <!-- End Featured Spotlights -->
+
+<%- include('partials/flagship-details') %>
 
 <!-- Start FAQ & Main CTA
     ============================================= -->

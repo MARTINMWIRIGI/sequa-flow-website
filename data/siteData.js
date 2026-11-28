@@ -14,7 +14,6 @@ export const SITE = {
         { display: '0141 927 800', href: '+254141927800', whatsapp: 'https://wa.me/254141927800' },
         { display: '0141 927 796', href: '+254141927796', whatsapp: 'https://wa.me/254141927796' },
         { display: '0141 927 798', href: '+254141927798', whatsapp: 'https://wa.me/254141927798' },
-        { display: '0703 823 398', href: '+254703823398', whatsapp: 'https://wa.me/254703823398' },
     ],
     googlePlaySequaPass: 'https://play.google.com/store/apps/details?id=com.sequa.sequapass',
     offices: [
@@ -86,10 +85,10 @@ export const SOLUTIONS = [
         heroEyebrow: 'Smart Solutions for School Transport & Student Safety',
         heroHeadline: 'One platform. Four portals. Every child accounted for, from boarding to alighting.',
         heroSubtext:
-            'Monitor. Manage. Keep Our Children Safe. Maya connects School Administrators, Transport Coordinators, Bus Crew and Guardians in real time—combining student NFC tags, live GPS, AI dashcams with two-way speakers, route optimisation, fuel analytics and Sequa Geotag at KES 300–500 per pupil/month.',
+            'Monitor. Manage. Keep Our Children Safe. Maya connects School Administrators, Transport Coordinators, Bus Crew and Guardians in real time—combining student NFC tags, live GPS, AI dashcams with two-way speakers, route optimisation, fuel analytics and Sequa Geotag.',
         cardSummary:
             'Four connected portals (Admin, Coordinator, Crew & Guardian on Google Play), student NFC tags, AI dashcams, smart route optimisation and Sequa Geotag.',
-        cardBenefit: 'Safe journey. Happy learners. · KES 300–500 / pupil / month',
+        cardBenefit: 'Safe journey. Happy learners. · 4 Connected Portals',
         image: '/img/solutions/maya-school-transport-kenya.jpg',
         imageAlt: 'School bus arriving safely along a sunlit paved campus driveway at a Kenyan school',
         problemTitle: 'Why manual school transport coordination breaks down',
@@ -173,15 +172,35 @@ export const SOLUTIONS = [
             { title: 'Dashcam Reports', detail: 'Unauthorised passenger alerts & two-way cabin audio' },
             { title: 'Start Engine Time', detail: 'Verify punctual morning & afternoon departures' },
         ],
-        pricing: {
-            headline: 'KES 300 – 500',
-            unit: 'per pupil, per month',
-            note: 'Flexible modular pricing tailored to the exact capabilities your school selects—no bloated software bundles.',
-            rolloutSteps: [
-                '1. Choose Modules',
-                '2. Tailored Quotation',
-                '3. Hardware & Portal Setup',
-                '4. School Go-Live',
+        rolloutSteps: [
+            '1. Choose Modules',
+            '2. Tailored Consultation',
+            '3. Hardware & Portal Setup',
+            '4. School Go-Live',
+        ],
+        googlePlay: {
+            available: true,
+            url: 'https://play.google.com/store/search?q=Maya+School+Transport+Sequa&c=apps',
+            badgeText: 'Available on Google Play · Maya Crew & Guardian Apps',
+        },
+        schoolAlertsRealTime: [
+            { title: 'Bonnet Open Alert', detail: 'Instant mobile notification the moment a school bus bonnet is opened unexpectedly.' },
+            { title: 'Fuel Level Alert', detail: 'Real-time low-fuel warnings and sudden fuel-drop notifications across the fleet.' },
+            { title: 'Unauthorised Passenger Alert', detail: 'AI cabin dashcam detection flagging any unauthorised person onboard.' },
+        ],
+        parentsVsSchools: {
+            headline: 'Peace of Mind for Parents and Schools · Safe Journey. Happy Learners.',
+            forParents: [
+                'Know when your child boards and alights',
+                'Get real-time bus location',
+                'Receive instant alerts',
+                'Travel with peace of mind',
+            ],
+            forSchools: [
+                'Ensure student safety',
+                'Monitor your fleet in real time',
+                'Get detailed reports',
+                'Improve transport efficiency',
             ],
         },
         capabilities: [
@@ -219,7 +238,7 @@ export const SOLUTIONS = [
         stakeholders: [
             {
                 role: 'School Administrators',
-                benefit: 'Full onboarding control, 99.9% uptime guarantee, predictable KES 300–500/pupil/month modular pricing and a dedicated relationship manager.',
+                benefit: 'Full onboarding control, 99.9% uptime guarantee, modular rollout options and a dedicated relationship manager.',
             },
             {
                 role: 'Transport Coordinators',
@@ -242,8 +261,8 @@ export const SOLUTIONS = [
             },
             {
                 step: '02',
-                title: 'Receive a Tailored Quotation',
-                description: 'Get transparent modular pricing between KES 300 – 500 per pupil, per month based on your fleet and learner count.',
+                title: 'Complete a Tailored School Walkthrough',
+                description: 'Align your fleet size, routes, bus hardware setup and portal configuration with our implementation specialists.',
             },
             {
                 step: '03',
@@ -272,8 +291,8 @@ export const SOLUTIONS = [
                 a: 'Every learner carries a unique NFC wristband or bag tag. When tapped on the bus NFC scanner, the Crew App verifies the pupil on the assigned trip roster and automatically pushes a confirmation notification—such as "Maya has used bus B"—to guardians.',
             },
             {
-                q: 'How much does Maya cost per school?',
-                a: 'Maya uses flexible modular pricing ranging from KES 300 to KES 500 per pupil, per month depending on which of the 8 modules and hardware features your school selects.',
+                q: 'Can our school select only the Maya modules we need?',
+                a: 'Yes. Maya is modular—schools can choose the specific reporting, GPS, NFC boarding, dashcam and fuel capabilities suited to their fleet and roll out with a dedicated relationship manager.',
             },
             {
                 q: 'What makes Maya’s AI dashcam and Sequa Geotag unique?',
@@ -281,7 +300,7 @@ export const SOLUTIONS = [
             },
             {
                 q: 'How do we book a live Maya demonstration?',
-                a: 'Call or WhatsApp 0141 927 800 (also 0141 927 796 / 0141 927 798 / 0703 823 398), email sales@sequaflow.com, or visit us at Jacaranda Plaza (Ruiru) or Elroy Hub (Kiambu Road).',
+                a: 'Call or WhatsApp 0141 927 800 (also 0141 927 796 / 0141 927 798), email sales@sequaflow.com, or visit us at Jacaranda Plaza (Ruiru) or Elroy Hub (Kiambu Road).',
             },
         ],
         relatedSlugs: ['fleet-fuel-management-system', 'visitor-management-system', 'transport-management-system'],
@@ -744,7 +763,7 @@ export const SOLUTIONS = [
                 points: [
                     'Issues verified resident, guard and manager accounts—preventing unauthorised open public sign-ups',
                     'Maintains protected digital records and full audit trails of approved and denied gate events',
-                    'Simple monthly per-tenant billing to Estate Management—no awkward individual tenant billing',
+                    'Centralised administration across single or multi-gate estates and corporate facilities',
                 ],
             },
         ],
@@ -786,8 +805,8 @@ export const SOLUTIONS = [
             { step: '05', phase: 'Go-Live', detail: 'Switch gates to QR & 6-digit verification with live support' },
             { step: '06', phase: 'Support', detail: '99.9% uptime, dedicated account manager & Google Play updates' },
         ],
-        commercialModel:
-            'Monthly subscription per tenant, billed directly to Estate Management. Sequa Limited never bills individual residents directly—making it easy for estates and business parks to include SequaPass within existing service charges.',
+        governanceSummary:
+            'Built for verified Estate Management control—resident, guard and manager accounts are provisioned cleanly without open public registration, keeping property security tightly governed.',
         capabilities: [
             {
                 title: '3-Step Resident & Host Pre-Booking',
@@ -825,7 +844,7 @@ export const SOLUTIONS = [
             },
             {
                 role: 'Estate & Property Managers',
-                benefit: 'Full verified-account governance, protected audit logs and simple monthly per-tenant billing.',
+                benefit: 'Full verified-account governance, protected audit logs and seamless oversight across gates.',
             },
             {
                 role: 'Visitors, Contractors & Couriers',
@@ -870,8 +889,8 @@ export const SOLUTIONS = [
                 a: 'SequaPass supports "One pass, two ways in"—alongside the QR code for smartphone users, every pass includes a 6-digit numeric access code that guards can type in seconds.',
             },
             {
-                q: 'How is SequaPass priced for residential estates?',
-                a: 'SequaPass runs on a straightforward monthly subscription per tenant billed to Estate Management. Sequa Limited does not charge individual residents directly, so estates can incorporate it within their existing service charge.',
+                q: 'How is SequaPass rolled out across a residential estate or office park?',
+                a: 'Sequa Limited works directly with Estate or Facility Management through our 6-phase rollout—Discovery, Setup, Onboarding, Training, Go-Live and Support—ensuring verified accounts for residents, hosts and guards.',
             },
             {
                 q: 'How do you stop strangers from signing up on the app?',
@@ -1229,9 +1248,9 @@ export const RESOURCES = [
                 ],
             },
             {
-                heading: 'Modular rollout from KES 300–500 per pupil, per month',
+                heading: 'Phased modular rollout tailored to your school',
                 paragraphs: [
-                    'Schools do not have to deploy every module overnight. Select the exact reporting modules your fleet needs—from Student Pick Up and Live Location to Fuel Consumption and Bonnet Opening alerts—receive a tailored quotation and go live smoothly with a dedicated relationship manager.',
+                    'Schools do not have to deploy every module overnight. Select the exact reporting modules your fleet needs—from Student Pick Up and Live Location to Fuel Consumption and Bonnet Opening alerts—and go live smoothly with a dedicated relationship manager.',
                 ],
             },
         ],
@@ -1290,7 +1309,7 @@ export const RESOURCES = [
         imageAlt: 'Corporate lobby reception counter with digital tablet visitor check-in kiosk',
         seoTitle: 'SequaPass Dual QR & 6-Digit Estate Visitor Management Kenya | SequaFlow',
         seoDescription:
-            'See how SequaPass (on Google Play) pairs a 3-step Tenant Portal with a one-scan Guard Portal, dual QR + 6-digit passes and Estate Management billing.',
+            'See how SequaPass (on Google Play) pairs a 3-step Tenant Portal with a one-scan Guard Portal, dual QR + 6-digit passes and verified Estate Management oversight.',
         excerpt:
             'Paper gate books create privacy exposure and long queues. Discover how SequaPass pairs a 3-step Tenant Portal with an inclusive QR + 6-digit Guard Portal.',
         sections: [
@@ -1304,7 +1323,7 @@ export const RESOURCES = [
                 heading: 'One pass, two ways in: QR codes plus 6-digit codes on Google Play',
                 paragraphs: [
                     'Using the SequaPass Tenant Portal on Google Play (com.sequa.sequapass), residents complete a 3-step booking in seconds—importing contacts for 1-day or multi-day group or solo visits. Smartphone visitors scan a QR pass at the gate, while couriers or non-smartphone guests use an inclusive 6-digit PIN.',
-                    'Guards verify every detail in one scan—logging transport mode and recording mandatory remarks whenever entry is denied—while Estate Management maintains verified accounts and simple monthly per-tenant billing.',
+                    'Guards verify every detail in one scan—logging transport mode and recording mandatory remarks whenever entry is denied—while Estate Management maintains verified accounts and searchable gate logs.',
                 ],
             },
         ],

@@ -1,0 +1,333 @@
+<%
+    const mayaSol = solutions.find(function(s) { return s.slug === 'maya-school-transport-management-system'; });
+    const fuelSol = solutions.find(function(s) { return s.slug === 'fleet-fuel-management-system'; });
+    const passSol = solutions.find(function(s) { return s.slug === 'visitor-management-system'; });
+%>
+
+<% if (mayaSol) { %>
+<!-- Start Flagship Detail 1: Maya School Transport Management System
+    ============================================= -->
+<section class="feature-style-one-area default-padding" id="maya-details" style="background-image: url(/images/9.png);">
+    <div class="container">
+        <div class="row align-center mb-5">
+            <div class="col-lg-5 mb-4 mb-lg-0">
+                <div class="feature-style-one-item rounded overflow-hidden shadow-sm">
+                    <img src="/assets/aistudio/IMG-20261108-WA0008_815660b5.jpg" alt="Maya School Transport System Fleet Dashboard displaying all 8 school bus monitoring modules" class="img-fluid w-100 rounded" loading="lazy">
+                </div>
+            </div>
+            <div class="col-lg-6 offset-lg-1">
+                <div class="feature-style-one-info">
+                    <h5 class="sub-title">Flagship 01 &middot; <%= mayaSol.heroEyebrow %></h5>
+                    <h2 class="title mb-3"><%= mayaSol.name %></h2>
+                    <p class="mb-2" style="font-weight: 700; color: #1f4e3d;"><%= mayaSol.heroHeadline %></p>
+                    <p><%= mayaSol.solutionText %></p>
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <% if (mayaSol.googlePlay && mayaSol.googlePlay.available) { %>
+                            <a href="<%= mayaSol.googlePlay.url %>" target="_blank" rel="noopener noreferrer" style="background:#1f4e3d; color:#ffffff; font-weight:700; padding:6px 12px; border-radius:6px; font-size:13px;">
+                                <i class="fab fa-google-play me-1" style="color:#f7c35f;"></i> <%= mayaSol.googlePlay.badgeText %>
+                            </a>
+                        <% } %>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a class="btn btn-theme btn-md radius animation" href="/contact?solution=<%= mayaSol.slug %>">Request Maya Demo</a>
+                        <a class="btn btn-dark btn-md radius" href="<%= mayaSol.url %>">Full Maya Page <i class="fas fa-arrow-right ms-1"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Four Portals -->
+        <div class="row g-4 mb-5">
+            <div class="col-12">
+                <h4 class="mb-1" style="color:#1f4e3d;">Core Architecture: Four Connected Portals</h4>
+                <p class="mb-0">Every stakeholder sees exact real-time transport updates tailored to their role.</p>
+            </div>
+            <% mayaSol.fourPortals.forEach(function(portal) { %>
+                <div class="col-xl-3 col-md-6">
+                    <div class="p-4 bg-gray rounded h-100" style="border-top: 4px solid #1f4e3d;">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span style="font-size: 20px; font-weight: 800; color: #49a760;"><%= portal.number %></span>
+                            <span style="font-size: 11px; font-weight: 700; background: #1f4e3d; color: #f7c35f; padding: 3px 8px; border-radius: 4px;"><%= portal.platform %></span>
+                        </div>
+                        <h4 class="mb-1" style="font-size: 18px;"><%= portal.name %></h4>
+                        <p class="mb-2" style="font-size: 13px; font-weight: 700; color: #49a760;"><%= portal.focus %></p>
+                        <p class="mb-0" style="font-size: 14px;"><%= portal.description %></p>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+
+        <!-- Core Features, Hardware & Benefits -->
+        <div class="row g-4 align-stretch">
+            <div class="col-lg-6">
+                <div class="p-4 bg-gray rounded h-100">
+                    <h4 class="mb-3" style="color:#1f4e3d;"><i class="fas fa-microchip me-2" style="color:#49a760;"></i>Bus Hardware, NFC Tags &amp; AI Safety</h4>
+                    <ul class="item-list mb-3">
+                        <% mayaSol.hardwareAndCloud.busDevices.forEach(function(dev) { %>
+                            <li><%= dev %></li>
+                        <% }); %>
+                        <% mayaSol.hardwareAndCloud.studentGear.forEach(function(gear) { %>
+                            <li><%= gear %></li>
+                        <% }); %>
+                    </ul>
+                    <div class="p-3 bg-white rounded border">
+                        <strong style="color:#1f4e3d;">Smart Route Optimisation:</strong>
+                        <span style="font-size: 14px;">Collect &rarr; Analyse &rarr; Optimise bus stops and mileage continuously to save time and lower fuel burn.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="p-4 rounded h-100 text-light" style="background: #1f4e3d;">
+                    <h4 class="text-light mb-3"><i class="fas fa-th-large me-2" style="color:#f7c35f;"></i>8 Selectable Modules &amp; School Benefits</h4>
+                    <div class="row g-2 mb-3">
+                        <% mayaSol.eightModules.forEach(function(mod) { %>
+                            <div class="col-sm-6">
+                                <div class="p-2 rounded" style="background: rgba(255,255,255,0.1);">
+                                    <div style="font-size: 13px; font-weight: 700; color: #f7c35f;"><%= mod.title %></div>
+                                    <div style="font-size: 12px; color: rgba(255,255,255,0.88);"><%= mod.detail %></div>
+                                </div>
+                            </div>
+                        <% }); %>
+                    </div>
+                    <p class="mb-2" style="font-size: 14px; color: rgba(255,255,255,0.92);">
+                        <strong>Key Benefits:</strong> Instant guardian confidence (<em>"Maya has used bus B"</em>), zero guesswork on onboard rosters, fatigued-driver &amp; unauthorised-passenger warnings, bonnet-tamper protection, 99.9% uptime and a dedicated relationship manager.
+                    </p>
+                    <div style="font-size: 13px; color: #f7c35f; font-weight: 700;">
+                        Rollout: <%= mayaSol.rolloutSteps.join(' → ') %>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Visual Showcase: Peace of Mind & School Alerts in Real Time -->
+        <div class="row g-4 mt-3">
+            <div class="col-md-6">
+                <div class="rounded overflow-hidden shadow-sm bg-gray p-2">
+                    <img src="/assets/aistudio/IMG-20261108-WA0013_797cf153.jpg" alt="Maya School Transport Peace of Mind for Parents and Schools — Safe Journey Happy Learners" class="img-fluid w-100 rounded" loading="lazy">
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="rounded overflow-hidden shadow-sm bg-gray p-2">
+                    <img src="/assets/aistudio/IMG-20261108-WA0007_24f1c54d.jpg" alt="Maya School Alerts in Real Time — Bonnet Open Alert, Fuel Level Alert, Unauthorised Passenger Alert" class="img-fluid w-100 rounded" loading="lazy">
+                </div>
+            </div>
+        </div>
+
+        <!-- Peace of Mind for Parents & Schools + Real-Time School Alerts -->
+        <div class="row g-4 mt-2">
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 bg-gray rounded h-100" style="border-left: 4px solid #49a760;">
+                    <h4 class="mb-2" style="color:#1f4e3d;"><i class="fas fa-user-friends me-2" style="color:#49a760;"></i>For Parents</h4>
+                    <ul class="item-list mb-0" style="font-size:14px;">
+                        <% mayaSol.parentsVsSchools.forParents.forEach(function(item) { %>
+                            <li><%= item %></li>
+                        <% }); %>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 bg-gray rounded h-100" style="border-left: 4px solid #1f4e3d;">
+                    <h4 class="mb-2" style="color:#1f4e3d;"><i class="fas fa-school me-2" style="color:#49a760;"></i>For Schools</h4>
+                    <ul class="item-list mb-0" style="font-size:14px;">
+                        <% mayaSol.parentsVsSchools.forSchools.forEach(function(item) { %>
+                            <li><%= item %></li>
+                        <% }); %>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-12">
+                <div class="p-4 bg-gray rounded h-100" style="border-left: 4px solid #f7c35f;">
+                    <h4 class="mb-2" style="color:#1f4e3d;"><i class="fas fa-bell me-2" style="color:#49a760;"></i>School Alerts in Real Time</h4>
+                    <ul class="item-list mb-0" style="font-size:14px;">
+                        <% mayaSol.schoolAlertsRealTime.forEach(function(al) { %>
+                            <li><strong><%= al.title %>:</strong> <%= al.detail %></li>
+                        <% }); %>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- End Flagship Detail 1: Maya -->
+<% } %>
+
+<% if (fuelSol) { %>
+<!-- Start Flagship Detail 2: Maya Fleet Fuel Management System
+    ============================================= -->
+<section class="services-style-one-area bg-gray default-padding" id="fuel-details">
+    <div class="container">
+        <div class="row align-center mb-5">
+            <div class="col-lg-6 order-lg-2 mb-4 mb-lg-0 offset-lg-1">
+                <div class="feature-style-one-item rounded overflow-hidden shadow-sm">
+                    <img src="<%= fuelSol.image %>" alt="<%= fuelSol.imageAlt %>" class="img-fluid w-100 rounded" style="aspect-ratio: 4 / 3; object-fit: cover;" loading="lazy">
+                </div>
+            </div>
+            <div class="col-lg-5 order-lg-1">
+                <div class="feature-style-one-info">
+                    <h5 class="sub-title">Flagship 02 &middot; <%= fuelSol.heroEyebrow %></h5>
+                    <h2 class="title mb-3"><%= fuelSol.name %></h2>
+                    <p class="mb-2" style="font-weight: 700; color: #1f4e3d;"><%= fuelSol.heroHeadline %></p>
+                    <p><%= fuelSol.solutionText %></p>
+                    <div class="d-flex flex-wrap gap-2 mt-3">
+                        <a class="btn btn-theme btn-md radius animation" href="/contact?solution=<%= fuelSol.slug %>">Book Fuel Demo</a>
+                        <a class="btn btn-dark btn-md radius" href="<%= fuelSol.url %>">Full Fuel Page <i class="fas fa-arrow-right ms-1"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3 Fuel Leaks Addressed -->
+        <div class="row g-4 mb-5">
+            <div class="col-12">
+                <h4 class="mb-1" style="color:#1f4e3d;">Eliminating the 3 Hidden Ways Fleets Lose Fuel</h4>
+                <p class="mb-0">Protect buses, commercial trucks and company vehicles from silent margin loss.</p>
+            </div>
+            <% fuelSol.threeFuelLeaks.forEach(function(leak) { %>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 bg-white rounded h-100 shadow-sm" style="border-top: 4px solid #49a760;">
+                        <span style="font-size: 18px; font-weight: 800; color: #49a760;"><%= leak.number %></span>
+                        <h4 class="mt-1 mb-1"><%= leak.title %></h4>
+                        <p class="mb-2" style="font-size: 13px; font-weight: 700; color: #1f4e3d;"><%= leak.subtitle %></p>
+                        <p class="mb-0" style="font-size: 14px;"><%= leak.description %></p>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+
+        <!-- 9 Fuel Metrics + Core Benefits -->
+        <div class="row g-4 align-stretch">
+            <div class="col-lg-7">
+                <div class="p-4 bg-white rounded h-100 shadow-sm">
+                    <h4 class="mb-3" style="color:#1f4e3d;"><i class="fas fa-tachometer-alt me-2" style="color:#49a760;"></i>Know Every Litre: 9 Core Telemetry Metrics</h4>
+                    <div class="row g-2">
+                        <% fuelSol.nineFuelMetrics.forEach(function(m, idx) { %>
+                            <div class="col-md-4 col-sm-6">
+                                <div class="p-2 bg-gray rounded h-100 border">
+                                    <div style="font-size: 13px; font-weight: 700; color: #1f4e3d;">0<%= idx + 1 %>. <%= m.metric %></div>
+                                    <div style="font-size: 12px; color: #444;"><%= m.insight %></div>
+                                </div>
+                            </div>
+                        <% }); %>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="p-4 rounded h-100 text-light" style="background: #1f4e3d;">
+                    <h4 class="text-light mb-3"><i class="fas fa-shield-alt me-2" style="color:#f7c35f;"></i>Operational Benefits &amp; Alerts</h4>
+                    <ul class="item-list mb-3" style="color: rgba(255,255,255,0.92);">
+                        <% fuelSol.broaderSuiteAlerts.forEach(function(al) { %>
+                            <li style="color: rgba(255,255,255,0.92);"><strong style="color:#f7c35f;"><%= al.title %>:</strong> <%= al.description %></li>
+                        <% }); %>
+                        <li style="color: rgba(255,255,255,0.92);"><strong style="color:#f7c35f;">Audit-Ready Reconciliation:</strong> Compare pump invoices directly against physical tank volume changes.</li>
+                    </ul>
+                    <a class="btn btn-theme btn-sm radius animation" href="/contact?solution=<%= fuelSol.slug %>">Request Fleet Audit</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- End Flagship Detail 2: Fuel Management -->
+<% } %>
+
+<% if (passSol) { %>
+<!-- Start Flagship Detail 3: SequaPass Visitor Management System
+    ============================================= -->
+<section class="feature-style-one-area default-padding" id="sequapass-details" style="background-image: url(/images/9.png);">
+    <div class="container">
+        <div class="row align-center mb-5">
+            <div class="col-lg-5 mb-4 mb-lg-0">
+                <div class="feature-style-one-item rounded overflow-hidden shadow-sm">
+                    <video controls playsinline preload="metadata" poster="<%= passSol.image %>" class="w-100 rounded" style="display: block; background: #0d2b45;" aria-label="SequaPass Visitor Management System App Walkthrough Video">
+                        <source src="/assets/aistudio/SequaPass_Slideshow_c6cb3a52.mp4" type="video/mp4">
+                        Your browser does not support embedded video. <a href="/assets/aistudio/SequaPass_Slideshow_c6cb3a52.mp4">Download the SequaPass walkthrough video</a>.
+                    </video>
+                </div>
+            </div>
+            <div class="col-lg-6 offset-lg-1">
+                <div class="feature-style-one-info">
+                    <h5 class="sub-title">Flagship 03 &middot; <%= passSol.heroEyebrow %></h5>
+                    <h2 class="title mb-3"><%= passSol.name %></h2>
+                    <p class="mb-2" style="font-weight: 700; color: #1f4e3d;"><%= passSol.heroHeadline %></p>
+                    <p><%= passSol.solutionText %></p>
+                    <% if (passSol.googlePlay && passSol.googlePlay.available) { %>
+                        <p class="mb-3">
+                            <a href="<%= passSol.googlePlay.url %>" target="_blank" rel="noopener noreferrer" style="display:inline-block; background:#1f4e3d; color:#ffffff; font-weight:700; padding:6px 14px; border-radius:6px; font-size:13px;">
+                                <i class="fab fa-google-play me-1" style="color:#f7c35f;"></i> <%= passSol.googlePlay.badgeText %>
+                            </a>
+                        </p>
+                    <% } %>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a class="btn btn-theme btn-md radius animation" href="/contact?solution=<%= passSol.slug %>">Book SequaPass Demo</a>
+                        <a class="btn btn-dark btn-md radius" href="<%= passSol.url %>">Full SequaPass Page <i class="fas fa-arrow-right ms-1"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tenant Portal, Guard Portal & Estate Oversight -->
+        <div class="row g-4 mb-5">
+            <div class="col-12">
+                <h4 class="mb-1" style="color:#1f4e3d;">Core Features: Two Gate Portals + Verified Estate Oversight</h4>
+                <p class="mb-0">Zero open public sign-ups—only verified residents, hosts and security personnel hold active accounts.</p>
+            </div>
+            <% passSol.threePortals.forEach(function(p) { %>
+                <div class="col-lg-4">
+                    <div class="p-4 bg-gray rounded h-100" style="border-top: 4px solid #1f4e3d;">
+                        <span style="font-size: 18px; font-weight: 800; color: #49a760;"><%= p.number %></span>
+                        <h4 class="mt-1 mb-1"><%= p.name %></h4>
+                        <p class="mb-2" style="font-size: 13px; font-weight: 700; color: #49a760;"><%= p.subtitle %></p>
+                        <ul class="item-list mb-0" style="font-size: 14px;">
+                            <% p.points.forEach(function(pt) { %>
+                                <li><%= pt %></li>
+                            <% }); %>
+                        </ul>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+
+        <!-- Dual Pass Mode + 8 Benefits + Commercial Model -->
+        <div class="row g-4 align-stretch">
+            <div class="col-lg-5">
+                <div class="p-4 rounded h-100 text-light" style="background: #1f4e3d;">
+                    <h4 class="text-light mb-2"><i class="fas fa-qrcode me-2" style="color:#f7c35f;"></i><%= passSol.dualPass.title %></h4>
+                    <p class="mb-3" style="font-size: 14px; color: rgba(255,255,255,0.88);"><%= passSol.dualPass.subtitle %></p>
+                    <div class="p-3 rounded mb-2" style="background: rgba(255,255,255,0.1);">
+                        <strong style="color:#f7c35f;"><%= passSol.dualPass.qrMode.title %> (<%= passSol.dualPass.qrMode.badge %>)</strong>
+                        <p class="mb-0 mt-1" style="font-size: 13px; color: rgba(255,255,255,0.9);"><%= passSol.dualPass.qrMode.description %></p>
+                    </div>
+                    <div class="p-3 rounded mb-3" style="background: rgba(255,255,255,0.1);">
+                        <strong style="color:#f7c35f;"><%= passSol.dualPass.pinMode.title %> (<%= passSol.dualPass.pinMode.badge %>)</strong>
+                        <p class="mb-0 mt-1" style="font-size: 13px; color: rgba(255,255,255,0.9);"><%= passSol.dualPass.pinMode.description %></p>
+                    </div>
+                    <p class="mb-0" style="font-size: 13px; color: #f7c35f;">
+                        <i class="fas fa-building me-1"></i> <strong>Estate Governance:</strong> <%= passSol.governanceSummary %>
+                    </p>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-4 bg-gray rounded h-100">
+                    <h4 class="mb-3" style="color:#1f4e3d;"><i class="fas fa-check-circle me-2" style="color:#49a760;"></i>8 Benefits &amp; 6-Phase Estate Onboarding</h4>
+                    <div class="row g-2 mb-3">
+                        <% passSol.eightBenefits.forEach(function(b) { %>
+                            <div class="col-md-6">
+                                <div class="p-2 bg-white rounded border h-100">
+                                    <div style="font-size: 13px; font-weight: 700; color: #1f4e3d;"><%= b.title %></div>
+                                    <div style="font-size: 12px; color: #444;"><%= b.detail %></div>
+                                </div>
+                            </div>
+                        <% }); %>
+                    </div>
+                    <div class="p-3 bg-white rounded border">
+                        <strong style="color:#1f4e3d;">6-Phase Rollout:</strong>
+                        <span style="font-size: 13px;">
+                            <%= passSol.sixPhasePlan.map(function(ph) { return ph.step + ' ' + ph.phase; }).join(' → ') %>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- End Flagship Detail 3: SequaPass -->
+<% } %>
