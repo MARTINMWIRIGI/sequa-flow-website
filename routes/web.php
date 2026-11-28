@@ -1,6 +1,6 @@
 <?php
 
-use Illuminate\\Support\\Facades\\Route;
+use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'home')->name('home');
 Route::view('/about', 'about')->name('about');
@@ -94,6 +94,7 @@ foreach ($solutions as $slug => $solution) {
 Route::view('/solutions', 'solutions')->name('solutions');
 Route::view('/platforms', 'platforms')->name('platforms');
 Route::view('/partners', 'partners')->name('partners');
+Route::get('/sitemap.xml', fn () => response()->view('sitemap')->header('Content-Type', 'application/xml'));
 
 require __DIR__ . '/settings.php';
 require __DIR__ . '/auth.php';
