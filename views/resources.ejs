@@ -11,7 +11,7 @@
                 <div class="site-heading text-center mb-4">
                     <h5 class="sub-title">Guides &amp; Operational Insights</h5>
                     <h2 class="title">Practical Perspectives for Schools, Fleets &amp; Facilities</h2>
-                    <p>Explore guides on school transport coordination, fleet fuel accountability, digital visitor management and smart property security in Kenya.</p>
+                    <p>Explore guides on <a href="/solutions/maya-school-transport-management-system" style="color:#49a760; font-weight:600;">school transport coordination</a>, <a href="/solutions/fleet-fuel-management-system" style="color:#49a760; font-weight:600;">fleet fuel accountability</a>, <a href="/solutions/visitor-management-system" style="color:#49a760; font-weight:600;">digital visitor management</a> and <a href="/solutions/smart-security-systems" style="color:#49a760; font-weight:600;">smart property security</a> across <a href="/industries" style="color:#1f4e3d; text-decoration:underline;">Kenyan industries</a>.</p>
                 </div>
             </div>
             <div class="col-12 d-flex flex-wrap justify-content-center gap-2 mb-3">
@@ -42,13 +42,30 @@
                             </div>
                             <h3 class="post-title"><a href="/resources/<%= article.slug %>"><%= article.title %></a></h3>
                             <p><%= article.excerpt %></p>
-                            <div class="mt-auto pt-2">
+                            <div class="mt-auto pt-2 d-flex flex-wrap justify-content-between align-items-center gap-2 border-top">
                                 <a class="button-regular" href="/resources/<%= article.slug %>">Read Guide <i class="fas fa-arrow-right"></i></a>
+                                <a href="<%= article.relatedSolution.url %>" style="font-size: 13px; font-weight: 700; color: #1f4e3d;"><%= article.relatedSolution.label %> &rarr;</a>
                             </div>
                         </div>
                     </div>
                 </div>
             <% }); %>
+        </div>
+
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="p-4 bg-gray rounded d-flex flex-wrap justify-content-between align-items-center gap-3">
+                    <div>
+                        <h4 class="mb-1">Explore SequaFlow Platforms &amp; Industry Workflows</h4>
+                        <p class="mb-0" style="font-size: 14px;">
+                            Compare <a href="/solutions" style="color:#49a760; font-weight:700;">All 7 Solutions</a> &middot;
+                            <a href="/industries" style="color:#49a760; font-weight:700;">Industries Served</a> &middot;
+                            <a href="/about" style="color:#49a760; font-weight:700;">About Sequa Limited</a>
+                        </p>
+                    </div>
+                    <a class="btn btn-theme btn-md radius animation" href="/contact">Schedule a Demo</a>
+                </div>
+            </div>
         </div>
     </div>
 </div>

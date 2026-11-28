@@ -82,6 +82,8 @@ export const SOLUTIONS = [
         seoTitle: 'Maya School Transport Management System Kenya | SequaFlow',
         seoDescription:
             'One platform. Four portals. Every child accounted for from boarding to alighting with NFC tags, live GPS, AI dashcams with two-way speakers, optimum routing and Sequa Geotag.',
+        seoKeywords:
+            'Maya school transport management system Kenya, school bus tracking Nairobi, student NFC boarding tags, school transport portals Google Play, Sequa Geotag excursion safety, SequaFlow',
         heroEyebrow: 'Smart Solutions for School Transport & Student Safety',
         heroHeadline: 'One platform. Four portals. Every child accounted for, from boarding to alighting.',
         heroSubtext:
@@ -304,6 +306,8 @@ export const SOLUTIONS = [
             },
         ],
         relatedSlugs: ['fleet-fuel-management-system', 'visitor-management-system', 'transport-management-system'],
+        relatedIndustries: ['schools', 'transport'],
+        relatedGuideSlug: 'improving-school-transport-coordination-in-kenya',
     },
     {
         slug: 'transport-management-system',
@@ -315,6 +319,8 @@ export const SOLUTIONS = [
         seoTitle: 'Transport Management System Kenya | SequaFlow',
         seoDescription:
             'Organise schedules, dispatch, vehicle allocation and service communication with SequaFlow transport management solutions in Kenya.',
+        seoKeywords:
+            'transport management system Kenya, shuttle dispatch software Nairobi, vehicle scheduling Kenya, institutional transport software, SequaFlow',
         heroEyebrow: 'Transport Operations',
         heroHeadline: 'Coordinate schedules, dispatch and vehicles with operational clarity.',
         heroSubtext:
@@ -417,6 +423,8 @@ export const SOLUTIONS = [
             },
         ],
         relatedSlugs: ['fleet-management-system', 'fleet-fuel-management-system', 'maya-school-transport-management-system'],
+        relatedIndustries: ['transport', 'logistics', 'schools'],
+        relatedGuideSlug: 'improving-school-transport-coordination-in-kenya',
     },
     {
         slug: 'fleet-management-system',
@@ -428,6 +436,8 @@ export const SOLUTIONS = [
         seoTitle: 'Fleet Management System Kenya | Vehicle Oversight | SequaFlow',
         seoDescription:
             'Strengthen vehicle oversight, maintenance planning, driver accountability and operational control with SequaFlow fleet management solutions in Kenya.',
+        seoKeywords:
+            'fleet management system Kenya, commercial vehicle tracking Nairobi, fleet maintenance logs, driver accountability Kenya, SequaFlow',
         heroEyebrow: 'Fleet Oversight & Control',
         heroHeadline: 'Maintain clear visibility and control across every vehicle in your fleet.',
         heroSubtext:
@@ -530,6 +540,8 @@ export const SOLUTIONS = [
             },
         ],
         relatedSlugs: ['fleet-fuel-management-system', 'transport-management-system', 'business-automation'],
+        relatedIndustries: ['logistics', 'transport', 'corporate'],
+        relatedGuideSlug: 'controlling-fleet-fuel-expenses-in-east-africa',
     },
     {
         slug: 'fleet-fuel-management-system',
@@ -541,6 +553,8 @@ export const SOLUTIONS = [
         seoTitle: 'Maya Fleet Fuel Management System Kenya | Know Every Litre | SequaFlow',
         seoDescription:
             'Is your fleet losing fuel without you knowing? Make every litre count across buses, trucks and company cars with live tank levels, drop alerts, km/L metrics and tank reconciliation.',
+        seoKeywords:
+            'fleet fuel management system Kenya, Maya fuel telemetry, fuel siphoning detection Nairobi, bonnet open alerts, km/L fleet efficiency, fuel tank reconciliation Kenya',
         heroEyebrow: 'Featured Fleet Telemetry · Powered by Maya',
         heroHeadline: 'Is your fleet losing fuel without you knowing? Let us make every litre count.',
         heroSubtext:
@@ -701,6 +715,8 @@ export const SOLUTIONS = [
             },
         ],
         relatedSlugs: ['maya-school-transport-management-system', 'fleet-management-system', 'transport-management-system'],
+        relatedIndustries: ['logistics', 'transport', 'schools'],
+        relatedGuideSlug: 'controlling-fleet-fuel-expenses-in-east-africa',
     },
     {
         slug: 'visitor-management-system',
@@ -712,6 +728,8 @@ export const SOLUTIONS = [
         seoTitle: 'SequaPass Visitor Management System Kenya | Live on Google Play | SequaFlow',
         seoDescription:
             'Safety is Peace. Secure. Smart. Seamless. SequaPass (on Google Play) connects a 3-step Tenant Portal, one-scan Guard Portal and Estate Management with QR and 6-digit gate passes.',
+        seoKeywords:
+            'SequaPass visitor management system Kenya, digital gate pass app Google Play, QR visitor check-in Nairobi, estate gate security Kenya, 6-digit access code VMS',
         heroEyebrow: 'Safety is Peace · Live on Google Play',
         heroHeadline: 'Two portals, one secure gate. Every detail, in one scan.',
         heroSubtext:
@@ -898,6 +916,8 @@ export const SOLUTIONS = [
             },
         ],
         relatedSlugs: ['smart-security-systems', 'maya-school-transport-management-system', 'business-automation'],
+        relatedIndustries: ['facilities', 'corporate', 'schools', 'security-institutions'],
+        relatedGuideSlug: 'moving-beyond-paper-visitor-logbooks',
     },
     {
         slug: 'smart-security-systems',
@@ -909,6 +929,8 @@ export const SOLUTIONS = [
         seoTitle: 'Smart Security Systems Kenya | Access & Surveillance | SequaFlow',
         seoDescription:
             'Integrate access control, video surveillance and remote monitoring for homes and commercial premises in Kenya with SequaFlow.',
+        seoKeywords:
+            'smart security systems Kenya, commercial CCTV and access control Nairobi, biometric door access Ruiru Kiambu, gate security monitoring, SequaFlow',
         heroEyebrow: 'Connected Property Protection',
         heroHeadline: 'Practical security technology built around how your property operates.',
         heroSubtext:
@@ -1007,6 +1029,8 @@ export const SOLUTIONS = [
             },
         ],
         relatedSlugs: ['visitor-management-system', 'business-automation', 'fleet-management-system'],
+        relatedIndustries: ['security-institutions', 'facilities', 'corporate'],
+        relatedGuideSlug: 'planning-integrated-smart-security-for-commercial-buildings',
     },
     {
         slug: 'business-automation',
@@ -1018,6 +1042,8 @@ export const SOLUTIONS = [
         seoTitle: 'Business Automation Solutions Kenya | Smart Workflows | SequaFlow',
         seoDescription:
             'Replace repetitive manual administration with practical business automation and connected digital workflows tailored for Kenyan organisations.',
+        seoKeywords:
+            'business automation Kenya, digital workflow software Nairobi, paperless operations SME Kenya, operational reporting dashboards, SequaFlow',
         heroEyebrow: 'Operational Digitalisation',
         heroHeadline: 'Turn repetitive manual administration into connected digital workflows.',
         heroSubtext:
@@ -1116,6 +1142,8 @@ export const SOLUTIONS = [
             },
         ],
         relatedSlugs: ['fleet-fuel-management-system', 'visitor-management-system', 'transport-management-system'],
+        relatedIndustries: ['corporate', 'logistics', 'facilities'],
+        relatedGuideSlug: 'moving-beyond-paper-visitor-logbooks',
     },
 ];
 

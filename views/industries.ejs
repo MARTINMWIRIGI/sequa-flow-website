@@ -13,8 +13,13 @@
                     <h5 class="sub-title">Sectors We Serve</h5>
                     <h2 class="title">Solutions Built for Kenyan &amp; East African Industries</h2>
                     <p>
-                        From schools running daily bus fleets to commercial logistics yards, corporate offices and residential estates, SequaFlow adapts to your sector’s practical challenges.
+                        From schools running daily bus fleets to commercial logistics yards, corporate offices and residential estates, SequaFlow adapts to your sector’s practical challenges. Explore our <a href="/solutions" style="color:#49a760; font-weight:700;">seven platforms</a>, learn <a href="/about" style="color:#49a760; font-weight:700;">about Sequa Limited</a>, or browse <a href="/resources" style="color:#49a760; font-weight:700;">operational guides</a>.
                     </p>
+                    <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
+                        <% industries.forEach(function(ind) { %>
+                            <a href="#<%= ind.id %>" class="btn btn-outline-dark btn-sm radius"><%= ind.title %></a>
+                        <% }); %>
+                    </div>
                 </div>
             </div>
         </div>
@@ -40,6 +45,12 @@
                                     <%= sol.name %> <i class="fas fa-arrow-right ms-1" style="font-size: 12px; color: #49a760;"></i>
                                 </a>
                             <% }); %>
+                            <% const primarySol = solutions.find(function(s) { return s.url === ind.recommendedSolutions[0].url; }); %>
+                            <% if (primarySol && primarySol.relatedGuideSlug) { %>
+                                <a href="/resources/<%= primarySol.relatedGuideSlug %>" style="font-size: 13px; font-weight: 600; color: #49a760; margin-top: 4px;">
+                                    <i class="fas fa-book-open me-1"></i> Read <%= ind.title %> Implementation Guide
+                                </a>
+                            <% } %>
                         </div>
                     </div>
                 </div>
@@ -51,9 +62,12 @@
                 <div class="p-4 p-lg-5 rounded text-light d-flex flex-wrap justify-content-between align-items-center gap-3" style="background: #1f4e3d;">
                     <div>
                         <h3 class="text-light mb-2">Operating in one of these sectors?</h3>
-                        <p class="mb-0" style="color: rgba(255,255,255,0.88);">Tell our Nairobi team about your routes, fleet or property gates to arrange a tailored consultation.</p>
+                        <p class="mb-0" style="color: rgba(255,255,255,0.88);">Tell our Nairobi &amp; Ruiru team (<a href="tel:<%= site.phoneHref %>" style="color:#f7c35f; font-weight:700;"><%= site.phoneDisplay %></a>) about your routes, fleet or property gates to arrange a tailored consultation.</p>
                     </div>
-                    <a class="btn btn-theme btn-md radius animation" href="/contact">Request a Consultation</a>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a class="btn btn-theme btn-md radius animation" href="/contact">Request a Consultation</a>
+                        <a class="btn btn-light btn-md radius" href="/solutions">Compare Solutions</a>
+                    </div>
                 </div>
             </div>
         </div>

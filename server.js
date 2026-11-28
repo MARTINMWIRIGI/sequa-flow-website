@@ -47,12 +47,28 @@ function getBaseUrl(req) {
 function buildOrganizationSchema(baseUrl) {
     return {
         '@context': 'https://schema.org',
-        '@type': 'Organization',
+        '@type': ['Organization', 'LocalBusiness'],
         name: SITE.companyName,
         alternateName: [SITE.brandName, SITE.socialHandle],
         url: baseUrl,
+        logo: `${baseUrl}/assets/aistudio/Sequa_Flow_Logo_36a251a2.png`,
+        image: `${baseUrl}/img/solutions/hero-operations-nairobi.jpg`,
+        description:
+            'SequaFlow by Sequa Limited delivers Maya School Transport Management System, Fleet Fuel Management System, SequaPass Visitor Management System, Smart Security and Business Automation across Kenya and East Africa.',
         email: SITE.email,
         telephone: SITE.phoneDisplay,
+        sameAs: [SITE.googlePlaySequaPass],
+        areaServed: [
+            { '@type': 'Country', name: 'Kenya' },
+            { '@type': 'Place', name: 'Nairobi, Ruiru, Kiambu Road & East Africa' },
+        ],
+        knowsAbout: [
+            'School Transport Management System',
+            'Fleet Fuel Management Telemetry',
+            'Visitor Management System',
+            'Smart Security Systems',
+            'Business Process Automation',
+        ],
         contactPoint: SITE.phones.map((p) => ({
             '@type': 'ContactPoint',
             telephone: p.display,
@@ -66,9 +82,33 @@ function buildOrganizationSchema(baseUrl) {
             address: {
                 '@type': 'PostalAddress',
                 streetAddress: office.address,
+                addressLocality: office.name.includes('Ruiru') ? 'Ruiru' : 'Nairobi',
+                addressRegion: 'Kiambu / Nairobi',
                 addressCountry: 'KE',
             },
         })),
+    };
+}
+
+function buildSequaPassVideoSchema(baseUrl) {
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'VideoObject',
+        name: 'SequaPass Visitor Management System Walkthrough (Tenant Portal & Guard Portal)',
+        description:
+            'See how SequaPass (Live on Google Play: com.sequa.sequapass) connects a 3-step Tenant Portal and one-scan Guard Portal with QR and 6-digit gate passes across residential estates and offices.',
+        thumbnailUrl: [`${baseUrl}/img/solutions/sequapass-visitor-management.jpg`],
+        uploadDate: '2026-11-01T08:00:00+03:00',
+        contentUrl: `${baseUrl}/assets/aistudio/SequaPass_Slideshow_c6cb3a52.mp4`,
+        embedUrl: `${baseUrl}/solutions/visitor-management-system#sequapass-portals`,
+        publisher: {
+            '@type': 'Organization',
+            name: SITE.companyName,
+            logo: {
+                '@type': 'ImageObject',
+                url: `${baseUrl}/assets/aistudio/Sequa_Flow_Logo_36a251a2.png`,
+            },
+        },
     };
 }
 
@@ -124,34 +164,102 @@ app.get('/sitemap.xml', (req, res) => {
     const today = new Date().toISOString().split('T')[0];
 
     const staticPaths = [
-        { path: '/', priority: '1.0', changefreq: 'weekly' },
-        { path: '/about', priority: '0.8', changefreq: 'monthly' },
-        { path: '/solutions', priority: '0.9', changefreq: 'weekly' },
-        { path: '/industries', priority: '0.8', changefreq: 'monthly' },
-        { path: '/resources', priority: '0.8', changefreq: 'weekly' },
-        { path: '/contact', priority: '0.9', changefreq: 'monthly' },
-        { path: '/privacy-policy', priority: '0.3', changefreq: 'yearly' },
-        { path: '/terms-and-conditions', priority: '0.3', changefreq: 'yearly' },
+        {
+            path: '/',
+            priority: '1.0',
+            changefreq: 'weekly',
+            images: [
+                {
+                    loc: '/img/solutions/hero-operations-nairobi.jpg',
+                    title: 'SequaFlow Nairobi Operations Command & Fleet Control Centre',
+                },
+                {
+                    loc: '/assets/aistudio/IMG-20261108-WA0008_815660b5.jpg',
+                    title: 'Maya School Transport System Fleet Dashboard (8 Modules)',
+                },
+                {
+                    loc: '/assets/aistudio/IMG-20261108-WA0013_797cf153.jpg',
+                    title: 'Maya School Transport Peace of Mind for Parents and Schools',
+                },
+                {
+                    loc: '/assets/aistudio/IMG-20261108-WA0007_24f1c54d.jpg',
+                    title: 'Maya School Alerts in Real Time (Bonnet Open, Fuel Level, Unauthorised Passenger)',
+                },
+            ],
+        },
+        {
+            path: '/about',
+            priority: '0.8',
+            changefreq: 'monthly',
+            images: [
+                {
+                    loc: '/img/solutions/hero-operations-nairobi.jpg',
+                    title: 'About Sequa Limited and SequaFlow Kenya',
+                },
+            ],
+        },
+        {
+            path: '/solutions',
+            priority: '0.9',
+            changefreq: 'weekly',
+            images: SOLUTIONS.map((sol) => ({ loc: sol.image, title: sol.imageAlt })),
+        },
+        { path: '/industries', priority: '0.8', changefreq: 'monthly', images: [] },
+        {
+            path: '/resources',
+            priority: '0.8',
+            changefreq: 'weekly',
+            images: RESOURCES.map((article) => ({ loc: article.image, title: article.imageAlt })),
+        },
+        { path: '/contact', priority: '0.9', changefreq: 'monthly', images: [] },
+        { path: '/privacy-policy', priority: '0.3', changefreq: 'yearly', images: [] },
+        { path: '/terms-and-conditions', priority: '0.3', changefreq: 'yearly', images: [] },
     ];
 
-    const solutionPaths = SOLUTIONS.map((sol) => ({
-        path: sol.url,
-        priority: sol.featured ? '0.95' : '0.85',
-        changefreq: 'monthly',
-    }));
+    const solutionPaths = SOLUTIONS.map((sol) => {
+        const imgs = [{ loc: sol.image, title: sol.imageAlt }];
+        if (sol.slug === 'maya-school-transport-management-system') {
+            imgs.push(
+                {
+                    loc: '/assets/aistudio/IMG-20261108-WA0008_815660b5.jpg',
+                    title: 'Maya School Transport System Fleet Dashboard displaying 8 modules',
+                },
+                {
+                    loc: '/assets/aistudio/IMG-20261108-WA0013_797cf153.jpg',
+                    title: 'Maya School Transport Peace of Mind for Parents and Schools',
+                },
+                {
+                    loc: '/assets/aistudio/IMG-20261108-WA0007_24f1c54d.jpg',
+                    title: 'Maya School Alerts in Real Time',
+                }
+            );
+        }
+        return {
+            path: sol.url,
+            priority: sol.featured ? '0.95' : '0.85',
+            changefreq: 'monthly',
+            images: imgs,
+        };
+    });
 
     const resourcePaths = RESOURCES.map((article) => ({
         path: `/resources/${article.slug}`,
         priority: '0.7',
         changefreq: 'monthly',
+        images: [{ loc: article.image, title: article.imageAlt }],
     }));
 
     const urls = [...staticPaths, ...solutionPaths, ...resourcePaths];
-    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
-        .map(
-            (u) =>
-                `  <url>\n    <loc>${escapeHtml(`${baseUrl}${u.path}`)}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`
-        )
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls
+        .map((u) => {
+            const imageXml = (u.images || [])
+                .map(
+                    (img) =>
+                        `    <image:image>\n      <image:loc>${escapeHtml(`${baseUrl}${img.loc}`)}</image:loc>\n      <image:title>${escapeHtml(img.title)}</image:title>\n    </image:image>`
+                )
+                .join('\n');
+            return `  <url>\n    <loc>${escapeHtml(`${baseUrl}${u.path}`)}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>${imageXml ? `\n${imageXml}` : ''}\n  </url>`;
+        })
         .join('\n')}\n</urlset>`;
 
     res.type('application/xml').send(xml);
@@ -160,11 +268,29 @@ app.get('/sitemap.xml', (req, res) => {
 // Homepage
 app.get('/', (req, res) => {
     const baseUrl = getBaseUrl(req);
+    const homeFaqs = [
+        {
+            q: 'Who is SequaFlow designed for?',
+            a: 'SequaFlow serves schools, transport operators, logistics fleets, corporate offices, residential estates, commercial properties and security-conscious institutions across Kenya and East Africa.',
+        },
+        {
+            q: 'Can we start with one platform like Maya or Fleet Fuel Management?',
+            a: 'Yes. Most organisations start with their highest operational priority—such as Maya for daily school bus coordination or Fleet Fuel Management for cost oversight—and add other SequaFlow solutions later.',
+        },
+        {
+            q: 'How do we schedule a consultation or visit your offices?',
+            a: 'Call or WhatsApp 0141 927 800 (also 0141 927 796 / 0141 927 798), email sales@sequaflow.com, or visit us at Jacaranda Plaza (2nd Floor, Ruiru) or Elroy Hub (Kiambu Road, Opposite Five Star Estate).',
+        },
+    ];
+
     res.render('home', {
         currentRoute: 'home',
-        seoTitle: 'SequaFlow | Making Homes & Businesses Safer & Smarter in Kenya',
+        seoTitle: 'SequaFlow | Maya School Transport, Fuel & SequaPass Kenya',
         seoDescription:
-            'SequaFlow by Sequa Limited provides school transport management (Maya), fleet and fuel management, SequaPass visitor management, smart security and automation in Kenya.',
+            'SequaFlow by Sequa Limited provides Maya School Transport Management System, Fleet Fuel Management, SequaPass Visitor Management, Smart Security and Automation in Kenya.',
+        seoKeywords:
+            'SequaFlow, Sequa Limited, Maya School Transport Management System Kenya, Fleet Fuel Management System Kenya, SequaPass Visitor Management System Google Play, Smart Security Systems Nairobi, Ruiru, Kiambu Road',
+        ogImageAlt: 'SequaFlow Nairobi operations dashboard for Maya School Transport, Fleet Fuel Management and SequaPass',
         canonicalUrl: `${baseUrl}/`,
         jsonLd: [
             buildOrganizationSchema(baseUrl),
@@ -172,8 +298,31 @@ app.get('/', (req, res) => {
                 '@context': 'https://schema.org',
                 '@type': 'WebSite',
                 name: SITE.brandName,
+                alternateName: SITE.companyName,
                 url: baseUrl,
+                publisher: { '@type': 'Organization', name: SITE.companyName },
             },
+            {
+                '@context': 'https://schema.org',
+                '@type': 'ItemList',
+                name: 'SequaFlow Core Technology Solutions',
+                itemListElement: SOLUTIONS.map((sol, idx) => ({
+                    '@type': 'ListItem',
+                    position: idx + 1,
+                    name: sol.name,
+                    url: `${baseUrl}${sol.url}`,
+                })),
+            },
+            {
+                '@context': 'https://schema.org',
+                '@type': 'FAQPage',
+                mainEntity: homeFaqs.map((faq) => ({
+                    '@type': 'Question',
+                    name: faq.q,
+                    acceptedAnswer: { '@type': 'Answer', text: faq.a },
+                })),
+            },
+            buildSequaPassVideoSchema(baseUrl),
         ],
     });
 });
@@ -216,9 +365,12 @@ app.get('/about', (req, res) => {
 
     res.render('about', {
         currentRoute: 'about',
-        seoTitle: 'About SequaFlow | Smart Technology Solutions in Kenya',
+        seoTitle: 'About SequaFlow Kenya | Sequa Limited Smart Technology',
         seoDescription:
-            'Discover SequaFlow, the technology solutions brand of Sequa Limited. Explore smart solutions for school transport, fleet management, visitor management and security.',
+            'Discover SequaFlow, the technology solutions brand of Sequa Limited in Ruiru and Kiambu Road. Explore Maya School Transport, Fleet Fuel Management, SequaPass and Smart Security.',
+        seoKeywords:
+            'About SequaFlow, Sequa Limited Kenya, Jacaranda Plaza Ruiru technology company, Elroy Hub Kiambu Road, Maya School Transport developer, SequaPass estate security',
+        ogImageAlt: 'SequaFlow Nairobi and Kiambu Road technology operations centre',
         canonicalUrl: `${baseUrl}/about`,
         aboutFaqs,
         jsonLd: [
@@ -248,15 +400,30 @@ app.get('/solutions', (req, res) => {
     const baseUrl = getBaseUrl(req);
     res.render('solutions', {
         currentRoute: 'solutions',
-        seoTitle: 'Smart Transport, Fleet, Security & Business Solutions | SequaFlow',
+        seoTitle: 'Maya, Fuel Telemetry, SequaPass & Smart Solutions | SequaFlow',
         seoDescription:
             'Explore SequaFlow platforms in Kenya: Maya School Transport, Transport Management, Fleet & Fuel Management, SequaPass Visitor Management, Smart Security and Automation.',
+        seoKeywords:
+            'SequaFlow solutions Kenya, Maya School Transport Management System, Maya Fleet Fuel Management, SequaPass Visitor Management, Fleet Management, Smart Security Systems, Business Automation',
+        ogImageAlt: 'SequaFlow suite of seven operational technology platforms in Kenya',
         canonicalUrl: `${baseUrl}/solutions`,
         jsonLd: [
             buildBreadcrumbSchema(baseUrl, [
                 { name: 'Home', path: '/' },
                 { name: 'Solutions', path: '/solutions' },
             ]),
+            {
+                '@context': 'https://schema.org',
+                '@type': 'ItemList',
+                name: 'SequaFlow Technology Platforms',
+                itemListElement: SOLUTIONS.map((sol, idx) => ({
+                    '@type': 'ListItem',
+                    position: idx + 1,
+                    name: sol.name,
+                    url: `${baseUrl}${sol.url}`,
+                })),
+            },
+            buildSequaPassVideoSchema(baseUrl),
         ],
     });
 });
@@ -304,8 +471,12 @@ app.get('/solutions/:slug', (req, res, next) => {
         '@context': 'https://schema.org',
         '@type': 'SoftwareApplication',
         name: solution.name,
+        url: `${baseUrl}${solution.url}`,
+        image: `${baseUrl}${solution.image}`,
+        keywords: solution.seoKeywords || solution.category,
         applicationCategory: 'BusinessApplication',
-        operatingSystem: 'Web, Mobile',
+        operatingSystem: solution.googlePlay ? 'Web, Android (Google Play)' : 'Web, Mobile',
+        featureList: (solution.capabilities || []).map((c) => c.title).join(', '),
         provider: {
             '@type': 'Organization',
             name: SITE.companyName,
@@ -313,24 +484,34 @@ app.get('/solutions/:slug', (req, res, next) => {
         },
         description: solution.seoDescription,
     };
+    if (solution.googlePlay && solution.googlePlay.url) {
+        softwareSchema.downloadUrl = solution.googlePlay.url;
+    }
+
+    const detailSchemas = [
+        buildBreadcrumbSchema(baseUrl, [
+            { name: 'Home', path: '/' },
+            { name: 'Solutions', path: '/solutions' },
+            { name: solution.shortName, path: solution.url },
+        ]),
+        softwareSchema,
+        faqSchema,
+    ];
+    if (solution.slug === 'visitor-management-system') {
+        detailSchemas.push(buildSequaPassVideoSchema(baseUrl));
+    }
 
     res.render('solution-detail', {
         currentRoute: `solutions.${solution.slug}`,
         seoTitle: solution.seoTitle,
         seoDescription: solution.seoDescription,
+        seoKeywords: solution.seoKeywords || '',
         canonicalUrl: `${baseUrl}${solution.url}`,
         ogImage: `${baseUrl}${solution.image}`,
+        ogImageAlt: solution.imageAlt,
         solution,
         relatedSolutions,
-        jsonLd: [
-            buildBreadcrumbSchema(baseUrl, [
-                { name: 'Home', path: '/' },
-                { name: 'Solutions', path: '/solutions' },
-                { name: solution.shortName, path: solution.url },
-            ]),
-            softwareSchema,
-            faqSchema,
-        ],
+        jsonLd: detailSchemas,
     });
 });
 
@@ -342,12 +523,26 @@ app.get('/industries', (req, res) => {
         seoTitle: 'Industries Served | Schools, Transport, Logistics & Security | SequaFlow',
         seoDescription:
             'See how schools, transport operators, logistics fleets, corporate offices and commercial facilities across Kenya use SequaFlow technology solutions.',
+        seoKeywords:
+            'school transport Kenya, logistics fleet fuel control East Africa, residential estate visitor management Nairobi, commercial facility smart security Kenya, SequaFlow industries',
+        ogImageAlt: 'Industries served by SequaFlow across Kenya and East Africa',
         canonicalUrl: `${baseUrl}/industries`,
         jsonLd: [
             buildBreadcrumbSchema(baseUrl, [
                 { name: 'Home', path: '/' },
                 { name: 'Industries', path: '/industries' },
             ]),
+            {
+                '@context': 'https://schema.org',
+                '@type': 'ItemList',
+                name: 'Industries Served by SequaFlow in Kenya',
+                itemListElement: INDUSTRIES.map((ind, idx) => ({
+                    '@type': 'ListItem',
+                    position: idx + 1,
+                    name: ind.title,
+                    url: `${baseUrl}/industries#${ind.id}`,
+                })),
+            },
         ],
     });
 });
@@ -360,12 +555,29 @@ app.get('/resources', (req, res) => {
         seoTitle: 'Resources, Technology Guides & Operational Insights | SequaFlow',
         seoDescription:
             'Read practical guides on school transport coordination, fleet fuel accountability, digital visitor management and smart security planning in Kenya.',
+        seoKeywords:
+            'Kenya school transport guide, fleet fuel siphoning prevention tips, SequaPass visitor register guide, commercial smart security checklist Kenya, SequaFlow resources',
+        ogImageAlt: 'SequaFlow operational guides and resources hub for Kenya',
         canonicalUrl: `${baseUrl}/resources`,
         jsonLd: [
             buildBreadcrumbSchema(baseUrl, [
                 { name: 'Home', path: '/' },
                 { name: 'Resources', path: '/resources' },
             ]),
+            {
+                '@context': 'https://schema.org',
+                '@type': 'Blog',
+                name: 'SequaFlow Operational Guides & Resources',
+                url: `${baseUrl}/resources`,
+                publisher: { '@type': 'Organization', name: SITE.companyName },
+                blogPost: RESOURCES.map((art) => ({
+                    '@type': 'BlogPosting',
+                    headline: art.title,
+                    url: `${baseUrl}/resources/${art.slug}`,
+                    datePublished: art.isoDate,
+                    image: `${baseUrl}${art.image}`,
+                })),
+            },
         ],
     });
 });
@@ -381,17 +593,27 @@ app.get('/resources/:slug', (req, res, next) => {
     const articleSchema = {
         '@context': 'https://schema.org',
         '@type': 'Article',
+        mainEntityOfPage: {
+            '@type': 'WebPage',
+            '@id': `${baseUrl}/resources/${article.slug}`,
+        },
         headline: article.title,
         description: article.seoDescription,
+        articleSection: article.category,
         image: `${baseUrl}${article.image}`,
         datePublished: article.isoDate,
         author: {
             '@type': 'Organization',
             name: SITE.companyName,
+            url: baseUrl,
         },
         publisher: {
             '@type': 'Organization',
             name: SITE.companyName,
+            logo: {
+                '@type': 'ImageObject',
+                url: `${baseUrl}/assets/aistudio/Sequa_Flow_Logo_36a251a2.png`,
+            },
         },
     };
 
@@ -399,9 +621,11 @@ app.get('/resources/:slug', (req, res, next) => {
         currentRoute: 'resources',
         seoTitle: article.seoTitle,
         seoDescription: article.seoDescription,
+        seoKeywords: `${article.category}, SequaFlow Kenya, ${article.relatedSolution.label}`,
         canonicalUrl: `${baseUrl}/resources/${article.slug}`,
         ogType: 'article',
         ogImage: `${baseUrl}${article.image}`,
+        ogImageAlt: article.imageAlt,
         article,
         jsonLd: [
             buildBreadcrumbSchema(baseUrl, [
@@ -420,13 +644,22 @@ app.get('/contact', (req, res) => {
     const selectedSolution = req.query.solution ? String(req.query.solution) : '';
     res.render('contact', {
         currentRoute: 'contact',
-        seoTitle: 'Contact SequaFlow Kenya | Request a Consultation or Demo',
+        seoTitle: 'Contact SequaFlow Kenya | Call 0141 927 800 or Book Demo',
         seoDescription:
-            'Contact Sequa Limited in Nairobi, Kenya to schedule a consultation or demonstration for Maya School Transport, Fleet Fuel Management, SequaPass or Smart Security.',
+            'Contact Sequa Limited in Ruiru (Jacaranda Plaza) & Kiambu Road (Elroy Hub), call/WhatsApp 0141 927 800 or email sales@sequaflow.com for Maya, Fuel & SequaPass demos.',
+        seoKeywords:
+            'Contact SequaFlow Kenya, Sequa Limited 0141 927 800, sales@sequaflow.com, Jacaranda Plaza Ruiru, Elroy Hub Kiambu Road, Maya demo booking, SequaPass demo Kenya',
+        ogImageAlt: 'Contact SequaFlow by Sequa Limited in Ruiru and Kiambu Road, Kenya',
         canonicalUrl: `${baseUrl}/contact`,
         selectedSolution,
         jsonLd: [
             buildOrganizationSchema(baseUrl),
+            {
+                '@context': 'https://schema.org',
+                '@type': 'ContactPage',
+                name: 'Contact SequaFlow Kenya',
+                url: `${baseUrl}/contact`,
+            },
             buildBreadcrumbSchema(baseUrl, [
                 { name: 'Home', path: '/' },
                 { name: 'Contact Us', path: '/contact' },

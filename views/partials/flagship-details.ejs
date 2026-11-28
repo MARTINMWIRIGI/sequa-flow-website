@@ -12,15 +12,15 @@
         <div class="row align-center mb-5">
             <div class="col-lg-5 mb-4 mb-lg-0">
                 <div class="feature-style-one-item rounded overflow-hidden shadow-sm">
-                    <img src="/assets/aistudio/IMG-20261108-WA0008_815660b5.jpg" alt="Maya School Transport System Fleet Dashboard displaying all 8 school bus monitoring modules" class="img-fluid w-100 rounded" loading="lazy">
+                    <img src="/assets/aistudio/IMG-20261108-WA0008_815660b5.jpg" alt="Maya School Transport System Fleet Dashboard in Kenya displaying Fuel Consumption, Bonnet Opening, Optimum Routing, Driver Wellness, Bus Live Location, Student Pick Up, Dashcam and Start Engine Time modules" class="img-fluid w-100 rounded" loading="lazy">
                 </div>
             </div>
             <div class="col-lg-6 offset-lg-1">
                 <div class="feature-style-one-info">
                     <h5 class="sub-title">Flagship 01 &middot; <%= mayaSol.heroEyebrow %></h5>
-                    <h2 class="title mb-3"><%= mayaSol.name %></h2>
+                    <h2 class="title mb-3"><a href="<%= mayaSol.url %>" style="color: inherit;"><%= mayaSol.name %></a></h2>
                     <p class="mb-2" style="font-weight: 700; color: #1f4e3d;"><%= mayaSol.heroHeadline %></p>
-                    <p><%= mayaSol.solutionText %></p>
+                    <p><%= mayaSol.solutionText %> Pair Maya with <a href="/solutions/fleet-fuel-management-system" style="color:#49a760; font-weight:600;">Maya Fleet Fuel Telemetry</a> and <a href="/solutions/visitor-management-system" style="color:#49a760; font-weight:600;">SequaPass Campus Gate Access</a> for <a href="/industries#schools" style="color:#1f4e3d; text-decoration:underline;">Kenyan schools</a>.</p>
                     <div class="d-flex flex-wrap gap-2 mb-3">
                         <% if (mayaSol.googlePlay && mayaSol.googlePlay.available) { %>
                             <a href="<%= mayaSol.googlePlay.url %>" target="_blank" rel="noopener noreferrer" style="background:#1f4e3d; color:#ffffff; font-weight:700; padding:6px 12px; border-radius:6px; font-size:13px;">
@@ -31,6 +31,7 @@
                     <div class="d-flex flex-wrap gap-2">
                         <a class="btn btn-theme btn-md radius animation" href="/contact?solution=<%= mayaSol.slug %>">Request Maya Demo</a>
                         <a class="btn btn-dark btn-md radius" href="<%= mayaSol.url %>">Full Maya Page <i class="fas fa-arrow-right ms-1"></i></a>
+                        <a class="btn btn-outline-dark btn-md radius" href="/resources/improving-school-transport-coordination-in-kenya">School Guide</a>
                     </div>
                 </div>
             </div>
@@ -103,12 +104,12 @@
         <div class="row g-4 mt-3">
             <div class="col-md-6">
                 <div class="rounded overflow-hidden shadow-sm bg-gray p-2">
-                    <img src="/assets/aistudio/IMG-20261108-WA0013_797cf153.jpg" alt="Maya School Transport Peace of Mind for Parents and Schools — Safe Journey Happy Learners" class="img-fluid w-100 rounded" loading="lazy">
+                    <img src="/assets/aistudio/IMG-20261108-WA0013_797cf153.jpg" alt="Maya School Transport Guardian App in Kenya showing Kenyan mother and student checking real-time bus location for Safe Journey Happy Learners" class="img-fluid w-100 rounded" loading="lazy">
                 </div>
             </div>
             <div class="col-md-6">
                 <div class="rounded overflow-hidden shadow-sm bg-gray p-2">
-                    <img src="/assets/aistudio/IMG-20261108-WA0007_24f1c54d.jpg" alt="Maya School Alerts in Real Time — Bonnet Open Alert, Fuel Level Alert, Unauthorised Passenger Alert" class="img-fluid w-100 rounded" loading="lazy">
+                    <img src="/assets/aistudio/IMG-20261108-WA0007_24f1c54d.jpg" alt="Maya School Alerts in Real Time displaying mobile Bonnet Open Alert, Fuel Level Alert and AI Dashcam Unauthorised Passenger Alert" class="img-fluid w-100 rounded" loading="lazy">
                 </div>
             </div>
         </div>
@@ -165,12 +166,13 @@
             <div class="col-lg-5 order-lg-1">
                 <div class="feature-style-one-info">
                     <h5 class="sub-title">Flagship 02 &middot; <%= fuelSol.heroEyebrow %></h5>
-                    <h2 class="title mb-3"><%= fuelSol.name %></h2>
+                    <h2 class="title mb-3"><a href="<%= fuelSol.url %>" style="color: inherit;"><%= fuelSol.name %></a></h2>
                     <p class="mb-2" style="font-weight: 700; color: #1f4e3d;"><%= fuelSol.heroHeadline %></p>
-                    <p><%= fuelSol.solutionText %></p>
+                    <p><%= fuelSol.solutionText %> Combine fuel telemetry with <a href="/solutions/fleet-management-system" style="color:#49a760; font-weight:600;">Fleet Management</a>, <a href="/solutions/transport-management-system" style="color:#49a760; font-weight:600;">Transport Dispatch</a> and <a href="/solutions/maya-school-transport-management-system" style="color:#49a760; font-weight:600;">Maya School Buses</a> across <a href="/industries#logistics" style="color:#1f4e3d; text-decoration:underline;">logistics</a> and <a href="/industries#transport" style="color:#1f4e3d; text-decoration:underline;">transport fleets</a>.</p>
                     <div class="d-flex flex-wrap gap-2 mt-3">
                         <a class="btn btn-theme btn-md radius animation" href="/contact?solution=<%= fuelSol.slug %>">Book Fuel Demo</a>
                         <a class="btn btn-dark btn-md radius" href="<%= fuelSol.url %>">Full Fuel Page <i class="fas fa-arrow-right ms-1"></i></a>
+                        <a class="btn btn-outline-dark btn-md radius" href="/resources/controlling-fleet-fuel-expenses-in-east-africa">9 Fuel Metrics Guide</a>
                     </div>
                 </div>
             </div>
@@ -246,9 +248,9 @@
             <div class="col-lg-6 offset-lg-1">
                 <div class="feature-style-one-info">
                     <h5 class="sub-title">Flagship 03 &middot; <%= passSol.heroEyebrow %></h5>
-                    <h2 class="title mb-3"><%= passSol.name %></h2>
+                    <h2 class="title mb-3"><a href="<%= passSol.url %>" style="color: inherit;"><%= passSol.name %></a></h2>
                     <p class="mb-2" style="font-weight: 700; color: #1f4e3d;"><%= passSol.heroHeadline %></p>
-                    <p><%= passSol.solutionText %></p>
+                    <p><%= passSol.solutionText %> Integrates smoothly with <a href="/solutions/smart-security-systems" style="color:#49a760; font-weight:600;">Smart Security Systems</a> and <a href="/solutions/business-automation" style="color:#49a760; font-weight:600;">Business Automation</a> across <a href="/industries#facilities" style="color:#1f4e3d; text-decoration:underline;">estates</a>, <a href="/industries#corporate" style="color:#1f4e3d; text-decoration:underline;">offices</a> and <a href="/industries#schools" style="color:#1f4e3d; text-decoration:underline;">schools</a>.</p>
                     <% if (passSol.googlePlay && passSol.googlePlay.available) { %>
                         <p class="mb-3">
                             <a href="<%= passSol.googlePlay.url %>" target="_blank" rel="noopener noreferrer" style="display:inline-block; background:#1f4e3d; color:#ffffff; font-weight:700; padding:6px 14px; border-radius:6px; font-size:13px;">
@@ -259,6 +261,7 @@
                     <div class="d-flex flex-wrap gap-2">
                         <a class="btn btn-theme btn-md radius animation" href="/contact?solution=<%= passSol.slug %>">Book SequaPass Demo</a>
                         <a class="btn btn-dark btn-md radius" href="<%= passSol.url %>">Full SequaPass Page <i class="fas fa-arrow-right ms-1"></i></a>
+                        <a class="btn btn-outline-dark btn-md radius" href="/resources/moving-beyond-paper-visitor-logbooks">Visitor Register Guide</a>
                     </div>
                 </div>
             </div>

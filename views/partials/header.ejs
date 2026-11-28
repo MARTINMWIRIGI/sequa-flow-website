@@ -10,24 +10,32 @@
     <meta name="author" content="Sequa Limited">
     <meta name="robots" content="<%= typeof noIndex !== 'undefined' && noIndex ? 'noindex,follow' : 'index,follow,max-image-preview:large' %>">
 
-    <!-- Page Title & Description -->
+    <!-- Page Title, Description, Keywords & Geo Targeting -->
     <title><%= seoTitle %></title>
     <meta name="description" content="<%= seoDescription %>">
+    <meta name="keywords" content="<%= typeof seoKeywords !== 'undefined' && seoKeywords ? seoKeywords : 'SequaFlow, Sequa Limited, Maya School Transport Management System, Fleet Fuel Management System, SequaPass Visitor Management System, Smart Security Systems Kenya, Business Automation Nairobi' %>">
+    <meta name="geo.region" content="KE">
+    <meta name="geo.placename" content="Nairobi, Ruiru, Kiambu Road">
     <link rel="canonical" href="<%= canonicalUrl %>">
+    <link rel="alternate" hreflang="en-KE" href="<%= canonicalUrl %>">
+    <link rel="alternate" hreflang="x-default" href="<%= canonicalUrl %>">
 
     <!-- Open Graph / Facebook -->
+    <meta property="og:locale" content="en_KE">
     <meta property="og:type" content="<%= typeof ogType !== 'undefined' ? ogType : 'website' %>">
     <meta property="og:site_name" content="SequaFlow">
     <meta property="og:title" content="<%= seoTitle %>">
     <meta property="og:description" content="<%= seoDescription %>">
     <meta property="og:url" content="<%= canonicalUrl %>">
     <meta property="og:image" content="<%= ogImage %>">
+    <meta property="og:image:alt" content="<%= typeof ogImageAlt !== 'undefined' && ogImageAlt ? ogImageAlt : seoTitle %>">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="<%= seoTitle %>">
     <meta name="twitter:description" content="<%= seoDescription %>">
     <meta name="twitter:image" content="<%= ogImage %>">
+    <meta name="twitter:image:alt" content="<%= typeof ogImageAlt !== 'undefined' && ogImageAlt ? ogImageAlt : seoTitle %>">
 
     <!-- ========== Favicon Icon ========== -->
     <link rel="icon" type="image/png" href="/assets/aistudio/Sequa_Flow_Logo_36a251a2.png">
@@ -236,7 +244,7 @@
                             <i class="fa fa-bars"></i>
                         </button>
                         <a class="navbar-brand" href="/">
-                            <img src="/assets/aistudio/Sequa_Flow_Logo_36a251a2.png" class="logo" alt="SequaFlow Logo">
+                            <img src="/assets/aistudio/Sequa_Flow_Logo_36a251a2.png" class="logo" alt="SequaFlow by Sequa Limited Logo — Smart School Transport, Fleet Fuel and Visitor Management in Kenya">
                         </a>
                     </div>
                     <!-- End Header Navigation -->
@@ -245,7 +253,7 @@
                 <!-- Collect the nav links, forms, and other content for toggling -->
                 <div class="collapse navbar-collapse" id="navbar-menu">
 
-                    <img src="/assets/aistudio/Sequa_Flow_Logo_36a251a2.png" alt="SequaFlow Logo">
+                    <img src="/assets/aistudio/Sequa_Flow_Logo_36a251a2.png" alt="SequaFlow by Sequa Limited Mobile Menu Logo">
                     <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar-menu" aria-label="Close navigation">
                         <i class="fa fa-times"></i>
                     </button>

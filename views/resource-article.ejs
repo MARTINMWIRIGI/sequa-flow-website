@@ -30,6 +30,17 @@
                                     <p><%= para %></p>
                                 <% }); %>
                             <% }); %>
+
+                            <div class="p-4 bg-gray rounded mt-5 border-start border-4" style="border-color: #49a760 !important;">
+                                <h4 class="mb-2">Ready to Implement This Workflow in Kenya?</h4>
+                                <p class="mb-3" style="font-size: 15px;">
+                                    Discover <a href="<%= article.relatedSolution.url %>" style="color:#49a760; font-weight:700;"><%= article.relatedSolution.label %></a> or explore our connected suite across <a href="/industries" style="color:#1f4e3d; text-decoration:underline;">Kenyan industries</a>. Call or WhatsApp <a href="tel:<%= site.phoneHref %>" style="color:#49a760; font-weight:700;"><%= site.phoneDisplay %></a> or email <a href="mailto:<%= site.email %>" style="color:#49a760; font-weight:700;"><%= site.email %></a>.
+                                </p>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <a class="btn btn-theme btn-sm radius animation" href="<%= article.relatedSolution.url %>">View Platform Details</a>
+                                    <a class="btn btn-dark btn-sm radius" href="/contact">Request Consultation</a>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -40,7 +51,7 @@
                     <div class="p-4 bg-gray rounded mb-4">
                         <h5 class="sub-title">Related Platform</h5>
                         <h4 class="mb-3">Interested in This Topic?</h4>
-                        <p>Learn how SequaFlow structures these workflows for schools, fleets and properties across Kenya.</p>
+                        <p>Learn how <a href="/about" style="color:#49a760; font-weight:600;">Sequa Limited</a> structures these workflows for schools, fleets and properties across Kenya.</p>
                         <div class="d-grid gap-2">
                             <a class="btn btn-theme btn-md radius animation" href="<%= article.relatedSolution.url %>">
                                 <%= article.relatedSolution.label %>
@@ -49,7 +60,7 @@
                         </div>
                     </div>
 
-                    <div class="p-4 border rounded">
+                    <div class="p-4 border rounded mb-4">
                         <h4 class="mb-3">More Guides</h4>
                         <ul class="list-unstyled mb-0">
                             <% resources.forEach(function(other) { %>
@@ -60,6 +71,16 @@
                                 <% } %>
                             <% }); %>
                         </ul>
+                    </div>
+
+                    <div class="p-4 bg-gray rounded">
+                        <h4 class="mb-3">All SequaFlow Solutions</h4>
+                        <ul class="item-list mb-2" style="font-size: 14px;">
+                            <% solutions.forEach(function(sol) { %>
+                                <li><a href="<%= sol.url %>" style="color: #1f4e3d; font-weight: 600;"><%= sol.shortName %></a></li>
+                            <% }); %>
+                        </ul>
+                        <a href="/industries" style="font-size: 13px; font-weight: 700; color: #49a760;">Explore Sectors We Serve &rarr;</a>
                     </div>
                 </aside>
             </div>
