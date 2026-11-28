@@ -47,6 +47,16 @@ jobs:
                       continue
                   if p.name in blocked_files or p.name.startswith(".env."):
                       continue
+                  if p.parts[:2] == (".github", "workflows"):
+                      continue
+                  if p.parts[:2] == ("bootstrap", "cache") and p.name != ".gitignore":
+                      continue
+                  if p.parts[:3] == ("storage", "framework", "views") and p.name != ".gitignore":
+                      continue
+                  if p.parts[:2] == ("storage", "logs") and p.name != ".gitignore":
+                      continue
+                  if p.parts[:2] == ("public", "build") or p.parts[:2] == ("public", "hot"):
+                      continue
                   if p.parts and p.parts[0] in {"storage", "database"} and (p.name.endswith((".sqlite", ".sqlite3", ".db")) or "logs" in p.parts):
                       continue
                   if p.name.endswith((".log", ".pem", ".key")):
