@@ -94,6 +94,10 @@ foreach ($solutions as $slug => $solution) {
 Route::view('/solutions', 'solutions')->name('solutions');
 Route::view('/platforms', 'platforms')->name('platforms');
 Route::view('/partners', 'partners')->name('partners');
+
+// Preserve legacy public URLs while consolidating the new information architecture.
+Route::redirect('/services', '/solutions', 301);
+Route::redirect('/products', '/platforms', 301);
 Route::get('/sitemap.xml', fn () => response()->view('sitemap')->header('Content-Type', 'application/xml'));
 
 require __DIR__ . '/settings.php';
